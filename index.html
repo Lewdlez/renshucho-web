@@ -36,6 +36,7 @@ button,a,canvas{-webkit-tap-highlight-color:transparent;touch-action:manipulatio
 .btn,.chip,.tile,.choice,.cell,.g,.deck,.grow,.cv,.kchip,.tabbar a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (hover:none){.kbd{display:none}}
 /* public copy: first-run setup */
+body[data-setup="1"] .top .nav{visibility:hidden}
 .setup{max-width:580px;margin:6px auto 48px}
 .setup h1{margin:8px 0 12px;line-height:1.25}
 .setup .lead{font-size:17px;line-height:1.6;margin:0 0 6px}
@@ -750,7 +751,7 @@ const breakdownHTML=w=>`<div class="kchips">${wordBreakdown(w).map(b=>`<button c
 let cur='today';
 const VIEWS={today:renderToday,study:renderStudy,lesson:renderLesson,grammar:renderGrammar,quiz:renderQuiz,kanji:renderKanji,options:renderOptions};
 function route(){let h=location.hash.slice(1)||'today';if(PUBLIC&&h.startsWith('sync=')){PEND_SYNC=h.slice(5);history.replaceState(null,'',location.pathname+location.search+'#today');h='today';if(D.ready)setTimeout(connectPending,0)}if(needSetup())h='today';try{if(['today','lesson','grammar','quiz','kanji','options'].includes(h))localStorage.setItem('renshucho-tab',h)}catch(e){}if(!VIEWS[h])h='today';cur=h;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h==='study'&&a.dataset.v==='today')||(h==='grammar'&&a.dataset.v==='lesson')));rerender()}
-function rerender(){applyFont();document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
+function rerender(){applyFont();if(PUBLIC)document.body.dataset.setup=needSetup()?'1':'';document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 const ACT={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
