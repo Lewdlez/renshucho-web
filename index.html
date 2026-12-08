@@ -52,6 +52,24 @@ body[data-setup="1"] .top .nav{visibility:hidden}
 .setup .suans{text-align:center;margin-top:14px}
 .suconn{margin-top:22px}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+/* kanji parts */
+:root{--amber:light-dark(#9a5b06,#f0b35a)}
+.parts{margin:12px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.parts h4{margin:0 0 8px}.parts h4 small{font-weight:400;color:var(--mute);margin-left:6px}
+.pchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pchip{display:inline-flex;align-items:center;gap:9px;padding:6px 11px 6px 9px;border-radius:10px;background:var(--bg);border:1px solid var(--line);line-height:1.25}
+.pchip>b{font-size:28px;font-weight:400;line-height:1;min-width:1em;text-align:center}
+.pchip>span{display:flex;flex-direction:column;font-size:15px}
+.pchip small{color:var(--mute);font-size:12px}
+.pchip.loose>b{font-size:20px}
+.pplus{color:var(--mute)}
+.pname{display:flex;align-items:center;flex-wrap:wrap;gap:2px 7px}
+.radtag{font-style:normal;font-size:11px;line-height:1.5;padding:0 6px;border-radius:6px;border:1px solid currentColor;color:var(--mute);white-space:nowrap}
+.pchip.pc0>b{color:var(--blue)}.pchip.pc1>b{color:var(--ok)}.pchip.pc2>b{color:var(--amber)}.pchip.pc3>b{color:var(--red)}
+.so.parted path.pc0{stroke:var(--blue)}.so.parted path.pc1{stroke:var(--ok)}.so.parted path.pc2{stroke:var(--amber)}.so.parted path.pc3{stroke:var(--red)}
+.pstory{margin:10px 0 0;font-size:16px;line-height:1.5}
+.pused{margin:6px 0 0}.pself{margin:0}
+.phintbox{margin-top:10px}.phintbox .parts{margin:0}
 </style>
 </head>
 <body>
@@ -701,13 +719,14 @@ function Pad(host,k,o={}){
   if(a==='check')check();
   if(a==='reveal'&&!st.done){st.revealed=true;if(mode==='stroke'){st.idx=ref.length;finish()}else{st.all=true;check()}}
   draw()});
- return {get done(){return st.done},destroy(){ro.disconnect()}};
+ return LASTPAD={get done(){return st.done},destroy(){ro.disconnect()},hint(){if(!st.done)st.hints++}};
 }
 function strokeSVG(k,anim=true){
  const st=D.strokes&&D.strokes[k];
  if(!st)return `<div class="jp" style="font-size:110px;line-height:1">${esc(k)}</div>`;
  const nums=st.map((d,i)=>{const m=d.match(/^M\s*([\d.]+)[,\s]+([\d.]+)/);return m?`<text x="${(+m[1]-4).toFixed(1)}" y="${(+m[2]-2).toFixed(1)}">${i+1}</text>`:''}).join('');
- return `<svg class="so ${anim?'anim':''}" viewBox="0 0 109 109" role="img" aria-label="Stroke order for ${esc(k)}"><path class="g" d="M54.5 0V109M0 54.5H109"/>${st.map((d,i)=>`<path d="${esc(d)}" pathLength="1" style="--i:${i}"/>`).join('')}${nums}</svg>`;
+ const pm=strokePartMap(k);
+ return `<svg class="so ${anim?'anim':''} ${pm?'parted':''}" viewBox="0 0 109 109" role="img" aria-label="Stroke order for ${esc(k)}"><path class="g" d="M54.5 0V109M0 54.5H109"/>${st.map((d,i)=>`<path d="${esc(d)}" pathLength="1" style="--i:${i}"${pm&&pm[i]!=null?` class="pc${pm[i]%4}"`:''}/>`).join('')}${nums}</svg>`;
 }
 function exampleWords(k,n=4){return (D.byK[k]||[]).filter(w=>!w.o).slice(0,n)}
 function rVariants(r){const V={'か':'が','き':'ぎ','く':'ぐ','け':'げ','こ':'ご','さ':'ざ','し':'じ','す':'ず','せ':'ぜ','そ':'ぞ','た':'だ','ち':'ぢ','つ':'づ','て':'で','と':'ど','は':'ば','ひ':'び','ふ':'ぶ','へ':'べ','ほ':'ぼ'},P={'は':'ぱ','ひ':'ぴ','ふ':'ぷ','へ':'ぺ','ほ':'ぽ'};const out=new Set([r]);if(V[r[0]])out.add(V[r[0]]+r.slice(1));if(P[r[0]])out.add(P[r[0]]+r.slice(1));for(const x of [...out])if(x.length>1&&'つちくき'.includes(x[x.length-1]))out.add(x.slice(0,-1)+'っ');return out}
@@ -723,6 +742,26 @@ function readingGroups(k){
 }
 const fmtKun=r=>{const [a,b]=r.replace(/-/g,'').split('.');return esc(a)+(b?`<span class="okuri">${esc(b)}</span>`:'')};
 const ewHTML=(w,k)=>`<span class="ew"><span class="jp">${furi(w.f,true,'',k)}</span> <small>${esc(short(w.m,1))}</small></span>`;
+// ---------- kanji parts: radicals and other components (from KanjiVG), with a line to remember it by ----------
+let LASTPAD=null;
+function partsOf(k){return D.parts?D.parts[k]||null:null}
+function strokeNums(r){const out=[];for(const x of String(r).split(',')){const [a,b]=x.split('-').map(Number);for(let s=a;s<=(b||a);s++)out.push(s)}return out}
+function strokePartMap(k){const P=partsOf(k);if(!P||!P.p)return null;const m=[];P.p.forEach((p,i)=>{for(const s of strokeNums(p[4]))m[s-1]=i});return m}
+const fmtStrokes=r=>(strokeNums(r).length===1?'stroke ':'strokes ')+String(r).replace(/-/g,'–').replace(/,/g,', ');
+const PPOS={left:'left',right:'right',top:'top',bottom:'bottom',around:'around',over:'over',under:'under'};
+const jpWrap=t=>esc(t).replace(/(?:[⺀-⿟々぀-ヿ㐀-鿿豈-﫿]|[\uD840-\uD87F][\uDC00-\uDFFF])+/g,m=>`<span class="jp">${m}</span>`);
+function partChip(p,i,detail){const [el,name,pos,rad,r,sub]=p;
+ if(!el)return `<span class="pchip pc${i%4} loose"><b aria-hidden="true">·</b><span>other strokes${detail?`<small>${fmtStrokes(r)}</small>`:''}</span></span>`;
+ const meta=detail?[PPOS[pos],fmtStrokes(r)].filter(Boolean).join(' · '):(PPOS[pos]||'');
+ return `<span class="pchip pc${i%4}"><b class="jp">${esc(el)}</b><span><span class="pname">${esc(name||'')}${rad&&detail?'<em class="radtag" title="The radical: the part dictionaries list this kanji under">radical</em>':''}</span>${meta?`<small>${meta}</small>`:''}${sub&&detail?`<small class="psub">= ${sub.map(q=>`<span class="jp">${esc(q[0])}</span> ${esc(q[1])}`).join(' + ')}</small>`:''}</span></span>`}
+function partsHTML(k,{story=true,used=true,detail=true}={}){
+ const P=partsOf(k);if(!P)return '';
+ const body=P.p?`<div class="pchips">${P.p.map((p,i)=>partChip(p,i,detail)).join('<span class="pplus" aria-hidden="true">+</span>')}</div>`
+  :`<p class="pself">${P.s?`Built on <b class="jp">${esc(P.s)}</b>${P.sn?' '+esc(P.sn):''}.`:`A basic shape${P.r?' and one of the 214 radicals':''}: it isn't built from smaller parts.`}</p>`;
+ const u=used&&P.u?`<p class="pused small muted">${P.p?'Also a part of':'As a part, it shows up in'} <span class="jp">${[...P.u].join(' ')}</span></p>`:'';
+ return `<div class="parts"><h4>Parts <small>how it's built</small></h4>${body}${story&&P.x?`<p class="pstory">${jpWrap(P.x)}</p>`:''}${u}</div>`;
+}
+function partsHintHTML(k){const P=partsOf(k);return P&&P.p?`<div class="phintbox"><button class="btn sm ghost" data-act="phint" data-k="${esc(k)}">Hint: show its parts</button></div>`:''}
 function kanjiInfo(k,{fig=true,words=2,sent=false}={}){
  const K=D.K[k];if(!K)return '';
  const {groups,special}=readingGroups(k);
@@ -730,6 +769,7 @@ function kanjiInfo(k,{fig=true,words=2,sent=false}={}){
  const on=groups.filter(g=>g.t==='on'),kun=groups.filter(g=>g.t==='kun');
  return `<div class="kinfo ${fig?'':'nofig'}">${fig?`<div class="kfig">${strokeSVG(k)}<button class="btn sm ghost" data-act="replay" data-k="${esc(k)}">Replay strokes</button></div>`:''}
  <div><p class="kmean">${esc(K.m.join(', '))}</p>
+ ${partsHTML(k)}
  ${on.length?`<div class="rg"><h4>On'yomi <span class="jp">音読み</span><small>from Chinese, mostly in compounds</small></h4>${on.map(row).join('')}</div>`:''}
  ${kun.length?`<div class="rg"><h4>Kun'yomi <span class="jp">訓読み</span><small>native Japanese, often alone or with okurigana</small></h4>${kun.map(row).join('')}</div>`:''}
  ${special.length?`<div class="rg"><h4>Special readings</h4><div class="rrow"><span class="rk"></span><span class="rw">${special.map(w=>ewHTML(w,k)).join('')}</span></div></div>`:''}
@@ -889,6 +929,7 @@ function renderWSweep(el){
   <div class="trybar wshead"><span class="muted small">Kanji ${SW.n} of ${SW.max} · N${K.l} · ${plural(K.s,'stroke')}</span><button class="btn sm" data-act="swWSkip">I haven't learned it</button></div>
   ${wwordsHTML(k)}
   <p class="kq">Write the kanji for <b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${esc([...K.on.slice(0,2),...K.kun.slice(0,2)].join('・'))}</span></p>
+  ${partsHintHTML(k)}
   </div><div class="padhost"></div><div class="after"></div></div><div class="gr"></div>`;
  SW.pad=Pad($('.padhost',el),k,{onDone:r=>{
   if(!SW||SW.cur!==C||C.res)return;const o=wsOutcome(C.key,r);C.res=o.kind;if(o.kind==='known')SW.known++;else SW.miss++;
@@ -1046,6 +1087,7 @@ function renderPrac(el,top){
  const k=st.ks[st.j],K=D.K[k],wc=S.cards['w:'+k],trace=(!wc||wc[5]===0)&&!S.wstat[k];
  el.innerHTML=top+`<div class="lessonwrap pracwrap">${bar}<p class="kind">${trace?'Trace':'Write'} ${st.ks.length>1?`kanji ${st.j+1} of ${st.ks.length}`:'the kanji'}</p>
   <p class="wword jp">${furi(w.f,true,k)}</p><p class="muted small">${esc(K.m.slice(0,3).join(', '))} · ${plural(K.s,'stroke')}${trace?' · new to write, so it\'s shown for tracing':''}</p>
+  ${trace?partsHTML(k,{used:false}):partsHintHTML(k)}
   <div class="padhost prpad"></div><div class="pgr"></div></div>`;
  Q.ppad=Pad($('.padhost',el),k,{mode:trace?'stroke':S.settings.check,trace,onDone:r=>{
   if(!Q||!Q.prac||Q.prac!==P)return;
@@ -1054,6 +1096,7 @@ function renderPrac(el,top){
   $('.pgr',el).innerHTML=`<div class="lfoot ${r.perfect||trace?'ok':''}"><div class="fb"><div><h3>${trace?'Traced':r.perfect?'Every stroke right':r.revealed?'Shown':'Done'}</h3><p>${last?'':'Next kanji in this word.'}</p></div></div><button class="btn pri" data-act="pnext" data-main>${last?'Continue':'Next kanji'}</button></div>`}});
  Q.ppad.key=pk;
 }
+ACT.phint=b=>{const box=b.closest('.phintbox');if(!box)return;box.innerHTML=partsHTML(b.dataset.k,{story:false,used:false,detail:false});if(LASTPAD&&!LASTPAD.done)LASTPAD.hint()};
 ACT.ptile=b=>{const st=Q&&Q.prac&&Q.prac.steps[Q.prac.i];if(!st||st.done)return;const i=+b.dataset.i;if(!st.e.ans.includes(i)){st.e.ans.push(i);if(S.settings.listen&&audioOK())say(tts(st.e.tiles[i].f))}Q.force=true;rerender()};
 ACT.puntile=b=>{const st=Q&&Q.prac&&Q.prac.steps[Q.prac.i];if(!st||st.done)return;st.e.ans.splice(+b.dataset.p,1);Q.force=true;rerender()};
 ACT.pkb=()=>{const st=Q&&Q.prac&&Q.prac.steps[Q.prac.i];if(!st||st.done)return;st.e.kb=!st.e.kb;S.settings.kbja=st.e.kb;persistSettings();Q.force=true;rerender();const t=$('#ptyped');if(t)t.focus()};
@@ -1127,6 +1170,7 @@ function renderW(el,top,k){
   ${wwordsHTML(k)}
   <p class="kq">Write the kanji for <b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${esc([...K.on.slice(0,2),...K.kun.slice(0,2)].join('・'))}</span></p>
   <p class="muted small">${plural(K.s,'stroke')} · ${S.settings.check==='stroke'?'each stroke is checked as you draw':'press Check when you finish'}</p>
+  ${partsHintHTML(k)}
   </div><div class="padhost"></div><div class="after"></div></div><div class="gr"></div>`;
  Q.pad=Pad($('.padhost',el),k,{onDone:r=>{
   if(!Q||!Q.pad||Q.cur!=='w:'+k)return;
@@ -1501,10 +1545,10 @@ function renderWL(el){
   el.innerHTML=`<div class="donebox"><span class="stamp">よく<br>できました</span><h1>Writing lesson done</h1><p class="muted">${WL.perfect} of ${wrote} written without a miss.${WL.known?` ${WL.known} you could already write ${WL.known===1?'was':'were'} marked as known.`:''}</p><div class="chips"><button class="btn pri" data-act="startWriting">Another writing lesson</button><a class="btn" href="#today">Today's plan</a></div></div>`;return}
  const it=WL.items[WL.i],k=it.k,K=D.K[k],rd=esc([...K.on.slice(0,2),...K.kun.slice(0,2)].join('・'));
  let prompt;
- if(it.t==='try'){const ex=writeWord(k);prompt=`<p class="kind">New kanji: can you write it already?</p>${wwordsHTML(k)}<p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><div class="trybar"><span class="muted small">Get it right from memory and it's marked as known.</span><button class="btn sm" data-act="wltrace">I can't yet, trace it</button></div>`}
- else if(it.t==='trace')prompt=`<p class="kind">New kanji: trace it</p><p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><p class="muted small">Follow the pale shape stroke by stroke. The red stroke and dot show what comes next. You'll write it from memory in a moment.</p>`;
- else if(it.t==='kaki'){const s=it.s||(it.s=sentFor(k));prompt=`<p class="kind">Write the missing kanji</p><p class="wword jp" style="font-size:30px;line-height:1.9">${furi(s.c.join(''),true,k)}</p><p class="muted">${esc(s.en)}</p>`}
- else{const ex=writeWord(k);prompt=`<p class="kind">Write the kanji</p>${wwordsHTML(k)}<p class="kq">${esc(K.m.slice(0,3).join(', '))}<span class="jp">${rd}</span></p>`}
+ if(it.t==='try'){const ex=writeWord(k);prompt=`<p class="kind">New kanji: can you write it already?</p>${wwordsHTML(k)}<p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><div class="trybar"><span class="muted small">Get it right from memory and it's marked as known.</span><button class="btn sm" data-act="wltrace">I can't yet, trace it</button></div>${partsHintHTML(k)}`}
+ else if(it.t==='trace')prompt=`<p class="kind">New kanji: trace it</p><p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><p class="muted small">Follow the pale shape stroke by stroke. The red stroke and dot show what comes next. You'll write it from memory in a moment.</p>${partsHTML(k,{used:false})}`;
+ else if(it.t==='kaki'){const s=it.s||(it.s=sentFor(k));prompt=`<p class="kind">Write the missing kanji</p><p class="wword jp" style="font-size:30px;line-height:1.9">${furi(s.c.join(''),true,k)}</p><p class="muted">${esc(s.en)}</p>${partsHintHTML(k)}`}
+ else{const ex=writeWord(k);prompt=`<p class="kind">Write the kanji</p>${wwordsHTML(k)}<p class="kq">${esc(K.m.slice(0,3).join(', '))}<span class="jp">${rd}</span></p>${partsHintHTML(k)}`}
  el.innerHTML=`<div class="lessonwrap">${head}<div class="wcard"><div class="wq">${prompt}</div><div class="padhost"></div><div class="after"></div></div><div class="wlfoot"></div></div>`;
  WL.pad=Pad($('.padhost',el),k,{mode:it.t==='trace'?'stroke':S.settings.check,trace:it.t==='trace',onDone:r=>{
   if(!WL||WL.items[WL.i]!==it)return;
@@ -2083,6 +2127,7 @@ async function boot(){
  initCaps();
  getJSON('data/words.json','Words').then(ws=>{D.words=ws;const by={};for(const w of ws){D.W[w.i]=w;for(const c of new Set(w.w))if(D.K[c])(by[c]||(by[c]=[])).push(w)}for(const c in by)by[c].sort((a,b)=>(a.u||0)-(b.u||0)||b.l-a.l||a.w.length-b.w.length);D.byK=by;wordCache.sig='';checkPlan();rerender()}).catch(e=>console.error(e));
  getJSON('data/strokes.json','Stroke order').then(s=>{D.strokes=Object.fromEntries(s);if(cur==='study'||(cur==='lesson'&&WL))rerender()}).catch(e=>console.error(e));
+ getJSON('data/parts.json','Kanji parts').then(p=>{D.parts=p;if(cur==='study'||cur==='kanji'||(cur==='lesson'&&WL))rerender()}).catch(e=>console.error(e));
 }
 function apiSample(key){
  return async(prompt,opts={})=>{
