@@ -1185,7 +1185,7 @@ function renderV(el,top,key){
  const disp=w.u?w.r:w.w;
  if(!Q.shown){el.innerHTML=top+`<div class="front"><span class="tag">JLPT N${w.l} word${w.u?' · usually written in kana':''} · Reading and meaning?</span><p class="wordbig jp">${esc(disp)}</p><button class="btn pri reveal" data-act="show">Show answer</button></div>`;return}
  el.innerHTML=top+`<div class="front"><p class="wordbig jp">${w.u?esc(w.r):furi(w.f)}</p><div style="display:flex;align-items:center;gap:8px"><p class="wmeaning">${esc(w.m)}</p>${spkBtn(readOf(w.f))}</div>
- ${w.u?`<p class="small muted">Usually written in kana. Kanji spelling, rarely used: <span class="jp">${esc(w.w)}</span></p>`:breakdownHTML(w)}</div>
+ ${w.ra?`<p class="small muted">Also read <span class="jp">${esc(w.ra.join('・'))}</span>${w.rn?` (${esc(w.rn)})`:''}.</p>`:''}${w.u?`<p class="small muted">Usually written in kana. Kanji spelling, rarely used: <span class="jp">${esc(w.w)}</span></p>`:breakdownHTML(w)}</div>
  <div style="max-width:720px;margin:0 auto">${sentBlock(disp,'v',w.i)}</div>`+footFor(key);
  if(S.settings.autoplay)say(readOf(w.f));
 }
@@ -1261,13 +1261,13 @@ function quizPool(levels,src){if(!D.words)return [];const L2=new Set(levels);let
 function readingOpts(w,pool){
  const segs=parseF(w.f),correct=readOf(w.f),alts=new Set();
  segs.forEach((s,i)=>{if(!s.r||s.t.length!==1||!D.K[s.t])return;const K=D.K[s.t];for(const c of [...K.on.map(o=>k2h(o)),...K.kun.map(kunStem)]){if(!c||c===s.r)continue;const alt=segs.map((x,j)=>j===i?c:(x.r||x.t)).join('');if(alt!==correct)alts.add(alt)}});
- const arr=shuffle([...alts]).slice(0,3);
+ const ok=new Set([correct,...(w.ra||[])]);for(const a of [...alts])if(ok.has(a))alts.delete(a);const arr=shuffle([...alts]).slice(0,3);
  const tw=[correct.replace(/(.)う$/,'$1'),correct.replace(/ょう/,'よう'),correct.replace(/([かきくけこさしすせそたちつてとぱぴぷぺぽ])/,'っ$1'),correct.replace(/っ/,'')].filter(x=>x&&x!==correct);
- for(const t of shuffle(tw))if(arr.length<3&&!arr.includes(t))arr.push(t);
- for(const o of shuffle(pool.filter(x=>x!==w&&Math.abs(x.r.length-correct.length)<=1)).map(x=>x.r)){if(arr.length>=3)break;if(o!==correct&&!arr.includes(o))arr.push(o)}
+ for(const t of shuffle(tw))if(arr.length<3&&!arr.includes(t)&&!ok.has(t))arr.push(t);
+ for(const o of shuffle(pool.filter(x=>x!==w&&Math.abs(x.r.length-correct.length)<=1)).map(x=>x.r)){if(arr.length>=3)break;if(!ok.has(o)&&!arr.includes(o))arr.push(o)}
  return shuffle([correct,...arr]);
 }
-const qOK=(q,i)=>q.dir==='wr'?q.ropts[i]===readOf(q.w.f):q.opts[i]===q.w;
+const qOK=(q,i)=>q.dir==='wr'?(q.ropts[i]===readOf(q.w.f)||(q.w.ra||[]).includes(q.ropts[i])):q.opts[i]===q.w;
 function mkQ(w,pool,dir){if(dir==='wr')return {w,ropts:readingOpts(w,pool),dir,pick:-1};const same=pool.filter(x=>x!==w&&x.p===w.p&&short(x.m,1)!==short(w.m,1)&&x.w!==w.w);const others=shuffle(same.length>=3?same:pool.filter(x=>x!==w&&x.w!==w.w)).slice(0,3);return {w,opts:shuffle([w,...others]),dir,pick:-1}}
 ACT.startLesson=()=>{
  if(!D.ready)return;if(planLocked()){WL=null;GS=null;L=null;CV=null;if(location.hash!=='#lesson')location.hash='lesson';else rerender();return}const lv=S.settings.lessonLv;const ss=pickSentences(lv,9);
