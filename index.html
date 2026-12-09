@@ -70,6 +70,31 @@ body[data-setup="1"] .top .nav{visibility:hidden}
 .pstory{margin:10px 0 0;font-size:16px;line-height:1.5}
 .pused{margin:6px 0 0}.pself{margin:0}
 .phintbox{margin-top:10px}.phintbox .parts{margin:0}
+/* kana (public copy) */
+body:not([data-pub="1"]) .pubonly{display:none!important}
+body[data-pub="1"] .tabbar{grid-template-columns:repeat(6,1fr)}
+body[data-pub="1"] .tabbar a{font-size:11px}
+.ktabs{margin:12px 0}
+.kgroups{margin:10px 0 4px;align-items:center}
+.kmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 10px}
+.kgh{margin:22px 0 8px;font-size:17px}
+.kchart{display:flex;flex-direction:column;gap:6px}
+.krow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.kchart.combo .krow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ktile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 2px 6px;border-radius:10px;border:1px solid var(--line);border-bottom-width:3px;background:var(--card);color:inherit;font:inherit;cursor:pointer;min-height:64px}
+.ktile span{font-size:26px;line-height:1.15}.ktile small{color:var(--mute);font-size:12px}
+.ktile.m1{border-bottom-color:var(--amber)}.ktile.m2{border-bottom-color:var(--ok)}.ktile.m3{border-bottom-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.ktile.mini{display:inline-block;min-height:0;width:16px;height:12px;padding:0;vertical-align:-1px;margin:0 2px 0 10px}
+.kkey{margin-top:14px}
+.kdetail .kdhead,.kintro{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.kintro{justify-content:center;flex-direction:column;margin:10px 0 18px}
+.kdetail .so,.kintro .so{width:130px;height:130px}
+.kbig{font-size:96px;line-height:1}.kbig2{font-size:22px;margin:0 0 4px}.kbig2 .jp{font-size:40px}
+.kq1{font-size:96px!important}
+.kopt{font-size:30px}
+.kpad{max-width:360px;margin:0 auto}
+.kres{text-align:center;margin-top:10px}
+.kanacard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border-left:4px solid var(--blue)}
 </style>
 </head>
 <body>
@@ -136,7 +161,7 @@ main{max-width:1120px;margin:0 auto;padding:24px max(4vw,16px) 120px}
 <header class="top">
  <a class="brand" href="#today"><span class="seal" aria-hidden="true">練</span><span><b>練習帳</b><small>Kanji, words &amp; sentences by JLPT level</small></span></a>
  <nav class="nav" aria-label="Main">
-  <a href="#today" data-v="today">Today</a><a href="#lesson" data-v="lesson">Lessons</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#kanji" data-v="kanji">Kanji</a><a href="#options" data-v="options">Options</a>
+  <a href="#today" data-v="today">Today</a><a href="#lesson" data-v="lesson">Lessons</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#kanji" data-v="kanji">Kanji</a><a href="#kana" data-v="kana" class="pubonly">Kana</a><a href="#options" data-v="options">Options</a>
  </nav>
  <span class="sync" id="sync" title="Where your progress is saved"><i></i><span>Loading…</span></span>
 </header>
@@ -353,6 +378,7 @@ main{max-width:1120px;margin:0 auto;padding:24px max(4vw,16px) 120px}
 .credit a{color:inherit}
 </style>
 <section class="view" id="v-kanji" hidden></section>
+<section class="view" id="v-kana" hidden></section>
 
 <style>
 .opts{display:grid;gap:18px;max-width:760px;margin-top:16px}
@@ -389,6 +415,7 @@ main{max-width:1120px;margin:0 auto;padding:24px max(4vw,16px) 120px}
  <a href="#lesson" data-v="lesson"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H10l-6 4z"/></svg>Lessons</a>
  <a href="#quiz" data-v="quiz"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>Quiz</a>
  <a href="#kanji" data-v="kanji"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18"/><path d="M12 3v18M3 12h18" stroke-dasharray="2 2"/></svg>Kanji</a>
+ <a href="#kana" data-v="kana" class="pubonly"><svg width="22" height="22" viewBox="0 0 24 24"><text x="12" y="18" text-anchor="middle" font-size="17" fill="currentColor">あ</text></svg>Kana</a>
  <a href="#options" data-v="options"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Options</a>
 </nav>
 
@@ -496,6 +523,7 @@ const dayKey=n=>{const d=new Date(n*DAY);return d.getUTCFullYear()+'-'+String(d.
 const D={ready:false,kanji:[],K:{},strokes:null,words:null,W:{},byK:{},sentences:[],dialogues:[],grammar:[],G:{},anki:{},loadMsg:''};
 const PUBLIC=true; // the public GitHub Pages copy sets this to true: no Claude account, own level, own sync
 const DEF={levels:[5,4,3,2,1],extra:{5:true,4:true,3:false,2:false},pick:{},newR:10,newW:10,newV:15,writeAfter:true,check:'stroke',lenient:'normal',wordsMine:true,furi:true,voice:'auto',rate:1,listen:true,speak:true,lessonLv:5,qlv:[5],qsrc:'mine',qdir:'wm',qn:10,qfuri:true,autoplay:false,plan:'standard',strict:true,mig1:0,mig2:0,remindAt:'19:00',checkAt:'21:58',apiKey:'',smart:true,font:'def',wsent:true,wwrite:true};
+if(PUBLIC)document.body.dataset.pub='1';
 if(PUBLIC)Object.assign(DEF,{extra:{5:true,4:true,3:true,2:true,1:true},mig1:1,mig2:1,setup:0});
 let S={settings:{...DEF},cards:{},log:{},gen:[],gconv:[],sent:{},conv:{},gram:{},wstat:{},exs:{},gx:{},imported:0};
 const LSKEY='renshucho-v1';
@@ -789,9 +817,9 @@ function wordBreakdown(w){
 const breakdownHTML=w=>`<div class="kchips">${wordBreakdown(w).map(b=>`<button class="kchip" data-act="kanji" data-k="${esc(b.k)}"><span class="jp">${esc(b.k)}</span><span class="small">${b.r?`<b class="jp">${esc(b.r)}</b> `:''}${esc(b.t)}<br><span class="muted">${esc(b.m)}</span></span></button>`).join('')}</div>`;
 // ================= routing =================
 let cur='today';
-const VIEWS={today:renderToday,study:renderStudy,lesson:renderLesson,grammar:renderGrammar,quiz:renderQuiz,kanji:renderKanji,options:renderOptions};
-function route(){let h=location.hash.slice(1)||'today';if(PUBLIC&&h.startsWith('sync=')){PEND_SYNC=h.slice(5);history.replaceState(null,'',location.pathname+location.search+'#today');h='today';if(D.ready)setTimeout(connectPending,0)}if(needSetup())h='today';try{if(['today','lesson','grammar','quiz','kanji','options'].includes(h))localStorage.setItem('renshucho-tab',h)}catch(e){}if(!VIEWS[h])h='today';cur=h;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h==='study'&&a.dataset.v==='today')||(h==='grammar'&&a.dataset.v==='lesson')));rerender()}
-function rerender(){applyFont();if(PUBLIC)document.body.dataset.setup=needSetup()?'1':'';document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
+const VIEWS={today:renderToday,study:renderStudy,lesson:renderLesson,grammar:renderGrammar,quiz:renderQuiz,kanji:renderKanji,kana:renderKana,options:renderOptions};
+function route(){let h=location.hash.slice(1)||'today';if(PUBLIC&&h.startsWith('sync=')){PEND_SYNC=h.slice(5);history.replaceState(null,'',location.pathname+location.search+'#today');h='today';if(D.ready)setTimeout(connectPending,0)}if(needSetup())h='today';try{if(['today','lesson','grammar','quiz','kanji','kana','options'].includes(h))localStorage.setItem('renshucho-tab',h)}catch(e){}if(!VIEWS[h])h='today';cur=h;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h==='study'&&a.dataset.v==='today')||(h==='grammar'&&a.dataset.v==='lesson')));rerender()}
+function rerender(){applyFont();if(PUBLIC)document.body.dataset.setup=needSetup()?'1':'';document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ)||(cur==='kana'&&KN))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 const ACT={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
@@ -1964,7 +1992,7 @@ function webDict(){
 }
 
 // ---------- first-run setup: a short level check, or pick a level ----------
-const LVINFO={5:['Beginner','You read hiragana and katakana and know a few words.'],4:['Elementary','You know basic words, kanji like 日・月・人 and polite sentences.'],3:['Intermediate','You follow everyday conversations and read simple texts with some help.'],2:['Upper intermediate','You read most everyday Japanese. Kanji and words go up to N2 here; grammar lessons stop at N3.'],1:['Advanced','N1 words are here, but only a few N1 kanji so far.']};
+const LVINFO={5:['Beginner','You\'re new, or know a few words. Can\'t read hiragana and katakana yet? The Kana tab teaches them.'],4:['Elementary','You know basic words, kanji like 日・月・人 and polite sentences.'],3:['Intermediate','You follow everyday conversations and read simple texts with some help.'],2:['Upper intermediate','You read most everyday Japanese. Kanji and words go up to N2 here; grammar lessons stop at N3.'],1:['Advanced','N1 words are here, but only a few N1 kanji so far.']};
 const lvRange=lv=>lv>=5?'':lv===4?'N5':lv===3?'N5 and N4':'N5 to N'+(lv+1);
 // words whose kanji are no harder than the word's own level, so the check is fair
 function ptPool(l){return (D.words||[]).filter(w=>w.l===l&&!w.u&&!w.o&&KR.test(w.w)&&readOf(w.f)!==w.w&&[...w.w].every(c=>!KR.test(c)||(D.K[c]&&D.K[c].l>=l)))}
@@ -2010,6 +2038,7 @@ function renderSetup(el){
   el.innerHTML=suPage(`<h1>Can you already write the ${r} kanji by hand?</h1><p>Kanji writing is practised stroke by stroke on the screen. Readings and words start at N${T.start} either way.</p>
    <button class="setopt" data-act="suWrite" data-y="1"><b>Yes, I can write them</b><small>Writing starts at N${T.start} too.</small></button>
    <button class="setopt" data-act="suWrite" data-y="0"><b>Not yet, practise them too</b><small>Writing starts at N5. Kanji you write well the first time are marked as known, so it won't drag.</small></button>`);return}
+ if(T.step==='font'){el.innerHTML=suPage(`<h1>Pick a font</h1><p>For the whole site and the Japanese in it. You can change it any time at the top of Options.</p>${fontCard().replace('<div class="card"><h2>Font</h2>','<div>')}<button class="btn pri" style="margin-top:16px" data-act="suFontDone">Start studying</button>`);return}
  if(T.step==='plan'){
   el.innerHTML=suPage(`<h1>How much time a day?</h1><p>Every day has a plan: reviews first, then new words, kanji, a grammar point and a short lesson. You can change this later in Options.</p>
    ${Object.entries(PLANS).map(([k,p])=>`<button class="setopt ${k==='standard'?'pri':''}" data-act="suPlan" data-p="${k}"><b>${esc(p.label)}</b><small>${p.newV} new words and ${p.newR} new kanji a day, plus reviews.</small></button>`).join('')}`);return}
@@ -2030,9 +2059,11 @@ ACT.suAns=b=>{const T=SU;if(!T||T.step!=='test')return;const q=T.qs[T.i];if(q.pi
   rerender()},ok?450:q.dk?300:1600)};
 ACT.suStart=b=>{const l=+b.dataset.l;SU={...SU,start:l};if(l<5)SU.step='write';else{SU.wfrom=5;SU.step='plan'}rerender();window.scrollTo(0,0)};
 ACT.suWrite=b=>{SU.wfrom=b.dataset.y==='1'?SU.start:5;SU.step='plan';rerender();window.scrollTo(0,0)};
+ACT.suFontDone=()=>{SU.fontDone=1;ACT.suPlan({dataset:{p:SU.plan}})};
 ACT.suPlan=b=>{const p=PLANS[b.dataset.p]?b.dataset.p:'standard',s=SU.start,st=S.settings,lv=LV.filter(l=>l<=s);
  st.levels=lv;st.wlevels=LV.filter(l=>l<=SU.wfrom);st.extra={5:true,4:true,3:true,2:true,1:true};
  st.lessonLv=Math.max(3,s);st.qlv=[s];st.plan=p;st.newV=PLANS[p].newV;st.newR=PLANS[p].newR;
+ if(!SU.fontDone){SU.plan=p;SU.step='font';persistSettings();rerender();window.scrollTo(0,0);return}
  st.setup={lv:s,w:SU.wfrom,at:Date.now()};SU=null;persistSettings();checkPlan();
  if(location.hash!=='#today')location.hash='today';rerender();window.scrollTo(0,0);toast('All set. Today\'s plan is ready.')};
 // Options: writing levels and redoing the check
@@ -2061,6 +2092,100 @@ function publicSyncCard(g){
   <div class="chips"><button class="btn sm" data-act="gsNow">Sync now</button><button class="btn sm ghost" data-act="gsSteps">Setup steps</button><button class="btn sm ghost" data-act="gsOff">${GSY.off?'Tap again to turn off':'Turn off sync'}</button></div><p class="small muted" id="gsMsg"></p></div>`;
 }
 
+// ================= KANA (public copy): hiragana and katakana — chart, reading, listening and writing practice =================
+let KN=null,KD='';
+const KG={basic:'Basic',dakuten:'Dakuten (が, ぱ)',combo:'Combinations'};
+function kanaLoad(){if(D.kana||D.kanaLoading)return;D.kanaLoading=1;getJSON('data/kana.json','Kana').then(d=>{D.kana=d.kana;D.kstrokes=d.strokes;D.strokes=Object.assign(D.strokes||{},d.strokes);if(cur==='kana'||cur==='today')rerender()}).catch(e=>{D.kanaLoading=0;console.error(e)})}
+const kstat=(m,c)=>S.wstat['k'+m+':'+c]||null;           // [tries, misses, time, streak, box 0–5]
+const kbox=(c)=>{const a=kstat('r',c),b=kstat('w',c);return Math.max(a?a[4]||0:0,b?b[4]||0:0)};
+const kLearned=c=>kbox(c)>=3;
+function kanaRec(m,c,ok){const k='k'+m+':'+c,x=S.wstat[k]||[0,0,0,0,0];const v=[x[0]+1,x[1]+(ok?0:1),Date.now(),ok?(x[3]||0)+1:0,ok?Math.min(5,(x[4]||0)+1):Math.max(0,(x[4]||0)-2)];S.wstat[k]=v;queue('wstat',{c:{[k]:v}})}
+function kanaPool(t,gs,write){return (D.kana||[]).filter(k=>k.t===t&&gs.includes(k.g)&&(!write||k.g!=='combo'))}
+function kanaPick(mode,t,gs,n=15){
+ const pool=kanaPool(t,gs,mode==='w'),seen=[],fresh=[];
+ for(const k of pool)(kstat(mode,k.c)?seen:fresh).push(k);
+ seen.sort((a,b)=>{const x=kstat(mode,a.c),y=kstat(mode,b.c);return (x[4]||0)-(y[4]||0)||x[2]-y[2]});
+ const weak=seen.filter(k=>(kstat(mode,k.c)[4]||0)<4);
+ const nNew=Math.min(fresh.length,weak.length>8?2:5);
+ let pick=[...fresh.slice(0,nNew),...weak.slice(0,n)].slice(0,n);
+ if(pick.length<n)pick=[...pick,...shuffle(seen.filter(k=>!pick.includes(k))).slice(0,n-pick.length)];
+ if(pick.length<n)pick=[...pick,...fresh.slice(nNew,nNew+n-pick.length)];
+ const newOnes=pick.filter(k=>!kstat(mode,k.c));
+ return [...newOnes,...shuffle(pick.filter(k=>!newOnes.includes(k)))].map(k=>({k,isNew:!kstat(mode,k.c)}));
+}
+function kanaOpts(k,field){const pool=(D.kana||[]).filter(x=>x.t===k.t&&x[field]!==k[field]&&(k.g==='combo')===(x.g==='combo'));
+ const near=pool.filter(x=>x.row===k.row||x.r.slice(-1)===k.r.slice(-1));const out=[];
+ for(const x of [...shuffle(near),...shuffle(pool)]){if(out.length>=3)break;if(!out.includes(x[field])&&x[field]!==k[field])out.push(x[field])}
+ return shuffle([k[field],...out])}
+function kanaTile(k){const b=kbox(k.c),lv=b>=4?3:b>=3?2:b>=1?1:0;return `<button class="ktile m${lv}" data-act="kOpen" data-c="${esc(k.c)}" aria-label="${esc(k.c)} ${esc(k.r)}"><span class="jp">${esc(k.c)}</span><small>${esc(k.r)}</small></button>`}
+function renderKana(){
+ const el=$('#v-kana');kanaLoad();
+ if(!D.kana){el.innerHTML='<p class="muted">Loading kana…</p>';return}
+ if(KN)return renderKanaQ(el);
+ const st=S.settings,t=st.kanaT||'h',gs=st.kanaG||['basic'],name=t==='h'?'Hiragana':'Katakana';
+ const all=(D.kana||[]).filter(k=>k.t===t),basic=all.filter(k=>k.g==='basic'),learned=all.filter(k=>kLearned(k.c)).length;
+ const rows={};for(const k of all)(rows[k.g+'|'+k.row]=rows[k.g+'|'+k.row]||[]).push(k);
+ const detail=KD?(()=>{const k=D.kana.find(x=>x.c===KD);if(!k)return '';const a=kstat('r',k.c),w=kstat('w',k.c);
+  return `<div class="card kdetail"><div class="kdhead">${D.kstrokes[k.c]?strokeSVG(k.c):`<span class="kbig jp">${esc(k.c)}</span>`}<div><p class="kbig2"><span class="jp">${esc(k.c)}</span> <b>${esc(k.r)}</b></p>
+   <p class="small muted">${a?`Reading: ${a[0]-a[1]} of ${a[0]} right. `:''}${w?`Writing: ${w[0]-w[1]} of ${w[0]} right.`:''}${!a&&!w?'Not practised yet.':''}</p>
+   <div class="chips">${spkBtn(k.c)}${D.kstrokes[k.c]?`<button class="btn sm" data-act="kWriteOne" data-c="${esc(k.c)}">Write it</button>`:''}<button class="btn sm ghost" data-act="kClose">Close</button></div></div></div></div>`})():'';
+ el.innerHTML=`<h1>Kana</h1><p class="muted">Japanese uses two sound alphabets: hiragana for Japanese words and grammar, katakana for words from other languages and names. Learn them before kanji: every reading in 練習帳 is written in kana.</p>
+ <div class="chips ktabs">${[['h','Hiragana ひらがな'],['k','Katakana カタカナ']].map(([v,l])=>`<button class="chip" data-act="kT" data-t="${v}" aria-pressed="${t===v}">${l}</button>`).join('')}</div>
+ <div class="card"><h2>Practise ${name}</h2><p class="small muted">${learned} of ${all.length} learned · ${basic.filter(k=>kLearned(k.c)).length} of ${basic.length} basic. New ones come in chart order, a few at a time, and the ones you miss come back more often.</p>
+  <div class="chips kgroups"><span class="small muted">Include:</span>${Object.entries(KG).map(([g,l])=>`<button class="chip" data-act="kG" data-g="${g}" aria-pressed="${gs.includes(g)}">${l}</button>`).join('')}</div>
+  <div class="kmodes">
+   <button class="setopt" data-act="kStart" data-m="r"><b>Read</b><small>See a kana, pick how it sounds.</small></button>
+   <button class="setopt" data-act="kStart" data-m="l"><b>Listen</b><small>Hear a sound, pick the kana.</small></button>
+   <button class="setopt" data-act="kStart" data-m="w"><b>Write</b><small>Write it stroke by stroke. New ones are traced first.</small></button></div></div>
+ ${detail}
+ ${['basic','dakuten','combo'].map(g=>`<h2 class="kgh">${KG[g]}</h2><div class="kchart ${g}">${Object.entries(rows).filter(([key])=>key.startsWith(g+'|')).map(([,ks])=>`<div class="krow">${ks.map(kanaTile).join('')}</div>`).join('')}</div>`).join('')}
+ <p class="small muted kkey"><span class="ktile m0 mini"></span> new <span class="ktile m1 mini"></span> started <span class="ktile m2 mini"></span> learned <span class="ktile m3 mini"></span> strong</p>`;
+}
+function renderKanaQ(el){
+ const T=KN;if(T.i>=T.items.length){const qs=T.items.filter(x=>!x.intro&&!x.again),ok=qs.filter(x=>x.ok).length;
+  el.innerHTML=`<div class="setup"><h1>${ok===qs.length?'All right!':`${ok} of ${qs.length} right`}</h1><p class="lead">${T.missed.length?`Worth another look: <span class="jp">${esc([...new Set(T.missed)].join(' '))}</span>`:'Nothing to go over again.'}</p>
+   <button class="setopt pri" data-act="kStart" data-m="${T.mode}"><b>Practise again</b><small>A new set, weighted to the ones you missed.</small></button><button class="setopt" data-act="kEnd"><b>Back to the chart</b></button></div>`;return}
+ const it=T.items[T.i],k=it.k,head=`<div class="sutop"><span class="small muted">${T.mode==='r'?'Read':T.mode==='l'?'Listen':'Write'} · ${Math.min(T.items.slice(0,T.i+1).filter(x=>!x.intro&&!x.again).length+(it.intro?1:0),T.items.filter(x=>!x.intro&&!x.again).length)} of ${T.items.filter(x=>!x.intro&&!x.again).length}${it.again?' · again':''}</span><button class="btn sm ghost" data-act="kEnd">End</button></div>`;
+ if(it.intro){el.innerHTML=`<div class="setup">${head}<p class="kind">New ${k.t==='h'?'hiragana':'katakana'}</p><div class="kintro">${D.kstrokes[k.c]?strokeSVG(k.c):`<span class="kbig jp">${esc(k.c)}</span>`}<p class="kbig2"><span class="jp">${esc(k.c)}</span> = <b>${esc(k.r)}</b></p></div>
+   <div class="chips" style="justify-content:center">${spkBtn(k.c)}<button class="btn pri" data-act="kNext">Got it</button></div></div>`;say(k.c);return}
+ if(T.mode==='w'){const trace=it.isNew&&!it.traced;
+  el.innerHTML=`<div class="setup">${head}<p class="kind">${trace?'Trace it':'Write it'}</p><p class="qword">${esc(k.r)} <span class="small muted">${k.t==='h'?'hiragana':'katakana'}</span> ${spkBtn(k.c)}</p><div class="padhost kpad"></div><div class="kres"></div></div>`;
+  const pad=Pad($('.padhost',el),k.c,{mode:'stroke',trace,onDone:r=>{const ok=!trace&&r.perfect;if(!trace)kanaRec('w',k.c,ok);it.ok=ok;if(!ok&&!trace)T.missed.push(k.c);say(k.c);
+   if(trace){it.traced=true;$('.kres',el).innerHTML=`<div class="chips" style="justify-content:center"><button class="btn pri" data-act="kRedo">Now from memory</button></div>`;return}
+   if(!ok&&!it.again){T.items.splice(Math.min(T.items.length,T.i+4),0,{k,again:1})}
+   $('.kres',el).innerHTML=`<p class="${ok?'ckok':'ckbad'}">${ok?'Right!':r.revealed?'Shown — it comes back in a moment.':'Close — check the stroke order.'}</p><div class="chips" style="justify-content:center"><button class="btn pri" data-act="kNext">Next</button></div>`}});
+  return}
+ const field=T.mode==='r'?'r':'c',opts=it.opts||(it.opts=kanaOpts(k,field)),done=it.pick!=null;
+ const good=i=>opts[i]===k[field];
+ el.innerHTML=`<div class="setup">${head}<div class="ckwrap"><p class="kind">${T.mode==='r'?'How is it read?':'Which kana did you hear?'}</p>
+  ${T.mode==='r'?`<p class="qword jp kq1">${esc(k.c)}</p>`:`<p class="qword"><button class="btn" data-act="kSay" data-c="${esc(k.c)}">${ICON.spk||'▶'} Play again</button></p>`}
+  <div class="qopts">${opts.map((o,i)=>`<button class="choice ${done?(good(i)?'good':i===it.pick?'bad':''):''}" data-act="kAns" data-i="${i}" ${done?'disabled':''}>${T.mode==='r'?esc(o):`<span class="jp kopt">${esc(o)}</span>`}</button>`).join('')}</div>
+  ${done?`<p class="small muted suans"><span class="jp">${esc(k.c)}</span> is ${esc(k.r)}</p><div class="chips" style="justify-content:center"><button class="btn pri" data-act="kNext">Next</button></div>`:''}</div></div>`;
+ if(T.mode==='l'&&!done&&!it.played){it.played=1;say(k.c)}
+}
+ACT.kT=b=>{S.settings.kanaT=b.dataset.t;KD='';persistSettings();rerender()};
+ACT.kG=b=>{const g=b.dataset.g,s=new Set(S.settings.kanaG||['basic']);s.has(g)?s.delete(g):s.add(g);if(!s.size)s.add('basic');S.settings.kanaG=['basic','dakuten','combo'].filter(x=>s.has(x));persistSettings();rerender()};
+ACT.kOpen=b=>{KD=b.dataset.c;say(KD);rerender();const d=$('.kdetail');d&&d.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ACT.kClose=()=>{KD='';rerender()};
+ACT.kSay=b=>say(b.dataset.c);
+ACT.kStart=b=>{const m=b.dataset.m,t=S.settings.kanaT||'h',gs=S.settings.kanaG||['basic'];const picks=kanaPick(m==='l'?'r':m,t,gs);
+ if(!picks.length){toast('Nothing to practise in those groups.');return}
+ const items=[];for(const p of picks){if(p.isNew&&m!=='w')items.push({k:p.k,intro:1});items.push({k:p.k,isNew:p.isNew})}
+ KN={mode:m,items,i:0,missed:[]};rerender();window.scrollTo(0,0)};
+ACT.kWriteOne=b=>{const k=D.kana.find(x=>x.c===b.dataset.c);if(!k)return;KN={mode:'w',items:[{k,isNew:!kstat('w',k.c)},{k,isNew:false}],i:0,missed:[]};KD='';rerender();window.scrollTo(0,0)};
+ACT.kAns=b=>{const T=KN,it=T&&T.items[T.i];if(!it||it.pick!=null)return;it.pick=+b.dataset.i;const field=T.mode==='r'?'r':'c',ok=it.opts[it.pick]===it.k[field];
+ it.ok=ok;kanaRec('r',it.k.c,ok);buzz(ok?'success':'error');if(T.mode==='r')say(it.k.c);
+ if(!ok){T.missed.push(it.k.c);if(!it.again)T.items.splice(Math.min(T.items.length,T.i+4),0,{k:it.k,again:1})}
+ if(ok&&!$('.kres')){rerender();setTimeout(()=>{if(KN===T&&T.items[T.i]===it){T.i++;rerender()}},700);return}rerender()};
+ACT.kNext=()=>{if(!KN)return;KN.i++;rerender();window.scrollTo(0,0)};
+ACT.kRedo=()=>{rerender()};
+ACT.kEnd=()=>{KN=null;rerender();window.scrollTo(0,0)};
+function kanaTodayCard(){if(!PUBLIC)return '';kanaLoad();if(!D.kana)return '';
+ const lv=S.settings.setup&&S.settings.setup.lv;const hb=D.kana.filter(k=>k.t==='h'&&k.g==='basic'),kb=D.kana.filter(k=>k.t==='k'&&k.g==='basic');
+ const h=hb.filter(k=>kLearned(k.c)).length,k=kb.filter(k=>kLearned(k.c)).length,started=D.kana.some(x=>kstat('r',x.c)||kstat('w',x.c));
+ if(!started&&lv!==5)return '';if(h===hb.length&&k===kb.length)return '';
+ return `<a class="card kanacard" href="#kana"><b>Kana practice</b><span class="small muted">Hiragana ${h}/${hb.length} · Katakana ${k}/${kb.length} learned. A few minutes a day until they're automatic.</span></a>`}
+
 // ================= OPTIONS =================
 function renderOptions(){
  const el=$('#v-options');if(!D.ready){el.innerHTML='<p class="muted">Loading…</p>';return}
@@ -2069,7 +2194,7 @@ function renderOptions(){
  const chk=(k,lab,sub)=>`<div class="opt"><label for="o-${k}">${lab}<small>${sub}</small></label><input id="o-${k}" type="checkbox" data-set="${k}" ${st[k]?'checked':''}></div>`;
  const sel=(k,lab,sub,opts)=>`<div class="opt"><label for="o-${k}">${lab}<small>${sub}</small></label><select id="o-${k}" data-set="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(st[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select></div>`;
  el.innerHTML=`<h1>Options</h1><div class="opts">
- <div class="card"><h2>Daily plan</h2>${sel('plan','Plan size','Sets new words, kanji and grammar per day. Changing it resets the numbers below.',Object.entries(PLANS).map(([k,v])=>[k,v.label]))}${chk('strict','Strict mode','Due reviews must be cleared before new words, kanji, grammar and lessons unlock.')}</div>
+ ${PUBLIC?fontCard():''} <div class="card"><h2>Daily plan</h2>${sel('plan','Plan size','Sets new words, kanji and grammar per day. Changing it resets the numbers below.',Object.entries(PLANS).map(([k,v])=>[k,v.label]))}${chk('strict','Strict mode','Due reviews must be cleared before new words, kanji, grammar and lessons unlock.')}</div>
  <div class="card"><h2>What to study</h2>
   <div class="opt"><label>JLPT levels<small>${PUBLIC?'New cards come from the easiest level you pick first.':'New cards come N5 first, then in your Anki deck\'s order.'}</small></label><div class="chips">${LV.map(l=>`<button class="chip" data-act="lvl" data-l="${l}" aria-pressed="${st.levels.includes(l)}">N${l}</button>`).join('')}</div></div>
   ${PUBLIC?publicLevelOpts():''}${PUBLIC?'':[5,4,3,2].map(l=>`<div class="opt"><label for="o-x${l}">Add N${l} kanji missing from my Anki deck<small>${miss(l)} kanji</small></label><input id="o-x${l}" type="checkbox" data-extra="${l}" ${st.extra[l]?'checked':''}></div>`).join('')}
@@ -2082,7 +2207,7 @@ function renderOptions(){
   ${chk('smart','Smart judging','New words and kanji get a quick check first, and anything you already know skips the learning steps without using up the day\'s new cards. Writing is graded from how your strokes went.')}</div>
  <div class="card"><h2>Writing</h2>${sel('check','How strokes are checked','',[['stroke','Each stroke as I draw (teaches stroke order)'],['free','When I finish (like writing on paper)']])}
   ${sel('lenient','Strictness','How closely each stroke must match',[['strict','Strict'],['normal','Normal'],['relaxed','Relaxed']])}</div>
- ${fontCard()}
+ ${PUBLIC?'':fontCard()}
  <div class="card"><h2>Lessons and audio</h2>${chk('furi','Furigana in lessons','Readings above kanji in tiles and sentences.')}${chk('listen','Listening exercises','')}${chk('speak','Speaking exercises','')}${chk('autoplay','Play word audio on reveal','In the Words deck.')}
   ${NATIVE||PUBLIC?'':sel('voice','Voice','',[['auto','This device\'s Japanese voice if it has one'],['claude','Claude\'s voice']])}
   ${sel('rate','Speed','',[[0.8,'Slower'],[1,'Normal'],[1.2,'Faster']])}
@@ -2126,7 +2251,7 @@ async function boot(){
  }catch(e){$('#v-today').innerHTML='<p>Couldn\'t load the kanji data. Reload the page to try again.</p>';console.error(e);return}
  initCaps();
  getJSON('data/words.json','Words').then(ws=>{D.words=ws;const by={};for(const w of ws){D.W[w.i]=w;for(const c of new Set(w.w))if(D.K[c])(by[c]||(by[c]=[])).push(w)}for(const c in by)by[c].sort((a,b)=>(a.u||0)-(b.u||0)||b.l-a.l||a.w.length-b.w.length);D.byK=by;wordCache.sig='';checkPlan();rerender()}).catch(e=>console.error(e));
- getJSON('data/strokes.json','Stroke order').then(s=>{D.strokes=Object.fromEntries(s);if(cur==='study'||(cur==='lesson'&&WL))rerender()}).catch(e=>console.error(e));
+ getJSON('data/strokes.json','Stroke order').then(s=>{D.strokes=Object.assign(Object.fromEntries(s),D.kstrokes||{});if(cur==='study'||(cur==='lesson'&&WL))rerender()}).catch(e=>console.error(e));
  getJSON('data/parts.json','Kanji parts').then(p=>{D.parts=p;if(cur==='study'||cur==='kanji'||(cur==='lesson'&&WL))rerender()}).catch(e=>console.error(e));
 }
 function apiSample(key){
