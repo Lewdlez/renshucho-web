@@ -2,7 +2,7 @@
 
 A free study site for Japanese by JLPT level: kanji readings, stroke-by-stroke kanji writing, vocabulary, grammar points and short lessons, with a daily plan and spaced review.
 
-**Open it:** https://buayajamet.github.io/renshucho-web/
+**Open it:** https://lewdlez.github.io/renshucho-web/
 
 - **Find your level.** The first visit offers a short level check, or you can pick N5 to N1 yourself. Levels below your start count as known, and kanji writing can start lower than reading.
 - **Your progress stays yours.** It's saved in your browser. To use more than one device, set up sync in Options: it keeps your progress in a Google Sheet in your own Google Drive, through a small Apps Script you deploy yourself. Nobody else can read it.
