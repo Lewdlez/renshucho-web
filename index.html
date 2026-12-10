@@ -98,6 +98,11 @@ body[data-pub="1"] .tabbar a{font-size:11px}
 .htype{display:flex;gap:8px;max-width:420px;margin:14px auto 4px;width:100%;box-sizing:border-box}.htype input{flex:1;min-width:0;font-size:22px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-family:var(--jpf)}
 .hprev{text-align:center;min-height:1.2em}.hslots{display:flex;gap:6px;justify-content:center;margin:6px 0 0}.hslots i{width:26px;height:30px;border-radius:7px;border:1.5px dashed var(--mute);opacity:.7}.qword.hq{font-size:28px}
 .ckok{color:var(--ok);text-align:center;font-size:18px}.ckbad{color:var(--red);text-align:center;font-size:18px}
+.bwline{min-height:58px;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1.5px solid var(--line);margin:14px 0}
+.bwbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 8px}
+.bwen{font-size:18px;margin:6px 0}
+.kpcard{margin:14px 0 6px;padding:16px 18px}.kpinfo{margin-top:12px;text-align:left}
+.ew .say.mini{width:28px;height:28px;min-height:0;padding:0;vertical-align:middle}.ew .say.mini svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -592,7 +597,7 @@ const DECKS={
  v:{name:'Words',sub:'JLPT vocabulary written with your kanji',items:()=>studyWords().map(vkey),limit:()=>S.settings.newV+(logToday().xv||0)},
  all:{name:'Today\'s reviews',sub:'',items:()=>[],limit:()=>0}
 };
-const PLANS={light:{label:'Light · about 30–40 min',newV:10,newR:5,gram:1,lessons:1,write:8,convo:0},standard:{label:'Standard · about 60 min',newV:15,newR:10,gram:1,lessons:1,write:10,convo:0},intense:{label:'Intensive · about 90 min',newV:25,newR:15,gram:2,lessons:2,write:12,convo:1}};
+const PLANS={light:{label:'Light · about 30–40 min',newV:10,newR:5,gram:2,lessons:1,write:8,convo:0},standard:{label:'Standard · about 60 min',newV:15,newR:10,gram:3,lessons:1,write:10,convo:0},intense:{label:'Intensive · about 90 min',newV:25,newR:15,gram:4,lessons:2,write:12,convo:1}};
 const plan=()=>PLANS[S.settings.plan]||PLANS.standard;
 function newAvail(key){if(key[0]==='w'&&S.settings.writeAfter){const r=S.cards['r:'+key.slice(2)];if(!r&&Array.isArray(S.settings.wlevels)){const K=D.K[key.slice(2)];if(K&&!S.settings.levels.includes(K.l))return true}return !!r&&r[5]===2}return true}
 const logToday=()=>{const k=dayKey(today());return S.log[k]||(S.log[k]={r:0,ok:0,n:{r:0,w:0,v:0},l:0,c:0,g:0,wl:0})};
@@ -776,7 +781,7 @@ function readingGroups(k){
  return {groups,special};
 }
 const fmtKun=r=>{const [a,b]=r.replace(/-/g,'').split('.');return esc(a)+(b?`<span class="okuri">${esc(b)}</span>`:'')};
-const ewHTML=(w,k)=>`<span class="ew"><span class="jp">${furi(w.f,true,'',k)}</span> <small>${esc(short(w.m,1))}</small></span>`;
+const ewHTML=(w,k)=>`<span class="ew"><span class="jp">${furi(w.f,true,'',k)}</span> <small>${esc(short(w.m,1))}</small>${spkBtn(readOf(w.f),'mini')}</span>`;
 // ---------- kanji parts: radicals and other components (from KanjiVG), with a line to remember it by ----------
 let LASTPAD=null;
 function partsOf(k){return D.parts?D.parts[k]||null:null}
@@ -826,7 +831,7 @@ const breakdownHTML=w=>`<div class="kchips">${wordBreakdown(w).map(b=>`<button c
 let cur='today';
 const VIEWS={today:renderToday,study:renderStudy,lesson:renderLesson,grammar:renderGrammar,quiz:renderQuiz,kanji:renderKanji,kana:renderKana,options:renderOptions};
 function route(){let h=location.hash.slice(1)||'today';if(PUBLIC&&h.startsWith('sync=')){PEND_SYNC=h.slice(5);history.replaceState(null,'',location.pathname+location.search+'#today');h='today';if(D.ready)setTimeout(connectPending,0)}if(needSetup())h='today';try{if(['today','lesson','grammar','quiz','kanji','kana','options'].includes(h))localStorage.setItem('renshucho-tab',h)}catch(e){}if(!VIEWS[h])h='today';cur=h;$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===h||(h==='study'&&a.dataset.v==='today')||(h==='grammar'&&a.dataset.v==='lesson')));rerender()}
-function rerender(){applyFont();if(PUBLIC)document.body.dataset.setup=needSetup()?'1':'';document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ)||(cur==='kana'&&KN))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
+function rerender(){applyFont();if(PUBLIC)document.body.dataset.setup=needSetup()?'1':'';document.body.dataset.focus=(needSetup()||cur==='study'||(cur==='lesson'&&(L||CV||WL))||(cur==='grammar'&&GS)||(cur==='quiz'&&QZ)||(cur==='kana'&&KN)||(cur==='kanji'&&KP))?'1':'';try{VIEWS[cur]()}catch(e){console.error(e)}}
 addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 const ACT={};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
@@ -1175,7 +1180,7 @@ function renderPrac(el,top){
  const k=st.ks[st.j],K=D.K[k],wc=S.cards['w:'+k],trace=(!wc||wc[5]===0)&&!S.wstat[k];
  el.innerHTML=top+`<div class="lessonwrap pracwrap">${bar}<p class="kind">${trace?'Trace':'Write'} ${st.ks.length>1?`kanji ${st.j+1} of ${st.ks.length}`:'the kanji'}</p>
   <p class="wword jp">${furi(w.f,true,k)}</p><p class="muted small">${esc(K.m.slice(0,3).join(', '))} · ${plural(K.s,'stroke')}${trace?' · new to write, so it\'s shown for tracing':''}</p>
-  ${trace?partsHTML(k,{used:false}):partsHintHTML(k)}
+  ${trace?kanjiInfo(k,{fig:false,words:3}):partsHintHTML(k)}
   <div class="padhost prpad"></div><div class="pgr"></div></div>`;
  Q.ppad=Pad($('.padhost',el),k,{mode:trace?'stroke':S.settings.check,trace,onDone:r=>{
   if(!Q||!Q.prac||Q.prac!==P)return;
@@ -1238,7 +1243,7 @@ function grades(key,sug){const c=S.cards[key];return `<div class="grades">${[1,2
 function renderR(el,top,k){
  const K=D.K[k];
  if(!Q.shown){el.innerHTML=top+`<div class="front"><span class="tag">JLPT N${K.l} · How is it read? Think of its on'yomi, its kun'yomi and a word for each.</span><div class="sq"><div class="glyph">${esc(k)}</div></div><button class="btn pri reveal" data-act="show">Show answer <span class="kbd muted small" style="color:inherit;opacity:.7">space</span></button></div>`;return}
- el.innerHTML=top+`<div class="face"><div class="sq"><div class="glyph">${esc(k)}</div></div><div>${kanjiInfo(k,{sent:true})}</div></div>`+footFor(Q.cur);
+ el.innerHTML=top+`<div class="face"><div class="sq"><div class="glyph">${esc(k)}</div></div><div>${kanjiInfo(k,{sent:true,words:3})}</div></div>`+footFor(Q.cur);
 }
 // several words that use the kanji, so it can be recalled from whichever is familiar: one you've studied if there is one,
 // one with an on'yomi and one with a kun'yomi; the choice rotates day by day so other uses show up over time
@@ -1638,7 +1643,7 @@ function renderWL(el){
  const it=WL.items[WL.i],k=it.k,K=D.K[k],rd=esc([...K.on.slice(0,2),...K.kun.slice(0,2)].join('・'));
  let prompt;
  if(it.t==='try'){const ex=writeWord(k);prompt=`<p class="kind">New kanji: can you write it already?</p>${wwordsHTML(k)}<p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><div class="trybar"><span class="muted small">Get it right from memory and it's marked as known.</span><button class="btn sm" data-act="wltrace">I can't yet, trace it</button></div>${partsHintHTML(k)}`}
- else if(it.t==='trace')prompt=`<p class="kind">New kanji: trace it</p><p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><p class="muted small">Follow the pale shape stroke by stroke. The red stroke and dot show what comes next. You'll write it from memory in a moment.</p>${partsHTML(k,{used:false})}`;
+ else if(it.t==='trace')prompt=`<p class="kind">New kanji: trace it</p><p class="kq"><b>${esc(K.m.slice(0,3).join(', '))}</b><span class="jp">${rd}</span></p><p class="muted small">Follow the pale shape stroke by stroke. The red stroke and dot show what comes next. You'll write it from memory in a moment.</p>${kanjiInfo(k,{fig:false,words:3})}`;
  else if(it.t==='kaki'){const s=it.s||(it.s=sentFor(k));prompt=`<p class="kind">Write the missing kanji</p><p class="wword jp" style="font-size:30px;line-height:1.9">${furi(s.c.join(''),true,k)}</p><p class="muted">${esc(s.en)}</p>${partsHintHTML(k)}`}
  else{const ex=writeWord(k);prompt=`<p class="kind">Write the kanji</p>${wwordsHTML(k)}<p class="kq">${esc(K.m.slice(0,3).join(', '))}<span class="jp">${rd}</span></p>${partsHintHTML(k)}`}
  el.innerHTML=`<div class="lessonwrap">${head}<div class="wcard"><div class="wq">${prompt}</div><div class="padhost"></div><div class="after"></div></div><div class="wlfoot"></div></div>`;
@@ -1681,13 +1686,14 @@ const gramOrder=()=>[5,4,3].filter(l=>!PUBLIC||l<=Math.max(3,...S.settings.level
 function gramDue(){const td=today();return D.grammar.filter(g=>{const x=S.gram[g.i];return x&&x[0]>0&&dayNum(x[1])<=td})}
 function gramNext(n){return gramOrder().filter(g=>!S.gram[g.i]).slice(0,n)}
 const gqs=g=>[...g.q,...(S.gx[g.i]||[])];
+const bItem=(g,b,extra={})=>({t:'b',g,b,bw:bwNew(b.c,[]),...extra});
 const gItem=(g,q,extra={})=>({t:'q',g,q,opts:shuffle([q.a,...q.d]),pick:-1,...extra});
 ACT.startGrammar=b=>{
  if(!D.ready)return;if(planLocked()){GS=null;GD=null;if(location.hash!=='#grammar')location.hash='grammar';else rerender();return}
  const lg=logToday(),P=plan(),want=b&&b.dataset&&b.dataset.more?1:Math.max(0,P.gram-(lg.g||0));
  const nw=gramNext(want),due=shuffle(gramDue().filter(g=>!nw.includes(g))).slice(0,8),items=[];
- for(const g of nw){items.push({t:'learn',g});for(const q of g.q)items.push(gItem(g,q,{isNew:1}))}
- for(const g of due)items.push(gItem(g,pick(gqs(g))));
+ for(const g of nw){items.push({t:'learn',g});for(const q of g.q)items.push(gItem(g,q,{isNew:1}));for(const x of (g.b||[]))items.push(bItem(g,x,{isNew:1}))}
+ for(const g of due){items.push(gItem(g,pick(gqs(g))));if(g.b&&g.b.length)items.push(bItem(g,pick(g.b)))}
  if(!items.length){const g=gramNext(1)[0];if(g){items.push({t:'learn',g});g.q.forEach(q=>items.push(gItem(g,q,{isNew:1})));nw.push(g)}}
  GS={items,i:0,res:{},known:new Set(),newIds:nw.map(g=>g.i),practice:false,start:Date.now()};GD=null;
  if(location.hash!=='#grammar')location.hash='grammar';else rerender();window.scrollTo(0,0);
@@ -1721,6 +1727,9 @@ function renderGS(el){
  const it=GS.items[GS.i],g=it.g;let body,foot='';
  if(it.t==='learn'){body=`<p class="kind">New grammar · N${g.l}</p><h2 class="gtitle jp">${esc(g.p)}</h2><p class="gmean">${esc(g.m)}</p><p class="gx">${esc(g.x)}</p>${exHTML(g)}`;
   foot=`<div class="lfoot"><button class="btn ghost" data-act="gknow">I already know this</button><button class="btn pri" data-act="gnext" data-main>Practise it</button></div>`}
+ else if(it.t==='b'){const bw=it.bw;BW=bw;body=`<p class="kind">Build the sentence</p><p class="small muted"><span class="jp">${esc(g.p)}</span> · ${esc(g.m)}</p><p class="bwen">${esc(it.b.en)}</p>${bwHTML(bw)}`;
+  if(bw.done)foot=`<div class="lfoot ${bw.ok?'ok':'bad'}"><div class="fb"><div><h3>${bw.ok?'Correct!':'Not quite.'}</h3><p class="jp">${furi(it.b.c.join(''))} ${spkBtn(tts(it.b.c.join('')))}</p></div></div><button class="btn pri" data-act="gnext" data-main>Continue</button></div>`;
+  else foot=`<div class="lfoot"><button class="btn ghost" data-act="bwClear">Clear</button><button class="btn pri" data-act="bwCheck" data-main ${bw.pick.length<bw.c.length?'disabled':''}>Check</button></div>`}
  else{const q=it.q,done=it.pick>=0,ok=done&&it.opts[it.pick]===q.a;
   body=`<p class="kind">Fill the gap</p><p class="small muted"><span class="jp">${esc(g.p)}</span> · ${esc(g.m)}</p><p class="gq jp">${gapHTML(q,done?q.a:'',done?(ok?'ok':''):'')}</p><p class="muted">${esc(q.en)}</p>
   <div class="qopts">${it.opts.map((o,i)=>`<button class="choice ${done?(o===q.a?'good':i===it.pick?'bad':''):''}" data-act="gpick" data-i="${i}" ${done?'disabled':''}><span class="jp">${furi(o)}</span></button>`).join('')}</div>`;
@@ -1802,8 +1811,62 @@ ACT.qaddmiss=()=>{let n=0;for(const w of QZ.missed){const k=vkey(w),c=S.cards[k]
 
 // ================= KANJI BROWSER =================
 const KB={q:'',set:'study',lv:new Set(LV)};
+// ---------- sentence building (shared by grammar and kanji practice) ----------
+let BW=null;
+function bwNew(c,alt){const idx=c.map((_,i)=>i);let order=shuffle(idx.slice());if(order.every((x,i)=>x===i)&&c.length>1)order=order.reverse();return {c,alt:alt||[],order,pick:[],done:false,ok:false,cb:null}}
+const PTL=/(は|が|を|に|で|へ|と|も|から|まで|より|には|では|とは)$/;
+function bwOK(bw){const ans=bw.pick;if(ans.every((x,i)=>x===i))return true;
+ if(bw.alt.some(a=>a.length===ans.length&&a.every((x,i)=>x===ans[i])))return true;
+ // free word order: the last chunk stays last, a topic (…は) stays first, and only particle-marked chunks move
+ const n=ans.length,cs=bw.c.map(x=>surf(x));if(ans[n-1]!==n-1)return false;if(PTL.test(cs[0])&&cs[0].endsWith('は')&&ans[0]!==0)return false;
+ return ans.every((x,i)=>x===i||PTL.test(cs[x]))}
+function bwHTML(bw){
+ return `<div class="bwline">${bw.pick.map((x,i)=>`<button class="tile on" data-act="bwUndo" data-i="${i}" ${bw.done?'disabled':''}><span class="jp">${furi(bw.c[x])}</span></button>`).join('')||'<span class="muted small">Tap the pieces in order</span>'}</div>
+ <div class="bwbank">${bw.order.map(x=>`<button class="tile" data-act="bwTap" data-x="${x}" ${bw.pick.includes(x)||bw.done?'disabled':''}><span class="jp">${furi(bw.c[x])}</span></button>`).join('')}</div>`}
+ACT.bwTap=b=>{if(!BW||BW.done)return;const x=+b.dataset.x;if(!BW.pick.includes(x))BW.pick.push(x);rerender()};
+ACT.bwUndo=b=>{if(!BW||BW.done)return;BW.pick.splice(+b.dataset.i,1);rerender()};
+ACT.bwClear=()=>{if(!BW||BW.done)return;BW.pick=[];rerender()};
+ACT.bwCheck=()=>{const bw=BW;if(!bw||bw.done||bw.pick.length<bw.c.length)return;bw.done=true;bw.ok=bwOK(bw);buzz(bw.ok?'success':'error');say(tts(bw.c.join('')));
+ if(bw.cb)bw.cb(bw.ok);else if(GS&&GS.items[GS.i]&&GS.items[GS.i].bw===bw){const it=GS.items[GS.i];it.first=bw.ok&&!it.retry;GS.res[it.g.i]=(GS.res[it.g.i]??true)&&(bw.ok||!!it.isNew);
+  if(!bw.ok&&!it.retry)GS.items.push({...it,bw:bwNew(it.b.c,[]),retry:1})}
+ rerender()};
+// ---------- kanji practice by level (Kanji page) ----------
+let KP=null;
+function kpWord(K){const ws=(D.words||[]).filter(w=>w.w.includes(K.k)&&!w.u&&readOf(w.f)!==w.w);if(!ws.length)return null;
+ const near=ws.filter(w=>w.l>=K.l);return pick(near.length?near.slice(0,8):ws.slice(0,8))}
+function kpStart(mode,list){
+ let items=[];
+ if(mode==='s'){const ks=new Set(list.map(K=>K.k));const ss=shuffle(allSentences().filter(x=>[...surf(x.c.join(''))].some(c=>ks.has(c)))).slice(0,10);
+  items=ss.map(x=>({t:'s',x,bw:bwNew(x.c,x.alt||[])}))}
+ else for(const K of shuffle(list.slice())){if(items.length>=15)break;
+  if(mode==='r'){const w=kpWord(K);if(w)items.push({t:'r',K,w})}
+  else if(D.strokes&&D.strokes[K.k])items.push({t:'w',K})}
+ if(!items.length){toast(mode==='s'?'No sentences use these kanji yet.':'Nothing to practise in this selection.');return}
+ KP={mode,items,i:0,right:0,miss:[]};rerender();window.scrollTo(0,0)}
+function renderKP(el){const T=KP,n=T.items.length;
+ const top=`<div class="studytop"><button class="btn sm ghost" data-act="kpEnd">← Kanji</button><h1>${T.mode==='r'?'Readings':T.mode==='w'?'Writing':'Sentences'} practice</h1><span class="swcount">${Math.min(T.i+1,n)} / ${n}</span></div>`;
+ if(T.i>=n){el.innerHTML=top+`<div class="donebox"><span class="stamp">${T.right===n?'すごい':'よし'}</span><h2>${T.right} of ${n} right</h2>${T.miss.length?`<p class="muted">Worth another look: <span class="jp">${esc([...new Set(T.miss)].join(' '))}</span></p>`:''}<p class="muted small">Practice here doesn't change your reviews.</p>
+  <div class="chips"><button class="btn pri" data-act="kpAgain">Another round</button><button class="btn" data-act="kpEnd">Back to Kanji</button></div></div>`;return}
+ const it=T.items[T.i];
+ if(it.t==='r'){const w=it.w,done=it.ans!=null;
+  el.innerHTML=top+`<div class="lessonwrap ckwrap"><p class="ckintro">N${it.K.l} · ${esc(it.K.k)} · ${esc(it.K.m.slice(0,2).join(', '))}</p><p class="kind">Type the reading</p><p class="qword jp">${esc(w.w)}</p>
+   <div class="htype"><input id="htyped" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="かな or romaji" ${done?'disabled':''} value="${esc(it.ans||'')}"><button class="btn pri" data-act="kpCheck" ${done?'disabled':''}>Check</button></div><p class="small muted hprev" id="hprev"></p>
+   ${done?`<p class="${it.ok?'ckok':'ckbad'}">${it.ok?'Right: ':'It\'s '}<span class="jp">${furi(w.f)}</span> · ${esc(short(w.m,2))}</p><div class="kpinfo">${kanjiInfo(it.K.k,{fig:false,words:3})}</div><div class="chips" style="justify-content:center"><button class="btn pri" data-act="kpNext" data-main>Next</button></div>`:`<button class="btn ghost ckskip" data-act="kpSkip">I don't know it</button>`}</div>`;
+  const inp=$('#htyped');if(inp&&!done){inp.focus();inp.oninput=()=>{const v=inp.value;$('#hprev').textContent=/[a-z]/i.test(v)?normAns(v):''};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT.kpCheck()}}}
+  return}
+ if(it.t==='w'){const K=it.K;
+  el.innerHTML=top+`<div class="wcard"><div class="wq"><p class="kind">Write the kanji</p>${wwordsHTML(K.k)}<p class="kq">${esc(K.m.slice(0,3).join(', '))}<span class="jp">${esc([...K.on.slice(0,2),...K.kun.slice(0,2)].join('・'))}</span></p>${partsHintHTML(K.k)}</div><div class="padhost"></div><div class="after"></div></div>`;
+  Pad($('.padhost',el),K.k,{mode:S.settings.check||'stroke',onDone:r=>{const ok=r.perfect;it.ok=ok;if(ok)T.right++;else T.miss.push(K.k);
+   $('.after',el).innerHTML=`<div class="result"><p>${ok?'Perfect.':r.revealed?'Here it is. Study the stroke order.':'Done, with a few slips.'}</p>${kanjiInfo(K.k,{words:3})}<div class="chips"><button class="btn pri" data-act="kpNext" data-main>Next</button></div></div>`}});
+  return}
+ const bw=it.bw;BW=bw;if(!bw.cb)bw.cb=ok=>{it.ok=ok;if(ok)T.right++;else T.miss.push(surf(it.x.c.join('')).slice(0,6)+'…')};
+ el.innerHTML=top+`<div class="lessonwrap"><p class="kind">Build the sentence</p><p class="bwen">${esc(it.x.en)}</p>${bwHTML(bw)}
+  ${bw.done?`<div class="lfoot ${bw.ok?'ok':'bad'}"><div class="fb"><div><h3>${bw.ok?'Correct!':'Not quite.'}</h3><p class="jp">${furi(it.x.c.join(''))} ${spkBtn(tts(it.x.c.join('')))}</p></div></div><button class="btn pri" data-act="kpNext" data-main>Next</button></div>`
+   :`<div class="lfoot"><button class="btn ghost" data-act="bwClear">Clear</button><button class="btn pri" data-act="bwCheck" data-main ${bw.pick.length<bw.c.length?'disabled':''}>Check</button></div>`}</div>`;
+}
 function renderKanji(){
  const el=$('#v-kanji');if(!D.ready){el.innerHTML='<p class="muted">Loading…</p>';return}
+ if(KP)return renderKP(el);
  const prev=$('#ksearch');const hadFocus=prev&&document.activeElement===prev;
  const q=KB.q.trim().toLowerCase(),qh=k2h(q);
  const match=K=>!q||K.k===KB.q.trim()||K.m.some(m=>m.includes(q))||K.on.some(r=>k2h(r)===qh||k2h(r).startsWith(qh))||K.kun.some(r=>r.replace(/[.\-]/g,'').startsWith(qh)||r.split('.')[0]===qh);
@@ -1812,12 +1875,21 @@ function renderKanji(){
  <div class="kbar"><input class="search" id="ksearch" type="search" placeholder="Search meaning, reading or kanji" value="${esc(KB.q)}" autocomplete="off">
  <div class="chips">${[['study','My study list'],['all','All JLPT kanji']].map(([v,t])=>`<button class="chip" data-act="kset" data-v="${v}" aria-pressed="${KB.set===v}">${t}</button>`).join('')}</div>
  <div class="chips">${LV.map(l=>`<button class="chip" data-act="klv" data-l="${l}" aria-pressed="${KB.lv.has(l)}">N${l}</button>`).join('')}</div><span class="muted small">${list.length} shown</span></div>
+ ${list.length?`<div class="card kpcard"><h2>Practise ${KB.lv.size===1?'N'+[...KB.lv][0]:'these'} kanji</h2><p class="muted small">A random set from the ${list.length} shown, from the first to the last${KB.lv.size===1?' N'+[...KB.lv][0]:''}. Practice only: your reviews don't change.</p><div class="chips"><button class="btn pri" data-act="kpGo" data-m="r">Readings</button><button class="btn" data-act="kpGo" data-m="w">Writing</button><button class="btn" data-act="kpGo" data-m="s">Make sentences</button></div></div>`:''}
  ${LV.filter(l=>KB.lv.has(l)).map(l=>{const ks=list.filter(K=>K.l===l);return ks.length?`<div class="lvhead"><h3>N${l}</h3><span class="muted small">${ks.length}</span></div><div class="sheet big">${ks.map(cell).join('')}</div>`:''}).join('')||'<p class="muted">No kanji match.</p>'}
  <p class="credit">Stroke order from <a href="https://kanjivg.tagaini.net/">KanjiVG</a> by Ulrich Apel (CC BY-SA 3.0). Kanji readings and meanings from KANJIDIC; JLPT word lists from <a href="https://github.com/jamsinclair/open-anki-jlpt-decks">open-anki-jlpt-decks</a>. JLPT levels follow common unofficial lists.</p>`;
  const s=$('#ksearch');s.addEventListener('input',()=>{KB.q=s.value;clearTimeout(s._t);s._t=setTimeout(()=>{renderKanji();const n=$('#ksearch');n.focus();n.setSelectionRange(n.value.length,n.value.length)},180)});
  if(hadFocus){s.focus()}
 }
 ACT.kset=b=>{KB.set=b.dataset.v;rerender()};
+function kpList(){const q=KB.q.trim().toLowerCase(),qh=k2h(q);const match=K=>!q||K.k===KB.q.trim()||K.m.some(m=>m.includes(q))||K.on.some(r=>k2h(r)===qh||k2h(r).startsWith(qh))||K.kun.some(r=>r.replace(/[.\-]/g,'').startsWith(qh)||r.split('.')[0]===qh);
+ return D.kanji.filter(K=>KB.lv.has(K.l)&&(KB.set==='all'||inStudy(K))&&match(K))}
+ACT.kpGo=b=>kpStart(b.dataset.m,kpList());
+ACT.kpAgain=()=>{const m=KP.mode;kpStart(m,kpList())};
+ACT.kpEnd=()=>{KP=null;BW=null;rerender();window.scrollTo(0,0)};
+ACT.kpNext=()=>{if(!KP)return;KP.i++;rerender();window.scrollTo(0,0)};
+ACT.kpCheck=()=>{const it=KP&&KP.items[KP.i];if(!it||it.ans!=null)return;const v=($('#htyped')||{}).value||'';if(!v.trim())return;it.ans=v;it.ok=readingsOf(it.w).includes(normAns(v));if(it.ok)KP.right++;else KP.miss.push(it.K.k);buzz(it.ok?'success':'error');say(readOf(it.w.f));rerender()};
+ACT.kpSkip=()=>{const it=KP&&KP.items[KP.i];if(!it||it.ans!=null)return;it.ans='';it.ok=false;KP.miss.push(it.K.k);say(readOf(it.w.f));rerender()};
 ACT.klv=b=>{const l=+b.dataset.l;KB.lv.has(l)?KB.lv.delete(l):KB.lv.add(l);rerender()};
 let drawerK=null,drawerPad=null;
 function openDrawer(k){

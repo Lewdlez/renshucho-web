@@ -1,77 +1,5288 @@
 [
-{"i":"n5-wa","l":5,"p":"AはBです","m":"A is B","x":"は marks the topic: what you are talking about. です politely ends the sentence and works like \"is/am/are\".","e":[{"f":"私[わたし]は学生[がくせい]です。","en":"I am a student."}],"q":[{"s":"これ＿＿私[わたし]の本[ほん]です。","a":"は","d":["を","に","で"],"en":"This is my book."},{"s":"母[はは]は医者[いしゃ]＿＿。","a":"です","d":["ます","ません","に"],"en":"My mother is a doctor."}]},
-{"i":"n5-ka","l":5,"p":"〜か","m":"question marker","x":"Put か at the end of a polite sentence to make it a question. No question mark is needed in Japanese.","e":[{"f":"駅[えき]はどこですか。","en":"Where is the station?"}],"q":[{"s":"あの人[ひと]は先生[せんせい]です＿＿。","a":"か","d":["を","に","が"],"en":"Is that person a teacher?"},{"s":"何[なん]時[じ]です＿＿。","a":"か","d":["を","が","は"],"en":"What time is it?"}]},
-{"i":"n5-no","l":5,"p":"AのB","m":"B of A / A's B","x":"の links two nouns. The first one describes the second: owner, place, material or type.","e":[{"f":"これは友達[ともだち]の車[くるま]です。","en":"This is my friend's car."}],"q":[{"s":"日本[にほん]＿＿映画[えいが]が好[す]きです。","a":"の","d":["を","に","へ"],"en":"I like Japanese films."},{"s":"私[わたし]＿＿傘[かさ]はどれですか。","a":"の","d":["が","と","を"],"en":"Which one is my umbrella?"}]},
-{"i":"n5-mo","l":5,"p":"〜も","m":"also, too","x":"も replaces は, が or を to mean \"also\". With a negative it means \"(not) either\".","e":[{"f":"私[わたし]も行[い]きます。","en":"I'll go too."}],"q":[{"s":"兄[あに]は学生[がくせい]です。弟[おとうと]＿＿学生[がくせい]です。","a":"も","d":["を","の","に"],"en":"My older brother is a student. My younger brother is a student too."},{"s":"肉[にく]も魚[さかな]＿＿食[た]べません。","a":"も","d":["を","に","と"],"en":"I eat neither meat nor fish."}]},
-{"i":"n5-aru-iru","l":5,"p":"〜があります／〜がいます","m":"there is / to have","x":"あります is for things and plants; います is for people and animals. The place usually comes first with に.","e":[{"f":"公園[こうえん]に犬[いぬ]がいます。","en":"There is a dog in the park."}],"q":[{"s":"机[つくえ]の上[うえ]に本[ほん]が＿＿。","a":"あります","d":["います","です","いました"],"en":"There is a book on the desk."},{"s":"教室[きょうしつ]に学生[がくせい]が三人[さんにん]＿＿。","a":"います","d":["あります","ありました","でした"],"en":"There are three students in the classroom."}]},
-{"i":"n5-o","l":5,"p":"〜を","m":"object marker","x":"を marks the thing an action is done to: what you eat, read, buy or watch.","e":[{"f":"毎朝[まいあさ]コーヒーを飲[の]みます。","en":"I drink coffee every morning."}],"q":[{"s":"昨日[きのう]、新[あたら]しい靴[くつ]＿＿買[か]いました。","a":"を","d":["に","で","が"],"en":"Yesterday I bought new shoes."},{"s":"テレビ＿＿見[み]ますか。","a":"を","d":["に","へ","と"],"en":"Do you watch TV?"}]},
-{"i":"n5-ni-time","l":5,"p":"〜に (time)","m":"at / on (a time)","x":"Use に after clock times, dates and days of the week. Words like 今日, 毎日 and 明日 take no に.","e":[{"f":"七時[しちじ]に起[お]きます。","en":"I get up at seven."}],"q":[{"s":"日曜日[にちようび]＿＿映画[えいが]を見[み]ます。","a":"に","d":["で","を","が"],"en":"I'll watch a film on Sunday."},{"s":"授業[じゅぎょう]は九時[くじ]＿＿始[はじ]まります。","a":"に","d":["で","へ","の"],"en":"Class starts at nine."}]},
-{"i":"n5-ni-he","l":5,"p":"〜に／〜へ (destination)","m":"to (a place)","x":"Both mark where you go or come to. へ stresses the direction; に stresses arriving.","e":[{"f":"来年[らいねん]、日本[にほん]へ行[い]きます。","en":"I'm going to Japan next year."}],"q":[{"s":"毎日[まいにち]学校[がっこう]＿＿行[い]きます。","a":"に","d":["を","で","が"],"en":"I go to school every day."},{"s":"何時[なんじ]に家[いえ]＿＿帰[かえ]りますか。","a":"に","d":["を","で","は"],"en":"What time are you going home?"}]},
-{"i":"n5-de-place","l":5,"p":"〜で (place)","m":"at / in (where something happens)","x":"で marks the place where an action happens. Existence (ある／いる) uses に instead.","e":[{"f":"図書館[としょかん]で勉強[べんきょう]します。","en":"I study at the library."}],"q":[{"s":"レストラン＿＿晩[ばん]ご飯[はん]を食[た]べました。","a":"で","d":["に","を","へ"],"en":"I ate dinner at a restaurant."},{"s":"子供[こども]たちが公園[こうえん]＿＿遊[あそ]んでいます。","a":"で","d":["に","を","が"],"en":"The children are playing in the park."}]},
-{"i":"n5-de-means","l":5,"p":"〜で (means)","m":"by / with / in","x":"で also marks the tool, transport or language you use to do something.","e":[{"f":"バスで会社[かいしゃ]に行[い]きます。","en":"I go to work by bus."}],"q":[{"s":"箸[はし]＿＿ご飯[はん]を食[た]べます。","a":"で","d":["を","に","と"],"en":"I eat rice with chopsticks."},{"s":"日本語[にほんご]＿＿話[はな]してください。","a":"で","d":["が","に","へ"],"en":"Please speak in Japanese."}]},
-{"i":"n5-to","l":5,"p":"〜と","m":"and / with","x":"Between nouns, と means \"and\" (a complete list). After a person, と means \"together with\".","e":[{"f":"友達[ともだち]と映画[えいが]を見[み]ました。","en":"I watched a film with a friend."}],"q":[{"s":"パン＿＿卵[たまご]を買[か]いました。","a":"と","d":["も","を","で"],"en":"I bought bread and eggs."},{"s":"週末[しゅうまつ]は家族[かぞく]＿＿出[で]かけます。","a":"と","d":["を","が","は"],"en":"I'm going out with my family at the weekend."}]},
-{"i":"n5-kara-made","l":5,"p":"〜から〜まで","m":"from … to / until","x":"から marks the starting point and まで the end point, in time or space.","e":[{"f":"銀行[ぎんこう]は九時[くじ]から三時[さんじ]までです。","en":"The bank is open from nine to three."}],"q":[{"s":"東京[とうきょう]から大阪[おおさか]＿＿新幹線[しんかんせん]で行[い]きます。","a":"まで","d":["から","を","で"],"en":"I'll go from Tokyo to Osaka by shinkansen."},{"s":"月曜日[げつようび]＿＿金曜日[きんようび]まで働[はたら]きます。","a":"から","d":["まで","に","を"],"en":"I work from Monday to Friday."}]},
-{"i":"n5-masu-tense","l":5,"p":"〜ます・〜ません・〜ました・〜ませんでした","m":"polite verb forms","x":"ます is the present or future, ません the negative, ました the past and ませんでした the past negative.","e":[{"f":"昨日[きのう]は何[なに]も食[た]べませんでした。","en":"I didn't eat anything yesterday."}],"q":[{"s":"昨日[きのう]、図書館[としょかん]で本[ほん]を読[よ]み＿＿。","a":"ました","d":["ます","ません","ましょう"],"en":"Yesterday I read a book at the library."},{"s":"私[わたし]はお酒[さけ]を飲[の]み＿＿。","a":"ません","d":["ました","ませんでした","ましょう"],"en":"I don't drink alcohol."}]},
-{"i":"n5-i-adj","l":5,"p":"い-adjectives: 〜くない・〜かった","m":"not … / was …","x":"Drop the final い: add くない for \"not\", かった for \"was\" and くなかった for \"wasn't\". いい becomes よくない and よかった.","e":[{"f":"昨日[きのう]は寒[さむ]かったです。","en":"It was cold yesterday."}],"q":[{"s":"この部屋[へや]は広[ひろ]＿＿です。","a":"くない","d":["じゃない","ない","かったない"],"en":"This room isn't big."},{"s":"旅行[りょこう]はとても楽[たの]し＿＿です。","a":"かった","d":["いでした","くて","だった"],"en":"The trip was really fun."}]},
-{"i":"n5-na-adj","l":5,"p":"な-adjectives","m":"quiet, pretty, famous…","x":"な-adjectives take な before a noun. Make them negative with じゃありません and past with でした.","e":[{"f":"ここは静[しず]かな町[まち]です。","en":"This is a quiet town."}],"q":[{"s":"京都[きょうと]は有名[ゆうめい]＿＿町[まち]です。","a":"な","d":["の","い","で"],"en":"Kyoto is a famous city."},{"s":"この部屋[へや]はあまりきれい＿＿。","a":"じゃありません","d":["くないです","ないです","かったです"],"en":"This room isn't very clean."}]},
-{"i":"n5-te-kudasai","l":5,"p":"〜てください","m":"please do …","x":"Use the te-form of a verb plus ください to ask someone politely to do something.","e":[{"f":"ここに名前[なまえ]を書[か]いてください。","en":"Please write your name here."}],"q":[{"s":"ちょっと待[ま]＿＿ください。","a":"って","d":["て","ちて","った"],"en":"Please wait a moment."},{"s":"もう一度[いちど]言[い]＿＿ください。","a":"って","d":["いて","て","った"],"en":"Please say it once more."}]},
-{"i":"n5-te-iru","l":5,"p":"〜ています","m":"is doing / is in a state","x":"te-form plus いる describes an action in progress or a continuing state, like living somewhere or being married.","e":[{"f":"今[いま]、雨[あめ]が降[ふ]っています。","en":"It's raining now."}],"q":[{"s":"姉[あね]は大阪[おおさか]に住[す]ん＿＿います。","a":"で","d":["て","だ","に"],"en":"My older sister lives in Osaka."},{"s":"弟[おとうと]は今[いま]、テレビを見[み]＿＿います。","a":"て","d":["で","た","に"],"en":"My younger brother is watching TV right now."}]},
-{"i":"n5-tai","l":5,"p":"〜たい","m":"want to …","x":"Replace ます with たい to say what you want to do. It conjugates like an い-adjective (たくない, たかった).","e":[{"f":"日本[にほん]で働[はたら]きたいです。","en":"I want to work in Japan."}],"q":[{"s":"冷[つめ]たい水[みず]が飲[の]み＿＿です。","a":"たい","d":["たく","たいだ","ます"],"en":"I want to drink cold water."},{"s":"今日[きょう]はどこにも行[い]き＿＿です。","a":"たくない","d":["たいない","ないたい","たくないない"],"en":"I don't want to go anywhere today."}]},
-{"i":"n5-mashou","l":5,"p":"〜ましょう・〜ませんか","m":"let's … / won't you …?","x":"ましょう suggests doing something together. ませんか is a softer invitation: \"Would you like to…?\"","e":[{"f":"一緒[いっしょ]に昼[ひる]ご飯[はん]を食[た]べませんか。","en":"Would you like to have lunch together?"}],"q":[{"s":"疲[つか]れましたね。ちょっと休[やす]み＿＿。","a":"ましょう","d":["ません","ました","ませ"],"en":"We're tired, aren't we? Let's take a short break."},{"s":"土曜日[どようび]、映画[えいが]を見[み]に行[い]き＿＿。","a":"ませんか","d":["ましたか","ますか","たいか"],"en":"Would you like to go and see a film on Saturday?"}]},
-{"i":"n5-ga-suki","l":5,"p":"〜が好き・〜が上手・〜が分かる","m":"like / be good at / understand","x":"With 好き, 嫌い, 上手, 下手, 分かる and ほしい, the object takes が, not を.","e":[{"f":"私[わたし]は猫[ねこ]が好[す]きです。","en":"I like cats."}],"q":[{"s":"父[ちち]は料理[りょうり]＿＿上手[じょうず]です。","a":"が","d":["を","に","で"],"en":"My father is good at cooking."},{"s":"英語[えいご]＿＿少[すこ]し分[わ]かります。","a":"が","d":["を","で","に"],"en":"I understand a little English."}]},
-{"i":"n5-kara-reason","l":5,"p":"〜から (reason)","m":"because, so","x":"から after a reason means \"because\". The reason comes first and the result after it.","e":[{"f":"雨[あめ]が降[ふ]っているから、家[いえ]にいます。","en":"It's raining, so I'm staying home."}],"q":[{"s":"時間[じかん]がない＿＿、タクシーで行[い]きます。","a":"から","d":["まで","を","に"],"en":"I don't have time, so I'll go by taxi."},{"s":"寒[さむ]い＿＿、窓[まど]を閉[し]めてください。","a":"から","d":["まで","を","に"],"en":"It's cold, so please close the window."}]},
-{"i":"n5-mae-ato","l":5,"p":"〜の前に・〜の後で","m":"before / after","x":"Noun + の前に means before it, noun + の後で after it. With verbs, use the dictionary form + 前に and the ta-form + 後で.","e":[{"f":"寝[ね]る前[まえ]に歯[は]を磨[みが]きます。","en":"I brush my teeth before going to bed."}],"q":[{"s":"食事[しょくじ]＿＿前[まえ]に手[て]を洗[あら]います。","a":"の","d":["を","に","で"],"en":"I wash my hands before meals."},{"s":"授業[じゅぎょう]の後[あと]＿＿図書館[としょかん]へ行[い]きます。","a":"で","d":["を","が","へ"],"en":"After class I go to the library."}]},
-{"i":"n5-ni-iku","l":5,"p":"〜に行く","m":"go to do …","x":"Use the masu-stem (or a noun like 買い物) plus に行く／に来る for the purpose of going somewhere.","e":[{"f":"デパートへ靴[くつ]を買[か]いに行[い]きます。","en":"I'm going to the department store to buy shoes."}],"q":[{"s":"友達[ともだち]が遊[あそ]び＿＿来[き]ました。","a":"に","d":["を","で","へ"],"en":"A friend came over to hang out."},{"s":"駅[えき]まで友達[ともだち]を迎[むか]え＿＿行[い]きます。","a":"に","d":["を","で","が"],"en":"I'm going to the station to pick up a friend."}]},
-{"i":"n5-kute","l":5,"p":"〜くて・〜で","m":"and (linking adjectives)","x":"To join adjectives, change い to くて and add で after な-adjectives and nouns.","e":[{"f":"この店[みせ]は安[やす]くておいしいです。","en":"This place is cheap and tasty."}],"q":[{"s":"私[わたし]の部屋[へや]は広[ひろ]＿＿明[あか]るいです。","a":"くて","d":["いで","いて","くで"],"en":"My room is spacious and bright."},{"s":"彼[かれ]は親切[しんせつ]＿＿面白[おもしろ]い人[ひと]です。","a":"で","d":["な","くて","に"],"en":"He is a kind and funny person."}]},
-{"i":"n5-tari","l":5,"p":"〜たり〜たりする","m":"do things like … and …","x":"List a few example actions with the ta-form + り and finish with する.","e":[{"f":"週末[しゅうまつ]は本[ほん]を読[よ]んだり、映画[えいが]を見[み]たりします。","en":"At weekends I do things like read books and watch films."}],"q":[{"s":"休[やす]みの日[ひ]は掃除[そうじ]をしたり、料理[りょうり]をし＿＿します。","a":"たり","d":["て","たら","ながら"],"en":"On days off I do things like cleaning and cooking."},{"s":"公園[こうえん]で走[はし]っ＿＿、泳[およ]いだりしました。","a":"たり","d":["たら","た","ても"],"en":"In the park we did things like running and swimming."}]},
-{"i":"n5-naide","l":5,"p":"〜ないでください","m":"please don't …","x":"Add でください to the nai-form of a verb to ask someone not to do something.","e":[{"f":"ここで写真[しゃしん]を撮[と]らないでください。","en":"Please don't take photos here."}],"q":[{"s":"教室[きょうしつ]で食[た]べ＿＿ください。","a":"ないで","d":["なくて","ません","ない"],"en":"Please don't eat in the classroom."},{"s":"心配[しんぱい]し＿＿ください。","a":"ないで","d":["なくて","ません","ないと"],"en":"Please don't worry."}]},
-{"i":"n5-mou-mada","l":5,"p":"もう・まだ","m":"already / not yet, still","x":"もう＋past means \"already\". まだ＋〜ていません means \"not yet\", and まだ＋positive means \"still\".","e":[{"f":"もう宿題[しゅくだい]をしました。","en":"I've already done my homework."}],"q":[{"s":"昼[ひる]ご飯[はん]は＿＿食[た]べましたか。","a":"もう","d":["まだ","ぜんぜん","すぐ"],"en":"Have you eaten lunch yet?"},{"s":"いいえ、＿＿食[た]べていません。","a":"まだ","d":["もう","すぐ","いつも"],"en":"No, I haven't eaten yet."}]},
-{"i":"n4-ta-koto","l":4,"p":"〜たことがある","m":"have done before","x":"ta-form + ことがある talks about experiences: things you have done at least once.","e":[{"f":"富士山[ふじさん]に登[のぼ]ったことがあります。","en":"I have climbed Mt Fuji."}],"q":[{"s":"納豆[なっとう]を食[た]べた＿＿がありますか。","a":"こと","d":["もの","の","ところ"],"en":"Have you ever eaten natto?"},{"s":"日本[にほん]に行[い]った＿＿ありません。","a":"ことが","d":["ことを","のが","ことに"],"en":"I've never been to Japan."}]},
-{"i":"n4-temo-ii","l":4,"p":"〜てもいい","m":"may, it's OK to","x":"te-form + もいい gives or asks for permission. Asking: 〜てもいいですか.","e":[{"f":"窓[まど]を開[あ]けてもいいですか。","en":"May I open the window?"}],"q":[{"s":"ここに座[すわ]っ＿＿いいですか。","a":"ても","d":["ては","たり","ながら"],"en":"May I sit here?"},{"s":"鉛筆[えんぴつ]で書[か]いても＿＿。","a":"いいです","d":["いけません","だめです","なりません"],"en":"You may write in pencil."}]},
-{"i":"n4-tewa-ikenai","l":4,"p":"〜てはいけない","m":"must not","x":"te-form + はいけない forbids something. In speech it often shortens to 〜ちゃだめ.","e":[{"f":"ここでたばこを吸[す]ってはいけません。","en":"You must not smoke here."}],"q":[{"s":"授業中[じゅぎょうちゅう]に寝[ね]て＿＿いけません。","a":"は","d":["も","を","が"],"en":"You must not sleep during class."},{"s":"美術館[びじゅつかん]で写真[しゃしん]を撮[と]っては＿＿。","a":"いけません","d":["いいです","なりたい","かまいません"],"en":"You must not take photos in the museum."}]},
-{"i":"n4-nakereba","l":4,"p":"〜なければならない","m":"must, have to","x":"Drop the い of the nai-form and add ければならない (or ければいけない) for an obligation.","e":[{"f":"明日[あした]までにレポートを出[だ]さなければなりません。","en":"I have to hand in the report by tomorrow."}],"q":[{"s":"毎日[まいにち]薬[くすり]を飲[の]ま＿＿なりません。","a":"なければ","d":["なくても","ないで","なくて"],"en":"I have to take medicine every day."},{"s":"七時[しちじ]に起[お]きなければ＿＿。","a":"なりません","d":["なります","いいです","ありません"],"en":"I have to get up at seven."}]},
-{"i":"n4-nakutemo","l":4,"p":"〜なくてもいい","m":"don't have to","x":"Drop the い of the nai-form and add くてもいい: there is no need to do it.","e":[{"f":"明日[あした]は来[こ]なくてもいいです。","en":"You don't have to come tomorrow."}],"q":[{"s":"靴[くつ]を脱[ぬ]が＿＿いいですよ。","a":"なくても","d":["なくては","ないに","ずに"],"en":"You don't have to take off your shoes."},{"s":"全部[ぜんぶ]食[た]べなくても＿＿。","a":"いいです","d":["いけません","なりません","だめです"],"en":"You don't have to eat it all."}]},
-{"i":"n4-potential","l":4,"p":"Potential form (〜える・〜られる)","m":"can do","x":"う-verbs change the final u to e + る (読む→読める); る-verbs take られる; する→できる; 来る→来られる. The object often takes が.","e":[{"f":"私[わたし]は漢字[かんじ]が少[すこ]し書[か]けます。","en":"I can write a few kanji."}],"q":[{"s":"日本語[にほんご]が話[はな]＿＿ます。","a":"せ","d":["し","さ","す"],"en":"I can speak Japanese."},{"s":"納豆[なっとう]が食[た]べ＿＿ますか。","a":"られ","d":["させ","せ","られて"],"en":"Can you eat natto?"}]},
-{"i":"n4-to-omou","l":4,"p":"〜と思う","m":"I think (that) …","x":"Use plain form + と思います for your opinion or guess. After a noun or な-adjective, add だ.","e":[{"f":"明日[あした]は雨[あめ]が降[ふ]ると思[おも]います。","en":"I think it will rain tomorrow."}],"q":[{"s":"この映画[えいが]は面白[おもしろ]い＿＿思[おも]います。","a":"と","d":["を","に","が"],"en":"I think this film is interesting."},{"s":"彼[かれ]は学生[がくせい]＿＿と思[おも]います。","a":"だ","d":["です","の","な"],"en":"I think he's a student."}]},
-{"i":"n4-tsumori","l":4,"p":"〜つもり","m":"plan to, intend to","x":"Dictionary form + つもりです says what you intend to do; ない + つもり means you don't intend to.","e":[{"f":"夏休[なつやす]みに国[くに]へ帰[かえ]るつもりです。","en":"I plan to go back home over the summer holidays."}],"q":[{"s":"来年[らいねん]、日本[にほん]で働[はたら]く＿＿です。","a":"つもり","d":["ため","よう","はず"],"en":"I plan to work in Japan next year."},{"s":"今日[きょう]は出[で]かけない＿＿です。","a":"つもり","d":["たい","ため","ほう"],"en":"I don't intend to go out today."}]},
-{"i":"n4-volitional","l":4,"p":"〜(よ)うと思う","m":"I'm thinking of …","x":"The volitional form (行こう, 食べよう) + と思う says what you're thinking of doing.","e":[{"f":"週末[しゅうまつ]、京都[きょうと]へ行[い]こうと思[おも]っています。","en":"I'm thinking of going to Kyoto at the weekend."}],"q":[{"s":"新[あたら]しいパソコンを買[か]お＿＿と思[おも]います。","a":"う","d":["よう","って","い"],"en":"I'm thinking of buying a new computer."},{"s":"来年[らいねん]からピアノを習[なら]お＿＿思[おも]っています。","a":"うと","d":["うを","うに","って"],"en":"I'm thinking of learning the piano from next year."}]},
-{"i":"n4-tara","l":4,"p":"〜たら","m":"if / when / after","x":"ta-form + ら gives a condition or a sequence: once A happens, B. It's the most flexible \"if\".","e":[{"f":"駅[えき]に着[つ]いたら、電話[でんわ]してください。","en":"Call me when you get to the station."}],"q":[{"s":"雨[あめ]が降[ふ]っ＿＿、行[い]きません。","a":"たら","d":["ても","ながら","たり"],"en":"If it rains, I won't go."},{"s":"お金[かね]があっ＿＿、旅行[りょこう]したいです。","a":"たら","d":["ても","たり","ながら"],"en":"If I had money, I'd like to travel."}]},
-{"i":"n4-ba","l":4,"p":"〜ば","m":"if (conditional)","x":"Change the final u to e + ば (行く→行けば). い-adjectives take ければ. It focuses on the condition itself.","e":[{"f":"安[やす]ければ買[か]います。","en":"If it's cheap, I'll buy it."}],"q":[{"s":"急[いそ]げ＿＿、間[ま]に合[あ]います。","a":"ば","d":["て","に","を"],"en":"If you hurry, you'll make it."},{"s":"天気[てんき]がよけれ＿＿、散歩[さんぽ]しましょう。","a":"ば","d":["ど","て","も"],"en":"If the weather is nice, let's go for a walk."}]},
-{"i":"n4-to-cond","l":4,"p":"〜と (whenever)","m":"when / whenever (natural result)","x":"Dictionary form + と: whenever A happens, B follows automatically. It isn't used for requests or wishes.","e":[{"f":"春[はる]になると、桜[さくら]が咲[さ]きます。","en":"When spring comes, the cherry blossoms bloom."}],"q":[{"s":"このボタンを押[お]す＿＿、ドアが開[あ]きます。","a":"と","d":["て","たり","が"],"en":"When you press this button, the door opens."},{"s":"右[みぎ]に曲[ま]がる＿＿、駅[えき]があります。","a":"と","d":["て","を","に"],"en":"Turn right and you'll find the station."}]},
-{"i":"n4-nagara","l":4,"p":"〜ながら","m":"while doing","x":"masu-stem + ながら: doing two things at once. The main action comes last.","e":[{"f":"音楽[おんがく]を聞[き]きながら勉強[べんきょう]します。","en":"I study while listening to music."}],"q":[{"s":"テレビを見[み]＿＿ご飯[はん]を食[た]べます。","a":"ながら","d":["ても","たら","ために"],"en":"I eat while watching TV."},{"s":"歩[ある]き＿＿電話[でんわ]をしないでください。","a":"ながら","d":["たら","ても","たり"],"en":"Please don't talk on the phone while walking."}]},
-{"i":"n4-sou-look","l":4,"p":"〜そう (looks like)","m":"looks like, seems about to","x":"masu-stem or adjective stem + そう describes how something looks. いい→よさそう, ない→なさそう.","e":[{"f":"このケーキはおいしそうですね。","en":"This cake looks delicious."}],"q":[{"s":"雨[あめ]が降[ふ]り＿＿です。","a":"そう","d":["よう","らしい","たい"],"en":"It looks like it's going to rain."},{"s":"彼[かれ]はとても元気[げんき]＿＿ですね。","a":"そう","d":["な","に","だ"],"en":"He looks very well."}]},
-{"i":"n4-sou-hear","l":4,"p":"〜そうだ (I hear)","m":"I hear that …","x":"Plain form + そうです reports something you heard or read. Compare 降りそう (looks like) with 降るそう (I hear).","e":[{"f":"天気予報[てんきよほう]によると、明日[あした]は晴[は]れるそうです。","en":"According to the forecast, it'll be sunny tomorrow."}],"q":[{"s":"田中[たなか]さんは来月[らいげつ]結婚[けっこん]する＿＿です。","a":"そう","d":["そうな","そうに","ように"],"en":"I hear Tanaka is getting married next month."},{"s":"あの店[みせ]はとてもおいしい＿＿です。","a":"そう","d":["そうな","そうに","ように"],"en":"I hear that restaurant is very good."}]},
-{"i":"n4-yasui","l":4,"p":"〜やすい・〜にくい","m":"easy to / hard to","x":"masu-stem + やすい means easy to do; + にくい means hard to do. Both conjugate like い-adjectives.","e":[{"f":"このペンは書[か]きやすいです。","en":"This pen is easy to write with."}],"q":[{"s":"この漢字[かんじ]は覚[おぼ]え＿＿です。","a":"にくい","d":["やさしい","なさい","たく"],"en":"This kanji is hard to remember."},{"s":"先生[せんせい]の説明[せつめい]は分[わ]かり＿＿です。","a":"やすい","d":["やさしい","たく","やすく"],"en":"The teacher's explanations are easy to understand."}]},
-{"i":"n4-sugiru","l":4,"p":"〜すぎる","m":"too much","x":"masu-stem or adjective stem + すぎる means doing something too much or being too (adjective).","e":[{"f":"昨日[きのう]は飲[の]みすぎました。","en":"I drank too much yesterday."}],"q":[{"s":"このカレーは辛[から]＿＿ます。","a":"すぎ","d":["すぎる","そう","すぎて"],"en":"This curry is too spicy."},{"s":"食[た]べ＿＿て、お腹[なか]が痛[いた]いです。","a":"すぎ","d":["すぎる","ながら","たり"],"en":"I ate too much and my stomach hurts."}]},
-{"i":"n4-temiru","l":4,"p":"〜てみる","m":"try doing","x":"te-form + みる means doing something to see what it's like.","e":[{"f":"一度[いちど]、着物[きもの]を着[き]てみたいです。","en":"I'd like to try wearing a kimono once."}],"q":[{"s":"この靴[くつ]、履[は]いて＿＿もいいですか。","a":"みて","d":["みる","みた","みに"],"en":"May I try on these shoes?"},{"s":"分[わ]からなければ、先生[せんせい]に聞[き]い＿＿みてください。","a":"て","d":["た","で","に"],"en":"If you don't understand, try asking the teacher."}]},
-{"i":"n4-teshimau","l":4,"p":"〜てしまう","m":"end up doing / do completely","x":"te-form + しまう: the action is finished, often with regret. Casual speech: 〜ちゃう／〜じゃう.","e":[{"f":"電車[でんしゃ]に傘[かさ]を忘[わす]れてしまいました。","en":"I went and left my umbrella on the train."}],"q":[{"s":"宿題[しゅくだい]を全部[ぜんぶ]やって＿＿ました。","a":"しまい","d":["しまう","しまって","みる"],"en":"I finished all my homework."},{"s":"大事[だいじ]なカップを割[わ]って＿＿。","a":"しまいました","d":["しまうました","しまって","しまいた"],"en":"I broke my precious cup."}]},
-{"i":"n4-give","l":4,"p":"あげる・くれる・もらう","m":"give / receive","x":"あげる: I give to someone. くれる: someone gives to me or my group. もらう: I receive from someone (marked with に or から).","e":[{"f":"友達[ともだち]が本[ほん]をくれました。","en":"A friend gave me a book."}],"q":[{"s":"私[わたし]は妹[いもうと]にプレゼントを＿＿。","a":"あげました","d":["くれました","もらいました","さしました"],"en":"I gave my younger sister a present."},{"s":"先生[せんせい]＿＿辞書[じしょ]をもらいました。","a":"に","d":["を","が","で"],"en":"I received a dictionary from my teacher."}]},
-{"i":"n4-te-morau","l":4,"p":"〜てもらう・〜てくれる","m":"have someone do (a favour)","x":"te-form + くれる: someone kindly does something for me. te-form + もらう: I get someone to do it.","e":[{"f":"友達[ともだち]に写真[しゃしん]を撮[と]ってもらいました。","en":"I had a friend take my photo."}],"q":[{"s":"母[はは]がお弁当[べんとう]を作[つく]って＿＿ました。","a":"くれ","d":["あげ","もらい","やり"],"en":"My mother made me a packed lunch."},{"s":"先輩[せんぱい]に日本語[にほんご]を教[おし]えて＿＿ました。","a":"もらい","d":["くれ","あげ","さし"],"en":"A senior colleague taught me Japanese."}]},
-{"i":"n4-passive","l":4,"p":"Passive (〜られる)","m":"be done (to)","x":"う-verbs: final u → a + れる (叱る→叱られる). る-verbs: られる. The doer takes に. It's often used when something unpleasant happens to you.","e":[{"f":"先生[せんせい]に褒[ほ]められました。","en":"I was praised by the teacher."}],"q":[{"s":"母[はは]に叱[しか]＿＿ました。","a":"られ","d":["させ","れ","て"],"en":"I was scolded by my mother."},{"s":"電車[でんしゃ]で足[あし]を踏[ふ]ま＿＿。","a":"れました","d":["せました","られて","しました"],"en":"Someone stepped on my foot on the train."}]},
-{"i":"n4-causative","l":4,"p":"Causative (〜させる)","m":"make / let someone do","x":"う-verbs: final u → a + せる (行く→行かせる). る-verbs: させる. する→させる. The person made to do it usually takes に.","e":[{"f":"母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせました。","en":"My mother made my younger brother eat vegetables."}],"q":[{"s":"父[ちち]は私[わたし]に留学[りゅうがく]＿＿くれました。","a":"させて","d":["されて","して","させる"],"en":"My father let me study abroad."},{"s":"部長[ぶちょう]は部下[ぶか]に資料[しりょう]を作[つく]ら＿＿。","a":"せました","d":["させました","しました","ました"],"en":"The manager had his staff prepare the materials."}]},
-{"i":"n4-noda","l":4,"p":"〜んです","m":"it's that… (explaining)","x":"Plain form + んです (のです in writing) explains a situation or asks for an explanation. After nouns and な-adjectives, use なんです.","e":[{"f":"どうしたんですか。","en":"What's the matter?"}],"q":[{"s":"頭[あたま]が痛[いた]い＿＿です。","a":"ん","d":["な","だ","こと"],"en":"It's that I have a headache."},{"s":"明日[あした]は休[やす]みな＿＿です。","a":"ん","d":["だ","こと","で"],"en":"(You see,) tomorrow is a day off."}]},
-{"i":"n4-node","l":4,"p":"〜ので","m":"because, since","x":"ので gives a reason in a softer, more polite way than から. After nouns and な-adjectives it becomes なので.","e":[{"f":"熱[ねつ]があるので、今日[きょう]は休[やす]みます。","en":"I have a fever, so I'll rest today."}],"q":[{"s":"道[みち]が込[こ]んでいた＿＿、遅[おく]れました。","a":"ので","d":["のに","でも","ても"],"en":"The roads were busy, so I was late."},{"s":"明日[あした]は日曜日[にちようび]＿＿ので、学校[がっこう]は休[やす]みです。","a":"な","d":["だ","の","で"],"en":"Tomorrow is Sunday, so there's no school."}]},
-{"i":"n4-noni","l":4,"p":"〜のに","m":"even though","x":"のに joins two facts where the second is surprising or disappointing given the first.","e":[{"f":"薬[くすり]を飲[の]んだのに、まだ熱[ねつ]があります。","en":"Even though I took medicine, I still have a fever."}],"q":[{"s":"一生懸命[いっしょうけんめい]勉強[べんきょう]した＿＿、試験[しけん]に落[お]ちました。","a":"のに","d":["ので","から","ために"],"en":"Even though I studied hard, I failed the exam."},{"s":"約束[やくそく]した＿＿、彼[かれ]は来[こ]なかった。","a":"のに","d":["ので","から","と"],"en":"Even though we'd arranged it, he didn't come."}]},
-{"i":"n4-youni","l":4,"p":"〜ように","m":"so that","x":"Dictionary or nai-form + ように says the purpose or goal, often with verbs of ability or change.","e":[{"f":"忘[わす]れないように、メモを書[か]きます。","en":"I'll write a note so that I don't forget."}],"q":[{"s":"よく見[み]える＿＿、前[まえ]に座[すわ]りました。","a":"ように","d":["ために","そうに","ので"],"en":"I sat at the front so I could see well."},{"s":"風邪[かぜ]をひかない＿＿、気[き]をつけてください。","a":"ように","d":["ために","のに","から"],"en":"Take care not to catch a cold."}]},
-{"i":"n4-hazu","l":4,"p":"〜はず","m":"should be, is expected to","x":"Plain form + はずです: you expect it to be true based on what you know. はずがない means \"can't possibly be\".","e":[{"f":"彼[かれ]はもう家[いえ]に着[つ]いたはずです。","en":"He should have arrived home by now."}],"q":[{"s":"会議[かいぎ]は三時[さんじ]に終[お]わる＿＿です。","a":"はず","d":["ため","つもり","ところ"],"en":"The meeting should finish at three."},{"s":"鍵[かぎ]はかばんの中[なか]にある＿＿です。","a":"はず","d":["ばかり","つもり","ように"],"en":"The key should be in the bag."}]},
-{"i":"n4-kamo","l":4,"p":"〜かもしれない","m":"might, maybe","x":"Plain form + かもしれません: something is possible but uncertain. Nouns and な-adjectives attach directly.","e":[{"f":"明日[あした]は雪[ゆき]が降[ふ]るかもしれません。","en":"It might snow tomorrow."}],"q":[{"s":"彼[かれ]は来[こ]ない＿＿しれません。","a":"かも","d":["ので","から","でも"],"en":"He might not come."},{"s":"あの人[ひと]は先生[せんせい]＿＿しれません。","a":"かも","d":["だかも","のかも","ですかも"],"en":"That person might be a teacher."}]},
-{"i":"n4-yori","l":4,"p":"AよりBのほうが","m":"B is more … than A","x":"より marks what you compare against. Ask \"which one?\" with AとBとどちらが…?","e":[{"f":"電車[でんしゃ]はバスより速[はや]いです。","en":"The train is faster than the bus."}],"q":[{"s":"夏[なつ]＿＿冬[ふゆ]のほうが好[す]きです。","a":"より","d":["ほど","まで","から"],"en":"I like winter more than summer."},{"s":"肉[にく]と魚[さかな]と＿＿が好[す]きですか。","a":"どちら","d":["どれ","どの","なに"],"en":"Which do you like better, meat or fish?"}]},
-{"i":"n3-youni-naru","l":3,"p":"〜ようになる・〜ようにする","m":"come to / make an effort to","x":"Dictionary form + ようになる: a change in ability or habit. + ようにする: you make a conscious effort to do it.","e":[{"f":"日本語[にほんご]の新聞[しんぶん]が読[よ]めるようになりました。","en":"I've become able to read Japanese newspapers."}],"q":[{"s":"毎日[まいにち]野菜[やさい]を食[た]べる＿＿しています。","a":"ように","d":["ために","ところに","そうに"],"en":"I make sure to eat vegetables every day."},{"s":"練習[れんしゅう]して、泳[およ]げる＿＿なりました。","a":"ように","d":["ために","ことに","そうに"],"en":"After practising, I became able to swim."}]},
-{"i":"n3-tokoro","l":3,"p":"〜ところ","m":"about to / in the middle of / just did","x":"Dictionary form + ところ: about to. ている + ところ: in the middle of it. ta-form + ところ: you have just done it.","e":[{"f":"今[いま]、家[いえ]を出[で]るところです。","en":"I'm just about to leave home."}],"q":[{"s":"今[いま]、ご飯[はん]を食[た]べている＿＿です。","a":"ところ","d":["ばかり","はず","つもり"],"en":"I'm in the middle of eating right now."},{"s":"ちょうど駅[えき]に着[つ]いた＿＿です。","a":"ところ","d":["つもり","ため","ように"],"en":"I've just arrived at the station."}]},
-{"i":"n3-bakari","l":3,"p":"〜たばかり","m":"have just done","x":"ta-form + ばかり: only a short time has passed since it happened, often a little longer ago than 〜たところ.","e":[{"f":"日本[にほん]に来[き]たばかりです。","en":"I've only just come to Japan."}],"q":[{"s":"この靴[くつ]は先週[せんしゅう]買[か]った＿＿です。","a":"ばかり","d":["はず","ように","ばかりに"],"en":"I only bought these shoes last week."},{"s":"起[お]きた＿＿なので、まだ眠[ねむ]いです。","a":"ばかり","d":["ばかりに","ように","ための"],"en":"I've just woken up, so I'm still sleepy."}]},
-{"i":"n3-ni-yoru","l":3,"p":"〜によると","m":"according to","x":"によると marks the source of information. The sentence usually ends with そうだ or らしい.","e":[{"f":"ニュースによると、台風[たいふう]が来[く]るそうです。","en":"According to the news, a typhoon is coming."}],"q":[{"s":"天気予報[てんきよほう]に＿＿、明日[あした]は雨[あめ]だそうです。","a":"よると","d":["よって","ついて","とって"],"en":"According to the weather forecast, it'll rain tomorrow."},{"s":"友達[ともだち]の話[はなし]＿＿よると、あの店[みせ]は閉[し]まったそうです。","a":"に","d":["を","で","が"],"en":"According to my friend, that shop has closed."}]},
-{"i":"n3-wake","l":3,"p":"〜わけだ・〜わけではない","m":"no wonder / it's not that…","x":"わけだ draws a natural conclusion (\"so that's why\"). わけではない softens a denial (\"it's not that…\").","e":[{"f":"嫌[きら]いなわけではありませんが、あまり食[た]べません。","en":"It's not that I dislike it, but I don't eat it much."}],"q":[{"s":"十年[じゅうねん]も住[す]んでいたのか。日本語[にほんご]が上手[じょうず]な＿＿だ。","a":"わけ","d":["ため","ところ","ばかり"],"en":"Ten years! No wonder your Japanese is so good."},{"s":"毎日[まいにち]料理[りょうり]をする＿＿ではありません。","a":"わけ","d":["はず","ところ","つもり"],"en":"It's not that I cook every day."}]},
-{"i":"n3-kawari","l":3,"p":"〜代わりに","m":"instead of / in exchange for","x":"Noun + の代わりに or verb + 代わりに: one thing replaces another, or is given in return.","e":[{"f":"父[ちち]の代[か]わりに私[わたし]が行[い]きます。","en":"I'll go instead of my father."}],"q":[{"s":"肉[にく]の＿＿魚[さかな]を食[た]べます。","a":"代[か]わりに","d":["ために","かわりで","ほどに"],"en":"I'll eat fish instead of meat."},{"s":"英語[えいご]を教[おし]える代[か]わり＿＿、日本語[にほんご]を教[おし]えてもらいます。","a":"に","d":["で","を","が"],"en":"In exchange for teaching English, I get taught Japanese."}]},
-{"i":"n3-tame","l":3,"p":"〜ために","m":"in order to / for / because of","x":"Dictionary form or noun + の + ために gives a purpose. With past or state verbs it gives a cause.","e":[{"f":"医者[いしゃ]になるために、毎日[まいにち]勉強[べんきょう]しています。","en":"I study every day to become a doctor."}],"q":[{"s":"家[いえ]を買[か]う＿＿、お金[かね]を貯[た]めています。","a":"ために","d":["ように","ばかりに","ので"],"en":"I'm saving money to buy a house."},{"s":"健康[けんこう]の＿＿、毎朝[まいあさ]走[はし]ります。","a":"ために","d":["ように","せいで","おかげ"],"en":"I run every morning for my health."}]},
-{"i":"n3-zuni","l":3,"p":"〜ずに","m":"without doing","x":"nai-form minus ない + ずに means \"without doing\". する becomes せずに. It's a little more formal than 〜ないで.","e":[{"f":"朝[あさ]ご飯[はん]を食[た]べずに家[いえ]を出[で]ました。","en":"I left home without eating breakfast."}],"q":[{"s":"辞書[じしょ]を使[つか]わ＿＿読[よ]めますか。","a":"ずに","d":["ないに","ずで","なくて"],"en":"Can you read it without using a dictionary?"},{"s":"何[なに]も言[い]わ＿＿帰[かえ]りました。","a":"ずに","d":["ないに","ないて","ずで"],"en":"He went home without saying anything."}]},
-{"i":"n3-ba-hodo","l":3,"p":"〜ば〜ほど","m":"the more … the more","x":"Say the verb or adjective in the ば-form and then again before ほど: the more A, the more B.","e":[{"f":"練習[れんしゅう]すればするほど上手[じょうず]になります。","en":"The more you practise, the better you get."}],"q":[{"s":"この本[ほん]は読[よ]めば読[よ]む＿＿面白[おもしろ]いです。","a":"ほど","d":["まで","から","ばかり"],"en":"The more you read this book, the more interesting it gets."},{"s":"安[やす]ければ安[やす]い＿＿いいです。","a":"ほど","d":["まで","から","より"],"en":"The cheaper, the better."}]},
-{"i":"n3-you-da","l":3,"p":"〜ようだ・〜みたい","m":"seems, looks like","x":"ようだ (written) and みたい (spoken) give a guess based on what you see or sense. Before a noun: ような／みたいな.","e":[{"f":"誰[だれ]もいないようです。","en":"It seems nobody is here."}],"q":[{"s":"彼[かれ]は疲[つか]れている＿＿です。","a":"よう","d":["そうな","らしく","みたいな"],"en":"He seems to be tired."},{"s":"外[そと]は雨[あめ]が降[ふ]っている＿＿だね。","a":"みたい","d":["ような","ように","みたいに"],"en":"It looks like it's raining outside."}]},
-{"i":"n3-rashii","l":3,"p":"〜らしい","m":"apparently / typical of","x":"Plain form + らしい: a conclusion from what you heard. Noun + らしい also means \"typical of\" (男らしい).","e":[{"f":"あの店[みせ]は来月[らいげつ]閉[し]まるらしいです。","en":"Apparently that shop is closing next month."}],"q":[{"s":"田中[たなか]さんは病気[びょうき]＿＿です。","a":"らしい","d":["そう","みたいな","ような"],"en":"Apparently Tanaka is ill."},{"s":"今日[きょう]は春[はる]＿＿暖[あたた]かい日[ひ]ですね。","a":"らしい","d":["そうな","ように","ために"],"en":"It's a nice, spring-like warm day today."}]},
-{"i":"n3-totan","l":3,"p":"〜たとたん(に)","m":"the moment … / as soon as","x":"ta-form + とたん(に): right after A, B happened, often unexpectedly.","e":[{"f":"家[いえ]を出[で]たとたん、雨[あめ]が降[ふ]り出[だ]しました。","en":"The moment I left home, it started to rain."}],"q":[{"s":"立[た]ち上[あ]がった＿＿、めまいがしました。","a":"とたん","d":["ばかり","あいだ","とたんで"],"en":"The moment I stood up, I felt dizzy."},{"s":"ベッドに入[はい]った＿＿に、寝[ね]てしまった。","a":"とたん","d":["あいだ","ながら","うち"],"en":"The moment I got into bed, I fell asleep."}]},
-{"i":"n3-okage","l":3,"p":"〜おかげで・〜せいで","m":"thanks to / because of (blame)","x":"おかげで credits a good result; せいで blames something for a bad result.","e":[{"f":"先生[せんせい]のおかげで、試験[しけん]に合格[ごうかく]しました。","en":"Thanks to my teacher, I passed the exam."}],"q":[{"s":"雨[あめ]の＿＿、試合[しあい]が中止[ちゅうし]になった。","a":"せいで","d":["おかげで","ように","のに"],"en":"The match was cancelled because of the rain."},{"s":"薬[くすり]を飲[の]んだ＿＿、よくなりました。","a":"おかげで","d":["せいで","ように","のに"],"en":"Thanks to the medicine, I got better."}]},
-{"i":"n3-koto-ni","l":3,"p":"〜ことにする・〜ことになる","m":"decide to / it's been decided","x":"ことにする is your own decision. ことになる means it was decided for you or by circumstances.","e":[{"f":"来月[らいげつ]から毎朝[まいあさ]走[はし]ることにしました。","en":"I've decided to go running every morning from next month."}],"q":[{"s":"会社[かいしゃ]の命令[めいれい]で、大阪[おおさか]に転勤[てんきん]する＿＿になりました。","a":"こと","d":["よう","ため","もの"],"en":"On orders from the company, I'm being transferred to Osaka."},{"s":"たばこをやめる＿＿にしました。","a":"こと","d":["ところ","もの","ため"],"en":"I've decided to quit smoking."}]},
-{"i":"n3-saserareru","l":3,"p":"Causative-passive (〜させられる)","m":"be made to do","x":"Combines causative and passive: you were made to do something you didn't want to. う-verbs often shorten to 〜される (待たされる).","e":[{"f":"子供[こども]の時[とき]、毎日[まいにち]ピアノを練習[れんしゅう]させられました。","en":"As a child I was made to practise the piano every day."}],"q":[{"s":"駅[えき]で一時間[いちじかん]も待[ま]た＿＿。","a":"されました","d":["させました","られました","すました"],"en":"I was kept waiting at the station for a whole hour."},{"s":"嫌[きら]いな野菜[やさい]を食[た]べ＿＿。","a":"させられました","d":["られました","させました","させて"],"en":"I was made to eat vegetables I don't like."}]},
-{"i":"n3-kadouka","l":3,"p":"〜かどうか","m":"whether or not","x":"Plain form + かどうか embeds a yes/no question inside a sentence.","e":[{"f":"明日[あした]行[い]けるかどうか分[わ]かりません。","en":"I don't know whether I can go tomorrow."}],"q":[{"s":"その話[はなし]が本当[ほんとう]か＿＿、確[たし]かめてください。","a":"どうか","d":["なにか","だれか","どこか"],"en":"Please check whether that story is true."},{"s":"彼[かれ]が来[く]る＿＿どうか、聞[き]いてみます。","a":"か","d":["が","と","を"],"en":"I'll ask whether he's coming."}]},
-{"i":"n3-temo","l":3,"p":"〜ても","m":"even if","x":"te-form + も: even if A happens, B doesn't change. With question words: どんなに〜ても, 何度〜ても.","e":[{"f":"雨[あめ]が降[ふ]っても、試合[しあい]はあります。","en":"Even if it rains, the match is on."}],"q":[{"s":"何度[なんど]読[よ]ん＿＿、分[わ]かりません。","a":"でも","d":["だら","でから","だり"],"en":"However many times I read it, I don't understand."},{"s":"高[たか]く＿＿、買[か]いたいです。","a":"ても","d":["たら","ては","なら"],"en":"Even if it's expensive, I want to buy it."}]},
-{"i":"n3-hou-ga-ii","l":3,"p":"〜たほうがいい","m":"had better, should","x":"ta-form + ほうがいい gives advice; nai-form + ほうがいい advises against something.","e":[{"f":"早[はや]く寝[ね]たほうがいいですよ。","en":"You'd better go to bed early."}],"q":[{"s":"熱[ねつ]があるなら、病院[びょういん]へ行[い]った＿＿いいです。","a":"ほうが","d":["ことが","ためが","のが"],"en":"If you have a fever, you'd better go to the hospital."},{"s":"あまり無理[むり]をしない＿＿がいいですよ。","a":"ほう","d":["こと","ため","もの"],"en":"You'd better not push yourself too hard."}]}
+{
+"i": "n5-wa",
+"l": 5,
+"p": "AはBです",
+"m": "A is B",
+"x": "は marks the topic: what you are talking about. です politely ends the sentence and works like \"is/am/are\".",
+"e": [
+{
+"f": "私[わたし]は学生[がくせい]です。",
+"en": "I am a student."
+},
+{
+"f": "兄[あに]は医者[いしゃ]です。",
+"en": "My older brother is a doctor."
+},
+{
+"f": "ここは図書館[としょかん]です。",
+"en": "This is the library."
+}
+],
+"q": [
+{
+"s": "これ＿＿私[わたし]の本[ほん]です。",
+"a": "は",
+"d": [
+"を",
+"に",
+"で"
+],
+"en": "This is my book."
+},
+{
+"s": "母[はは]は医者[いしゃ]＿＿。",
+"a": "です",
+"d": [
+"ます",
+"ません",
+"に"
+],
+"en": "My mother is a doctor."
+}
+],
+"b": [
+{
+"c": [
+"田中[たなか]さんは",
+"会社員[かいしゃいん]",
+"です。"
+],
+"en": "Mr. Tanaka is an office worker."
+},
+{
+"c": [
+"あの人[ひと]は",
+"私[わたし]の",
+"先生[せんせい]です。"
+],
+"en": "That person is my teacher."
+},
+{
+"c": [
+"今日[きょう]は",
+"月曜日[げつようび]",
+"です。"
+],
+"en": "Today is Monday."
+}
+]
+},
+{
+"i": "n5-ka",
+"l": 5,
+"p": "〜か",
+"m": "question marker",
+"x": "Put か at the end of a polite sentence to make it a question. No question mark is needed in Japanese.",
+"e": [
+{
+"f": "駅[えき]はどこですか。",
+"en": "Where is the station?"
+},
+{
+"f": "これは何[なん]ですか。",
+"en": "What is this?"
+},
+{
+"f": "山田[やまだ]さんは学生[がくせい]ですか。",
+"en": "Is Mr. Yamada a student?"
+}
+],
+"q": [
+{
+"s": "あの人[ひと]は先生[せんせい]です＿＿。",
+"a": "か",
+"d": [
+"を",
+"に",
+"が"
+],
+"en": "Is that person a teacher?"
+},
+{
+"s": "何[なん]時[じ]です＿＿。",
+"a": "か",
+"d": [
+"を",
+"が",
+"は"
+],
+"en": "What time is it?"
+}
+],
+"b": [
+{
+"c": [
+"トイレは",
+"どこ",
+"ですか。"
+],
+"en": "Where is the toilet?"
+},
+{
+"c": [
+"あの人[ひと]は",
+"誰[だれ]",
+"ですか。"
+],
+"en": "Who is that person?"
+},
+{
+"c": [
+"この本[ほん]は",
+"いくら",
+"ですか。"
+],
+"en": "How much is this book?"
+}
+]
+},
+{
+"i": "n5-no",
+"l": 5,
+"p": "AのB",
+"m": "B of A / A's B",
+"x": "の links two nouns. The first one describes the second: owner, place, material or type.",
+"e": [
+{
+"f": "これは友達[ともだち]の車[くるま]です。",
+"en": "This is my friend's car."
+},
+{
+"f": "これは私[わたし]の傘[かさ]です。",
+"en": "This is my umbrella."
+},
+{
+"f": "日本語[にほんご]の先生[せんせい]は優[やさ]しいです。",
+"en": "The Japanese teacher is kind."
+}
+],
+"q": [
+{
+"s": "日本[にほん]＿＿映画[えいが]が好[す]きです。",
+"a": "の",
+"d": [
+"を",
+"に",
+"へ"
+],
+"en": "I like Japanese films."
+},
+{
+"s": "私[わたし]＿＿傘[かさ]はどれですか。",
+"a": "の",
+"d": [
+"が",
+"と",
+"を"
+],
+"en": "Which one is my umbrella?"
+}
+],
+"b": [
+{
+"c": [
+"それは",
+"母[はは]の",
+"かばん",
+"です。"
+],
+"en": "That is my mother's bag."
+},
+{
+"c": [
+"これは",
+"日本[にほん]の",
+"お茶[ちゃ]",
+"です。"
+],
+"en": "This is Japanese tea."
+},
+{
+"c": [
+"私[わたし]の",
+"友達[ともだち]の",
+"名前[なまえ]は",
+"ケンです。"
+],
+"en": "My friend's name is Ken."
+}
+]
+},
+{
+"i": "n5-mo",
+"l": 5,
+"p": "〜も",
+"m": "also, too",
+"x": "も replaces は, が or を to mean \"also\". With a negative it means \"(not) either\".",
+"e": [
+{
+"f": "私[わたし]も行[い]きます。",
+"en": "I'll go too."
+},
+{
+"f": "これも私[わたし]の本[ほん]です。",
+"en": "This is my book too."
+},
+{
+"f": "妹[いもうと]も猫[ねこ]が好[す]きです。",
+"en": "My younger sister likes cats too."
+}
+],
+"q": [
+{
+"s": "兄[あに]は学生[がくせい]です。弟[おとうと]＿＿学生[がくせい]です。",
+"a": "も",
+"d": [
+"を",
+"の",
+"に"
+],
+"en": "My older brother is a student. My younger brother is a student too."
+},
+{
+"s": "肉[にく]も魚[さかな]＿＿食[た]べません。",
+"a": "も",
+"d": [
+"を",
+"に",
+"と"
+],
+"en": "I eat neither meat nor fish."
+}
+],
+"b": [
+{
+"c": [
+"田中[たなか]さんも",
+"学生[がくせい]",
+"です。"
+],
+"en": "Mr. Tanaka is a student too."
+},
+{
+"c": [
+"私[わたし]も",
+"コーヒーを",
+"飲[の]みます。"
+],
+"en": "I drink coffee too."
+},
+{
+"c": [
+"明日[あした]も",
+"雨[あめ]",
+"です。"
+],
+"en": "Tomorrow is rainy too."
+}
+]
+},
+{
+"i": "n5-aru-iru",
+"l": 5,
+"p": "〜があります／〜がいます",
+"m": "there is / to have",
+"x": "あります is for things and plants; います is for people and animals. The place usually comes first with に.",
+"e": [
+{
+"f": "公園[こうえん]に犬[いぬ]がいます。",
+"en": "There is a dog in the park."
+},
+{
+"f": "机[つくえ]の上[うえ]に本[ほん]があります。",
+"en": "There is a book on the desk."
+},
+{
+"f": "私[わたし]は兄[あに]が二人[ふたり]います。",
+"en": "I have two older brothers."
+}
+],
+"q": [
+{
+"s": "机[つくえ]の上[うえ]に本[ほん]が＿＿。",
+"a": "あります",
+"d": [
+"います",
+"です",
+"いました"
+],
+"en": "There is a book on the desk."
+},
+{
+"s": "教室[きょうしつ]に学生[がくせい]が三人[さんにん]＿＿。",
+"a": "います",
+"d": [
+"あります",
+"ありました",
+"でした"
+],
+"en": "There are three students in the classroom."
+}
+],
+"b": [
+{
+"c": [
+"駅[えき]の前[まえ]に",
+"銀行[ぎんこう]が",
+"あります。"
+],
+"en": "There is a bank in front of the station."
+},
+{
+"c": [
+"教室[きょうしつ]に",
+"学生[がくせい]が",
+"います。"
+],
+"en": "There are students in the classroom."
+},
+{
+"c": [
+"冷蔵庫[れいぞうこ]に",
+"牛乳[ぎゅうにゅう]が",
+"ありません。"
+],
+"en": "There is no milk in the fridge."
+}
+]
+},
+{
+"i": "n5-o",
+"l": 5,
+"p": "〜を",
+"m": "object marker",
+"x": "を marks the thing an action is done to: what you eat, read, buy or watch.",
+"e": [
+{
+"f": "毎朝[まいあさ]コーヒーを飲[の]みます。",
+"en": "I drink coffee every morning."
+},
+{
+"f": "毎晩[まいばん]テレビを見[み]ます。",
+"en": "I watch TV every evening."
+},
+{
+"f": "手紙[てがみ]を書[か]きました。",
+"en": "I wrote a letter."
+}
+],
+"q": [
+{
+"s": "昨日[きのう]、新[あたら]しい靴[くつ]＿＿買[か]いました。",
+"a": "を",
+"d": [
+"に",
+"で",
+"が"
+],
+"en": "Yesterday I bought new shoes."
+},
+{
+"s": "テレビ＿＿見[み]ますか。",
+"a": "を",
+"d": [
+"に",
+"へ",
+"と"
+],
+"en": "Do you watch TV?"
+}
+],
+"b": [
+{
+"c": [
+"毎朝[まいあさ]",
+"新聞[しんぶん]を",
+"読[よ]みます。"
+],
+"en": "I read the newspaper every morning."
+},
+{
+"c": [
+"昨日[きのう]",
+"友達[ともだち]に",
+"メールを",
+"送[おく]りました。"
+],
+"en": "Yesterday I sent an email to a friend."
+},
+{
+"c": [
+"店[みせ]で",
+"パンを",
+"買[か]いました。"
+],
+"en": "I bought bread at the shop."
+}
+]
+},
+{
+"i": "n5-ni-time",
+"l": 5,
+"p": "〜に (time)",
+"m": "at / on (a time)",
+"x": "Use に after clock times, dates and days of the week. Words like 今日, 毎日 and 明日 take no に.",
+"e": [
+{
+"f": "七時[しちじ]に起[お]きます。",
+"en": "I get up at seven."
+},
+{
+"f": "土曜日[どようび]に友達[ともだち]に会[あ]います。",
+"en": "I'll meet a friend on Saturday."
+},
+{
+"f": "三時[さんじ]に会議[かいぎ]があります。",
+"en": "There's a meeting at three."
+}
+],
+"q": [
+{
+"s": "日曜日[にちようび]＿＿映画[えいが]を見[み]ます。",
+"a": "に",
+"d": [
+"で",
+"を",
+"が"
+],
+"en": "I'll watch a film on Sunday."
+},
+{
+"s": "授業[じゅぎょう]は九時[くじ]＿＿始[はじ]まります。",
+"a": "に",
+"d": [
+"で",
+"へ",
+"の"
+],
+"en": "Class starts at nine."
+}
+],
+"b": [
+{
+"c": [
+"毎晩[まいばん]",
+"十一時[じゅういちじ]に",
+"寝[ね]ます。"
+],
+"en": "I go to bed at eleven every night."
+},
+{
+"c": [
+"日曜日[にちようび]に",
+"買[か]い物[もの]を",
+"します。"
+],
+"en": "I go shopping on Sunday."
+},
+{
+"c": [
+"八月[はちがつ]に",
+"日本[にほん]へ",
+"行[い]きます。"
+],
+"en": "I'm going to Japan in August."
+}
+]
+},
+{
+"i": "n5-ni-he",
+"l": 5,
+"p": "〜に／〜へ (destination)",
+"m": "to (a place)",
+"x": "Both mark where you go or come to. へ stresses the direction; に stresses arriving.",
+"e": [
+{
+"f": "来年[らいねん]、日本[にほん]へ行[い]きます。",
+"en": "I'm going to Japan next year."
+},
+{
+"f": "毎日[まいにち]会社[かいしゃ]に行[い]きます。",
+"en": "I go to the office every day."
+},
+{
+"f": "何時[なんじ]に家[いえ]へ帰[かえ]りますか。",
+"en": "What time do you go home?"
+}
+],
+"q": [
+{
+"s": "毎日[まいにち]学校[がっこう]＿＿行[い]きます。",
+"a": "に",
+"d": [
+"を",
+"で",
+"が"
+],
+"en": "I go to school every day."
+},
+{
+"s": "何時[なんじ]に家[いえ]＿＿帰[かえ]りますか。",
+"a": "に",
+"d": [
+"を",
+"で",
+"は"
+],
+"en": "What time are you going home?"
+}
+],
+"b": [
+{
+"c": [
+"明日[あした]",
+"病院[びょういん]へ",
+"行[い]きます。"
+],
+"en": "I'm going to the hospital tomorrow."
+},
+{
+"c": [
+"友達[ともだち]が",
+"家[いえ]に",
+"来[き]ました。"
+],
+"en": "A friend came to my house."
+},
+{
+"c": [
+"週末[しゅうまつ]",
+"海[うみ]に",
+"行[い]きましょう。"
+],
+"en": "Let's go to the sea at the weekend."
+}
+]
+},
+{
+"i": "n5-de-place",
+"l": 5,
+"p": "〜で (place)",
+"m": "at / in (where something happens)",
+"x": "で marks the place where an action happens. Existence (ある／いる) uses に instead.",
+"e": [
+{
+"f": "図書館[としょかん]で勉強[べんきょう]します。",
+"en": "I study at the library."
+},
+{
+"f": "レストランで晩[ばん]ご飯[はん]を食[た]べました。",
+"en": "I had dinner at a restaurant."
+},
+{
+"f": "公園[こうえん]で子供[こども]が遊[あそ]んでいます。",
+"en": "Children are playing in the park."
+}
+],
+"q": [
+{
+"s": "レストラン＿＿晩[ばん]ご飯[はん]を食[た]べました。",
+"a": "で",
+"d": [
+"に",
+"を",
+"へ"
+],
+"en": "I ate dinner at a restaurant."
+},
+{
+"s": "子供[こども]たちが公園[こうえん]＿＿遊[あそ]んでいます。",
+"a": "で",
+"d": [
+"に",
+"を",
+"が"
+],
+"en": "The children are playing in the park."
+}
+],
+"b": [
+{
+"c": [
+"駅[えき]で",
+"友達[ともだち]を",
+"待[ま]ちます。"
+],
+"en": "I'll wait for my friend at the station."
+},
+{
+"c": [
+"病院[びょういん]で",
+"働[はたら]いて",
+"います。"
+],
+"en": "I work at a hospital."
+},
+{
+"c": [
+"デパートで",
+"靴[くつ]を",
+"買[か]いました。"
+],
+"en": "I bought shoes at the department store."
+}
+]
+},
+{
+"i": "n5-de-means",
+"l": 5,
+"p": "〜で (means)",
+"m": "by / with / in",
+"x": "で also marks the tool, transport or language you use to do something.",
+"e": [
+{
+"f": "バスで会社[かいしゃ]に行[い]きます。",
+"en": "I go to work by bus."
+},
+{
+"f": "はしでご飯[はん]を食[た]べます。",
+"en": "I eat rice with chopsticks."
+},
+{
+"f": "日本語[にほんご]で話[はな]してください。",
+"en": "Please speak in Japanese."
+}
+],
+"q": [
+{
+"s": "箸[はし]＿＿ご飯[はん]を食[た]べます。",
+"a": "で",
+"d": [
+"を",
+"に",
+"と"
+],
+"en": "I eat rice with chopsticks."
+},
+{
+"s": "日本語[にほんご]＿＿話[はな]してください。",
+"a": "で",
+"d": [
+"が",
+"に",
+"へ"
+],
+"en": "Please speak in Japanese."
+}
+],
+"b": [
+{
+"c": [
+"電車[でんしゃ]で",
+"大学[だいがく]に",
+"行[い]きます。"
+],
+"en": "I go to university by train."
+},
+{
+"c": [
+"ペンで",
+"名前[なまえ]を",
+"書[か]きます。"
+],
+"en": "I write my name with a pen."
+},
+{
+"c": [
+"メールで",
+"写真[しゃしん]を",
+"送[おく]りました。"
+],
+"en": "I sent the photo by email."
+}
+]
+},
+{
+"i": "n5-to",
+"l": 5,
+"p": "〜と",
+"m": "and / with",
+"x": "Between nouns, と means \"and\" (a complete list). After a person, と means \"together with\".",
+"e": [
+{
+"f": "友達[ともだち]と映画[えいが]を見[み]ました。",
+"en": "I watched a film with a friend."
+},
+{
+"f": "パンと卵[たまご]を買[か]いました。",
+"en": "I bought bread and eggs."
+},
+{
+"f": "母[はは]と買[か]い物[もの]に行[い]きます。",
+"en": "I'm going shopping with my mother."
+}
+],
+"q": [
+{
+"s": "パン＿＿卵[たまご]を買[か]いました。",
+"a": "と",
+"d": [
+"も",
+"を",
+"で"
+],
+"en": "I bought bread and eggs."
+},
+{
+"s": "週末[しゅうまつ]は家族[かぞく]＿＿出[で]かけます。",
+"a": "と",
+"d": [
+"を",
+"が",
+"は"
+],
+"en": "I'm going out with my family at the weekend."
+}
+],
+"b": [
+{
+"c": [
+"朝[あさ]は",
+"パンと",
+"コーヒーです。"
+],
+"en": "In the morning it's bread and coffee."
+},
+{
+"c": [
+"家族[かぞく]と",
+"旅行[りょこう]を",
+"しました。"
+],
+"en": "I went on a trip with my family."
+},
+{
+"c": [
+"妹[いもうと]と",
+"一緒[いっしょ]に",
+"料理[りょうり]を作[つく]ります。"
+],
+"en": "I cook together with my younger sister."
+}
+]
+},
+{
+"i": "n5-kara-made",
+"l": 5,
+"p": "〜から〜まで",
+"m": "from … to / until",
+"x": "から marks the starting point and まで the end point, in time or space.",
+"e": [
+{
+"f": "銀行[ぎんこう]は九時[くじ]から三時[さんじ]までです。",
+"en": "The bank is open from nine to three."
+},
+{
+"f": "月曜日[げつようび]から金曜日[きんようび]まで働[はたら]きます。",
+"en": "I work from Monday to Friday."
+},
+{
+"f": "家[いえ]から駅[えき]まで歩[ある]きます。",
+"en": "I walk from home to the station."
+}
+],
+"q": [
+{
+"s": "東京[とうきょう]から大阪[おおさか]＿＿新幹線[しんかんせん]で行[い]きます。",
+"a": "まで",
+"d": [
+"から",
+"を",
+"で"
+],
+"en": "I'll go from Tokyo to Osaka by shinkansen."
+},
+{
+"s": "月曜日[げつようび]＿＿金曜日[きんようび]まで働[はたら]きます。",
+"a": "から",
+"d": [
+"まで",
+"に",
+"を"
+],
+"en": "I work from Monday to Friday."
+}
+],
+"b": [
+{
+"c": [
+"授業[じゅぎょう]は",
+"九時[くじ]から",
+"始[はじ]まります。"
+],
+"en": "Class starts at nine."
+},
+{
+"c": [
+"東京[とうきょう]から",
+"大阪[おおさか]まで",
+"新幹線[しんかんせん]で行[い]きます。"
+],
+"en": "I go from Tokyo to Osaka by bullet train."
+},
+{
+"c": [
+"夏休[なつやす]みは",
+"七月[しちがつ]から",
+"八月[はちがつ]までです。"
+],
+"en": "Summer holidays are from July to August."
+}
+]
+},
+{
+"i": "n5-masu-tense",
+"l": 5,
+"p": "〜ます・〜ません・〜ました・〜ませんでした",
+"m": "polite verb forms",
+"x": "ます is the present or future, ません the negative, ました the past and ませんでした the past negative.",
+"e": [
+{
+"f": "昨日[きのう]は何[なに]も食[た]べませんでした。",
+"en": "I didn't eat anything yesterday."
+},
+{
+"f": "毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。",
+"en": "I study Japanese every day."
+},
+{
+"f": "お酒[さけ]は飲[の]みません。",
+"en": "I don't drink alcohol."
+}
+],
+"q": [
+{
+"s": "昨日[きのう]、図書館[としょかん]で本[ほん]を読[よ]み＿＿。",
+"a": "ました",
+"d": [
+"ます",
+"ません",
+"ましょう"
+],
+"en": "Yesterday I read a book at the library."
+},
+{
+"s": "私[わたし]はお酒[さけ]を飲[の]み＿＿。",
+"a": "ません",
+"d": [
+"ました",
+"ませんでした",
+"ましょう"
+],
+"en": "I don't drink alcohol."
+}
+],
+"b": [
+{
+"c": [
+"昨日[きのう]",
+"友達[ともだち]に",
+"会[あ]いました。"
+],
+"en": "I met a friend yesterday."
+},
+{
+"c": [
+"今朝[けさ]は",
+"何[なに]も",
+"食[た]べませんでした。"
+],
+"en": "I didn't eat anything this morning."
+},
+{
+"c": [
+"明日[あした]は",
+"学校[がっこう]へ",
+"行[い]きません。"
+],
+"en": "I'm not going to school tomorrow."
+}
+]
+},
+{
+"i": "n5-i-adj",
+"l": 5,
+"p": "い-adjectives: 〜くない・〜かった",
+"m": "not … / was …",
+"x": "Drop the final い: add くない for \"not\", かった for \"was\" and くなかった for \"wasn't\". いい becomes よくない and よかった.",
+"e": [
+{
+"f": "昨日[きのう]は寒[さむ]かったです。",
+"en": "It was cold yesterday."
+},
+{
+"f": "このかばんは高[たか]くないです。",
+"en": "This bag isn't expensive."
+},
+{
+"f": "旅行[りょこう]は楽[たの]しかったです。",
+"en": "The trip was fun."
+}
+],
+"q": [
+{
+"s": "この部屋[へや]は広[ひろ]＿＿です。",
+"a": "くない",
+"d": [
+"じゃない",
+"ない",
+"かったない"
+],
+"en": "This room isn't big."
+},
+{
+"s": "旅行[りょこう]はとても楽[たの]し＿＿です。",
+"a": "かった",
+"d": [
+"いでした",
+"くて",
+"だった"
+],
+"en": "The trip was really fun."
+}
+],
+"b": [
+{
+"c": [
+"この部屋[へや]は",
+"あまり",
+"広[ひろ]くないです。"
+],
+"en": "This room isn't very spacious."
+},
+{
+"c": [
+"昨日[きのう]の",
+"試験[しけん]は",
+"難[むずか]しかったです。"
+],
+"en": "Yesterday's exam was difficult."
+},
+{
+"c": [
+"この",
+"料理[りょうり]は",
+"おいしく",
+"なかったです。"
+],
+"en": "This food wasn't tasty."
+}
+]
+},
+{
+"i": "n5-na-adj",
+"l": 5,
+"p": "な-adjectives",
+"m": "quiet, pretty, famous…",
+"x": "な-adjectives take な before a noun. Make them negative with じゃありません and past with でした.",
+"e": [
+{
+"f": "ここは静[しず]かな町[まち]です。",
+"en": "This is a quiet town."
+},
+{
+"f": "あの人[ひと]は有名[ゆうめい]な歌手[かしゅ]です。",
+"en": "That person is a famous singer."
+},
+{
+"f": "この町[まち]は便利[べんり]です。",
+"en": "This town is convenient."
+}
+],
+"q": [
+{
+"s": "京都[きょうと]は有名[ゆうめい]＿＿町[まち]です。",
+"a": "な",
+"d": [
+"の",
+"い",
+"で"
+],
+"en": "Kyoto is a famous city."
+},
+{
+"s": "この部屋[へや]はあまりきれい＿＿。",
+"a": "じゃありません",
+"d": [
+"くないです",
+"ないです",
+"かったです"
+],
+"en": "This room isn't very clean."
+}
+],
+"b": [
+{
+"c": [
+"彼女[かのじょ]は",
+"きれいな",
+"人[ひと]です。"
+],
+"en": "She is a beautiful person."
+},
+{
+"c": [
+"図書館[としょかん]は",
+"とても",
+"静[しず]かです。"
+],
+"en": "The library is very quiet."
+},
+{
+"c": [
+"昨日[きのう]は",
+"暇[ひま]では",
+"ありませんでした。"
+],
+"en": "I wasn't free yesterday."
+}
+]
+},
+{
+"i": "n5-te-kudasai",
+"l": 5,
+"p": "〜てください",
+"m": "please do …",
+"x": "Use the te-form of a verb plus ください to ask someone politely to do something.",
+"e": [
+{
+"f": "ここに名前[なまえ]を書[か]いてください。",
+"en": "Please write your name here."
+},
+{
+"f": "ちょっと待[ま]ってください。",
+"en": "Please wait a moment."
+},
+{
+"f": "もう一度[いちど]言[い]ってください。",
+"en": "Please say it once more."
+}
+],
+"q": [
+{
+"s": "ちょっと待[ま]＿＿ください。",
+"a": "って",
+"d": [
+"て",
+"ちて",
+"った"
+],
+"en": "Please wait a moment."
+},
+{
+"s": "もう一度[いちど]言[い]＿＿ください。",
+"a": "って",
+"d": [
+"いて",
+"て",
+"った"
+],
+"en": "Please say it once more."
+}
+],
+"b": [
+{
+"c": [
+"窓[まど]を",
+"閉[し]めて",
+"ください。"
+],
+"en": "Please close the window."
+},
+{
+"c": [
+"ここに",
+"座[すわ]って",
+"ください。"
+],
+"en": "Please sit here."
+},
+{
+"c": [
+"ゆっくり",
+"話[はな]して",
+"ください。"
+],
+"en": "Please speak slowly."
+}
+]
+},
+{
+"i": "n5-te-iru",
+"l": 5,
+"p": "〜ています",
+"m": "is doing / is in a state",
+"x": "te-form plus いる describes an action in progress or a continuing state, like living somewhere or being married.",
+"e": [
+{
+"f": "今[いま]、雨[あめ]が降[ふ]っています。",
+"en": "It's raining now."
+},
+{
+"f": "姉[あね]は銀行[ぎんこう]で働[はたら]いています。",
+"en": "My older sister works at a bank."
+},
+{
+"f": "田中[たなか]さんは眼鏡[めがね]をかけています。",
+"en": "Mr. Tanaka is wearing glasses."
+}
+],
+"q": [
+{
+"s": "姉[あね]は大阪[おおさか]に住[す]ん＿＿います。",
+"a": "で",
+"d": [
+"て",
+"だ",
+"に"
+],
+"en": "My older sister lives in Osaka."
+},
+{
+"s": "弟[おとうと]は今[いま]、テレビを見[み]＿＿います。",
+"a": "て",
+"d": [
+"で",
+"た",
+"に"
+],
+"en": "My younger brother is watching TV right now."
+}
+],
+"b": [
+{
+"c": [
+"子供[こども]たちが",
+"公園[こうえん]で",
+"遊[あそ]んでいます。"
+],
+"en": "The children are playing in the park."
+},
+{
+"c": [
+"父[ちち]は",
+"新聞[しんぶん]を",
+"読[よ]んでいます。"
+],
+"en": "My father is reading the newspaper."
+},
+{
+"c": [
+"私[わたし]は",
+"東京[とうきょう]に",
+"住[す]んでいます。"
+],
+"en": "I live in Tokyo."
+}
+]
+},
+{
+"i": "n5-tai",
+"l": 5,
+"p": "〜たい",
+"m": "want to …",
+"x": "Replace ます with たい to say what you want to do. It conjugates like an い-adjective (たくない, たかった).",
+"e": [
+{
+"f": "日本[にほん]で働[はたら]きたいです。",
+"en": "I want to work in Japan."
+},
+{
+"f": "冷[つめ]たい水[みず]が飲[の]みたいです。",
+"en": "I want to drink cold water."
+},
+{
+"f": "今日[きょう]は何[なに]もしたくないです。",
+"en": "I don't want to do anything today."
+}
+],
+"q": [
+{
+"s": "冷[つめ]たい水[みず]が飲[の]み＿＿です。",
+"a": "たい",
+"d": [
+"たく",
+"たいだ",
+"ます"
+],
+"en": "I want to drink cold water."
+},
+{
+"s": "今日[きょう]はどこにも行[い]き＿＿です。",
+"a": "たくない",
+"d": [
+"たいない",
+"ないたい",
+"たくないない"
+],
+"en": "I don't want to go anywhere today."
+}
+],
+"b": [
+{
+"c": [
+"新[あたら]しい",
+"車[くるま]が",
+"買[か]いたいです。"
+],
+"en": "I want to buy a new car."
+},
+{
+"c": [
+"週末[しゅうまつ]は",
+"ゆっくり",
+"休[やす]みたいです。"
+],
+"en": "I want to rest properly at the weekend."
+},
+{
+"c": [
+"将来[しょうらい]",
+"日本[にほん]に",
+"住[す]みたいです。"
+],
+"en": "In the future I want to live in Japan."
+}
+]
+},
+{
+"i": "n5-mashou",
+"l": 5,
+"p": "〜ましょう・〜ませんか",
+"m": "let's … / won't you …?",
+"x": "ましょう suggests doing something together. ませんか is a softer invitation: \"Would you like to…?\"",
+"e": [
+{
+"f": "一緒[いっしょ]に昼[ひる]ご飯[はん]を食[た]べませんか。",
+"en": "Would you like to have lunch together?"
+},
+{
+"f": "ちょっと休[やす]みましょう。",
+"en": "Let's take a short break."
+},
+{
+"f": "今晩[こんばん]、映画[えいが]を見[み]ませんか。",
+"en": "Won't you watch a film tonight?"
+}
+],
+"q": [
+{
+"s": "疲[つか]れましたね。ちょっと休[やす]み＿＿。",
+"a": "ましょう",
+"d": [
+"ません",
+"ました",
+"ませ"
+],
+"en": "We're tired, aren't we? Let's take a short break."
+},
+{
+"s": "土曜日[どようび]、映画[えいが]を見[み]に行[い]き＿＿。",
+"a": "ませんか",
+"d": [
+"ましたか",
+"ますか",
+"たいか"
+],
+"en": "Would you like to go and see a film on Saturday?"
+}
+],
+"b": [
+{
+"c": [
+"三時[さんじ]に",
+"駅[えき]の前[まえ]で",
+"会[あ]いましょう。"
+],
+"en": "Let's meet in front of the station at three."
+},
+{
+"c": [
+"一緒[いっしょ]に",
+"コーヒーを",
+"飲[の]みませんか。"
+],
+"en": "Won't you have a coffee with me?"
+},
+{
+"c": [
+"もう",
+"遅[おそ]いから",
+"そろそろ",
+"帰[かえ]りましょう。"
+],
+"en": "It's late, so let's head home soon."
+}
+]
+},
+{
+"i": "n5-ga-suki",
+"l": 5,
+"p": "〜が好き・〜が上手・〜が分かる",
+"m": "like / be good at / understand",
+"x": "With 好き, 嫌い, 上手, 下手, 分かる and ほしい, the object takes が, not を.",
+"e": [
+{
+"f": "私[わたし]は猫[ねこ]が好[す]きです。",
+"en": "I like cats."
+},
+{
+"f": "兄[あに]は料理[りょうり]が上手[じょうず]です。",
+"en": "My older brother is good at cooking."
+},
+{
+"f": "日本語[にほんご]が少[すこ]し分[わ]かります。",
+"en": "I understand a little Japanese."
+}
+],
+"q": [
+{
+"s": "父[ちち]は料理[りょうり]＿＿上手[じょうず]です。",
+"a": "が",
+"d": [
+"を",
+"に",
+"で"
+],
+"en": "My father is good at cooking."
+},
+{
+"s": "英語[えいご]＿＿少[すこ]し分[わ]かります。",
+"a": "が",
+"d": [
+"を",
+"で",
+"に"
+],
+"en": "I understand a little English."
+}
+],
+"b": [
+{
+"c": [
+"私[わたし]は",
+"スポーツが",
+"好[す]きです。"
+],
+"en": "I like sports."
+},
+{
+"c": [
+"妹[いもうと]は",
+"歌[うた]が",
+"下手[へた]です。"
+],
+"en": "My younger sister is bad at singing."
+},
+{
+"c": [
+"私[わたし]は",
+"魚[さかな]が",
+"嫌[きら]いです。"
+],
+"en": "I dislike fish."
+}
+]
+},
+{
+"i": "n5-kara-reason",
+"l": 5,
+"p": "〜から (reason)",
+"m": "because, so",
+"x": "から after a reason means \"because\". The reason comes first and the result after it.",
+"e": [
+{
+"f": "雨[あめ]が降[ふ]っているから、家[いえ]にいます。",
+"en": "It's raining, so I'm staying home."
+},
+{
+"f": "時間[じかん]がないから、タクシーで行[い]きます。",
+"en": "I have no time, so I'll go by taxi."
+},
+{
+"f": "この店[みせ]は安[やす]いから、人[ひと]が多[おお]いです。",
+"en": "This shop is cheap, so it's crowded."
+}
+],
+"q": [
+{
+"s": "時間[じかん]がない＿＿、タクシーで行[い]きます。",
+"a": "から",
+"d": [
+"まで",
+"を",
+"に"
+],
+"en": "I don't have time, so I'll go by taxi."
+},
+{
+"s": "寒[さむ]い＿＿、窓[まど]を閉[し]めてください。",
+"a": "から",
+"d": [
+"まで",
+"を",
+"に"
+],
+"en": "It's cold, so please close the window."
+}
+],
+"b": [
+{
+"c": [
+"頭[あたま]が痛[いた]いから",
+"今日[きょう]は",
+"休[やす]みます。"
+],
+"en": "My head hurts, so I'll rest today."
+},
+{
+"c": [
+"暑[あつ]いから",
+"窓[まど]を",
+"開[あ]けましょう。"
+],
+"en": "It's hot, so let's open the window."
+},
+{
+"c": [
+"明日[あした]は試験[しけん]だから",
+"早[はや]く",
+"寝[ね]ます。"
+],
+"en": "I have an exam tomorrow, so I'll go to bed early."
+}
+]
+},
+{
+"i": "n5-mae-ato",
+"l": 5,
+"p": "〜の前に・〜の後で",
+"m": "before / after",
+"x": "Noun + の前に means before it, noun + の後で after it. With verbs, use the dictionary form + 前に and the ta-form + 後で.",
+"e": [
+{
+"f": "寝[ね]る前[まえ]に歯[は]を磨[みが]きます。",
+"en": "I brush my teeth before going to bed."
+},
+{
+"f": "食事[しょくじ]の前[まえ]に手[て]を洗[あら]います。",
+"en": "I wash my hands before meals."
+},
+{
+"f": "仕事[しごと]の後[あと]で飲[の]みに行[い]きましょう。",
+"en": "Let's go for a drink after work."
+}
+],
+"q": [
+{
+"s": "食事[しょくじ]＿＿前[まえ]に手[て]を洗[あら]います。",
+"a": "の",
+"d": [
+"を",
+"に",
+"で"
+],
+"en": "I wash my hands before meals."
+},
+{
+"s": "授業[じゅぎょう]の後[あと]＿＿図書館[としょかん]へ行[い]きます。",
+"a": "で",
+"d": [
+"を",
+"が",
+"へ"
+],
+"en": "After class I go to the library."
+}
+],
+"b": [
+{
+"c": [
+"授業[じゅぎょう]の前[まえ]に",
+"宿題[しゅくだい]を",
+"しました。"
+],
+"en": "I did my homework before class."
+},
+{
+"c": [
+"映画[えいが]の後[あと]で",
+"ご飯[はん]を",
+"食[た]べました。"
+],
+"en": "We ate after the film."
+},
+{
+"c": [
+"日本[にほん]へ行[い]く前[まえ]に",
+"日本語[にほんご]を",
+"勉強[べんきょう]します。"
+],
+"en": "I'll study Japanese before going to Japan."
+}
+]
+},
+{
+"i": "n5-ni-iku",
+"l": 5,
+"p": "〜に行く",
+"m": "go to do …",
+"x": "Use the masu-stem (or a noun like 買い物) plus に行く／に来る for the purpose of going somewhere.",
+"e": [
+{
+"f": "デパートへ靴[くつ]を買[か]いに行[い]きます。",
+"en": "I'm going to the department store to buy shoes."
+},
+{
+"f": "図書館[としょかん]へ本[ほん]を借[か]りに行[い]きます。",
+"en": "I'm going to the library to borrow books."
+},
+{
+"f": "友達[ともだち]が遊[あそ]びに来[き]ました。",
+"en": "A friend came over to hang out."
+}
+],
+"q": [
+{
+"s": "友達[ともだち]が遊[あそ]び＿＿来[き]ました。",
+"a": "に",
+"d": [
+"を",
+"で",
+"へ"
+],
+"en": "A friend came over to hang out."
+},
+{
+"s": "駅[えき]まで友達[ともだち]を迎[むか]え＿＿行[い]きます。",
+"a": "に",
+"d": [
+"を",
+"で",
+"が"
+],
+"en": "I'm going to the station to pick up a friend."
+}
+],
+"b": [
+{
+"c": [
+"公園[こうえん]へ",
+"散歩[さんぽ]に",
+"行[い]きます。"
+],
+"en": "I'm going to the park for a walk."
+},
+{
+"c": [
+"駅[えき]へ",
+"友達[ともだち]を",
+"迎[むか]えに行[い]きます。"
+],
+"en": "I'm going to the station to pick up a friend."
+},
+{
+"c": [
+"昼[ひる]ご飯[はん]を",
+"食[た]べに",
+"行[い]きませんか。"
+],
+"en": "Won't you go out to eat lunch?"
+}
+]
+},
+{
+"i": "n5-kute",
+"l": 5,
+"p": "〜くて・〜で",
+"m": "and (linking adjectives)",
+"x": "To join adjectives, change い to くて and add で after な-adjectives and nouns.",
+"e": [
+{
+"f": "この店[みせ]は安[やす]くておいしいです。",
+"en": "This place is cheap and tasty."
+},
+{
+"f": "この部屋[へや]は広[ひろ]くて明[あか]るいです。",
+"en": "This room is spacious and bright."
+},
+{
+"f": "彼[かれ]は親切[しんせつ]で面白[おもしろ]い人[ひと]です。",
+"en": "He is a kind and funny person."
+}
+],
+"q": [
+{
+"s": "私[わたし]の部屋[へや]は広[ひろ]＿＿明[あか]るいです。",
+"a": "くて",
+"d": [
+"いで",
+"いて",
+"くで"
+],
+"en": "My room is spacious and bright."
+},
+{
+"s": "彼[かれ]は親切[しんせつ]＿＿面白[おもしろ]い人[ひと]です。",
+"a": "で",
+"d": [
+"な",
+"くて",
+"に"
+],
+"en": "He is a kind and funny person."
+}
+],
+"b": [
+{
+"c": [
+"この町[まち]は",
+"静[しず]かで",
+"きれいです。"
+],
+"en": "This town is quiet and clean."
+},
+{
+"c": [
+"あの店[みせ]の",
+"ラーメンは",
+"安[やす]くて",
+"おいしいです。"
+],
+"en": "That shop's ramen is cheap and tasty."
+},
+{
+"c": [
+"妹[いもうと]は",
+"小[ちい]さくて",
+"かわいいです。"
+],
+"en": "My younger sister is small and cute."
+}
+]
+},
+{
+"i": "n5-tari",
+"l": 5,
+"p": "〜たり〜たりする",
+"m": "do things like … and …",
+"x": "List a few example actions with the ta-form + り and finish with する.",
+"e": [
+{
+"f": "週末[しゅうまつ]は本[ほん]を読[よ]んだり、映画[えいが]を見[み]たりします。",
+"en": "At weekends I do things like read books and watch films."
+},
+{
+"f": "休[やす]みの日[ひ]は掃除[そうじ]をしたり洗濯[せんたく]をしたりします。",
+"en": "On days off I do things like cleaning and laundry."
+},
+{
+"f": "昨日[きのう]は歌[うた]ったり踊[おど]ったりしました。",
+"en": "Yesterday we sang and danced and so on."
+}
+],
+"q": [
+{
+"s": "休[やす]みの日[ひ]は掃除[そうじ]をしたり、料理[りょうり]をし＿＿します。",
+"a": "たり",
+"d": [
+"て",
+"たら",
+"ながら"
+],
+"en": "On days off I do things like cleaning and cooking."
+},
+{
+"s": "公園[こうえん]で走[はし]っ＿＿、泳[およ]いだりしました。",
+"a": "たり",
+"d": [
+"たら",
+"た",
+"ても"
+],
+"en": "In the park we did things like running and swimming."
+}
+],
+"b": [
+{
+"c": [
+"日曜日[にちようび]は",
+"買[か]い物[もの]を",
+"したり",
+"料理[りょうり]を作[つく]ったりします。"
+],
+"en": "On Sunday I do things like shopping and cooking."
+},
+{
+"c": [
+"旅行[りょこう]で",
+"写真[しゃしん]を",
+"撮[と]ったり",
+"お土産[みやげ]を買[か]ったりしました。"
+],
+"en": "On the trip I took photos and bought souvenirs, among other things."
+},
+{
+"c": [
+"夜[よる]は",
+"音楽[おんがく]を",
+"聞[き]いたり",
+"本[ほん]を読[よ]んだりします。"
+],
+"en": "At night I listen to music, read and so on."
+}
+]
+},
+{
+"i": "n5-naide",
+"l": 5,
+"p": "〜ないでください",
+"m": "please don't …",
+"x": "Add でください to the nai-form of a verb to ask someone not to do something.",
+"e": [
+{
+"f": "ここで写真[しゃしん]を撮[と]らないでください。",
+"en": "Please don't take photos here."
+},
+{
+"f": "まだ帰[かえ]らないでください。",
+"en": "Please don't go home yet."
+},
+{
+"f": "心配[しんぱい]しないでください。",
+"en": "Please don't worry."
+}
+],
+"q": [
+{
+"s": "教室[きょうしつ]で食[た]べ＿＿ください。",
+"a": "ないで",
+"d": [
+"なくて",
+"ません",
+"ない"
+],
+"en": "Please don't eat in the classroom."
+},
+{
+"s": "心配[しんぱい]し＿＿ください。",
+"a": "ないで",
+"d": [
+"なくて",
+"ません",
+"ないと"
+],
+"en": "Please don't worry."
+}
+],
+"b": [
+{
+"c": [
+"ここに",
+"車[くるま]を",
+"止[と]めないでください。"
+],
+"en": "Please don't park here."
+},
+{
+"c": [
+"この水[みず]を",
+"飲[の]まないで",
+"ください。"
+],
+"en": "Please don't drink this water."
+},
+{
+"c": [
+"図書館[としょかん]で",
+"話[はな]さないで",
+"ください。"
+],
+"en": "Please don't talk in the library."
+}
+]
+},
+{
+"i": "n5-mou-mada",
+"l": 5,
+"p": "もう・まだ",
+"m": "already / not yet, still",
+"x": "もう＋past means \"already\". まだ＋〜ていません means \"not yet\", and まだ＋positive means \"still\".",
+"e": [
+{
+"f": "もう宿題[しゅくだい]をしました。",
+"en": "I've already done my homework."
+},
+{
+"f": "もう昼[ひる]ご飯[はん]を食[た]べましたか。",
+"en": "Have you eaten lunch already?"
+},
+{
+"f": "まだ雨[あめ]が降[ふ]っています。",
+"en": "It's still raining."
+}
+],
+"q": [
+{
+"s": "昼[ひる]ご飯[はん]は＿＿食[た]べましたか。",
+"a": "もう",
+"d": [
+"まだ",
+"ぜんぜん",
+"すぐ"
+],
+"en": "Have you eaten lunch yet?"
+},
+{
+"s": "いいえ、＿＿食[た]べていません。",
+"a": "まだ",
+"d": [
+"もう",
+"すぐ",
+"いつも"
+],
+"en": "No, I haven't eaten yet."
+}
+],
+"b": [
+{
+"c": [
+"もう",
+"駅[えき]に",
+"着[つ]きました。"
+],
+"en": "I've already arrived at the station."
+},
+{
+"c": [
+"まだ",
+"レポートを",
+"書[か]いていません。"
+],
+"en": "I haven't written the report yet."
+},
+{
+"c": [
+"兄[あに]は",
+"まだ",
+"寝[ね]ています。"
+],
+"en": "My older brother is still sleeping."
+}
+]
+},
+{
+"i": "n4-ta-koto",
+"l": 4,
+"p": "〜たことがある",
+"m": "have done before",
+"x": "ta-form + ことがある talks about experiences: things you have done at least once.",
+"e": [
+{
+"f": "富士山[ふじさん]に登[のぼ]ったことがあります。",
+"en": "I have climbed Mt Fuji."
+},
+{
+"f": "すしを食[た]べたことがありますか。",
+"en": "Have you ever eaten sushi?"
+},
+{
+"f": "一度[いちど]も飛行機[ひこうき]に乗[の]ったことがありません。",
+"en": "I have never been on a plane."
+}
+],
+"q": [
+{
+"s": "納豆[なっとう]を食[た]べた＿＿がありますか。",
+"a": "こと",
+"d": [
+"もの",
+"の",
+"ところ"
+],
+"en": "Have you ever eaten natto?"
+},
+{
+"s": "日本[にほん]に行[い]った＿＿ありません。",
+"a": "ことが",
+"d": [
+"ことを",
+"のが",
+"ことに"
+],
+"en": "I've never been to Japan."
+}
+],
+"b": [
+{
+"c": [
+"私[わたし]は",
+"京都[きょうと]に",
+"行[い]ったことが",
+"あります。"
+],
+"en": "I have been to Kyoto."
+},
+{
+"c": [
+"その映画[えいが]は",
+"見[み]たことが",
+"ありません。"
+],
+"en": "I've never seen that film."
+},
+{
+"c": [
+"日本語[にほんご]で",
+"手紙[てがみ]を",
+"書[か]いたことが",
+"あります。"
+],
+"en": "I've written a letter in Japanese before."
+}
+]
+},
+{
+"i": "n4-temo-ii",
+"l": 4,
+"p": "〜てもいい",
+"m": "may, it's OK to",
+"x": "te-form + もいい gives or asks for permission. Asking: 〜てもいいですか.",
+"e": [
+{
+"f": "窓[まど]を開[あ]けてもいいですか。",
+"en": "May I open the window?"
+},
+{
+"f": "ここに座[すわ]ってもいいですか。",
+"en": "May I sit here?"
+},
+{
+"f": "鉛筆[えんぴつ]で書[か]いてもいいです。",
+"en": "You may write in pencil."
+}
+],
+"q": [
+{
+"s": "ここに座[すわ]っ＿＿いいですか。",
+"a": "ても",
+"d": [
+"ては",
+"たり",
+"ながら"
+],
+"en": "May I sit here?"
+},
+{
+"s": "鉛筆[えんぴつ]で書[か]いても＿＿。",
+"a": "いいです",
+"d": [
+"いけません",
+"だめです",
+"なりません"
+],
+"en": "You may write in pencil."
+}
+],
+"b": [
+{
+"c": [
+"写真[しゃしん]を",
+"撮[と]っても",
+"いいですか。"
+],
+"en": "May I take a photo?"
+},
+{
+"c": [
+"疲[つか]れたら",
+"休[やす]んでも",
+"いいですよ。"
+],
+"en": "If you get tired, you can rest."
+},
+{
+"c": [
+"この本[ほん]を",
+"借[か]りても",
+"いいですか。"
+],
+"en": "May I borrow this book?"
+}
+]
+},
+{
+"i": "n4-tewa-ikenai",
+"l": 4,
+"p": "〜てはいけない",
+"m": "must not",
+"x": "te-form + はいけない forbids something. In speech it often shortens to 〜ちゃだめ.",
+"e": [
+{
+"f": "ここでたばこを吸[す]ってはいけません。",
+"en": "You must not smoke here."
+},
+{
+"f": "授業中[じゅぎょうちゅう]に寝[ね]てはいけません。",
+"en": "You must not sleep during class."
+},
+{
+"f": "お酒[さけ]を飲[の]んで運転[うんてん]してはいけません。",
+"en": "You must not drink and drive."
+}
+],
+"q": [
+{
+"s": "授業中[じゅぎょうちゅう]に寝[ね]て＿＿いけません。",
+"a": "は",
+"d": [
+"も",
+"を",
+"が"
+],
+"en": "You must not sleep during class."
+},
+{
+"s": "美術館[びじゅつかん]で写真[しゃしん]を撮[と]っては＿＿。",
+"a": "いけません",
+"d": [
+"いいです",
+"なりたい",
+"かまいません"
+],
+"en": "You must not take photos in the museum."
+}
+],
+"b": [
+{
+"c": [
+"ここで",
+"写真[しゃしん]を",
+"撮[と]っては",
+"いけません。"
+],
+"en": "You must not take photos here."
+},
+{
+"c": [
+"試験中[しけんちゅう]に",
+"話[はな]しては",
+"いけません。"
+],
+"en": "You must not talk during the exam."
+},
+{
+"c": [
+"病院[びょういん]で",
+"電話[でんわ]を",
+"かけては",
+"いけません。"
+],
+"en": "You must not make phone calls in the hospital."
+}
+]
+},
+{
+"i": "n4-nakereba",
+"l": 4,
+"p": "〜なければならない",
+"m": "must, have to",
+"x": "Drop the い of the nai-form and add ければならない (or ければいけない) for an obligation.",
+"e": [
+{
+"f": "明日[あした]までにレポートを出[だ]さなければなりません。",
+"en": "I have to hand in the report by tomorrow."
+},
+{
+"f": "毎日[まいにち]薬[くすり]を飲[の]まなければなりません。",
+"en": "I have to take medicine every day."
+},
+{
+"f": "明日[あした]は早[はや]く起[お]きなければなりません。",
+"en": "I have to get up early tomorrow."
+}
+],
+"q": [
+{
+"s": "毎日[まいにち]薬[くすり]を飲[の]ま＿＿なりません。",
+"a": "なければ",
+"d": [
+"なくても",
+"ないで",
+"なくて"
+],
+"en": "I have to take medicine every day."
+},
+{
+"s": "七時[しちじ]に起[お]きなければ＿＿。",
+"a": "なりません",
+"d": [
+"なります",
+"いいです",
+"ありません"
+],
+"en": "I have to get up at seven."
+}
+],
+"b": [
+{
+"c": [
+"今日[きょう]中[じゅう]に",
+"この仕事[しごと]を",
+"終[お]わらせなければ",
+"なりません。"
+],
+"en": "I must finish this work today."
+},
+{
+"c": [
+"日本[にほん]では",
+"靴[くつ]を",
+"脱[ぬ]がなければ",
+"なりません。"
+],
+"en": "In Japan you have to take off your shoes."
+},
+{
+"c": [
+"もう",
+"帰[かえ]らなければ",
+"なりません。"
+],
+"en": "I have to go home now."
+}
+]
+},
+{
+"i": "n4-nakutemo",
+"l": 4,
+"p": "〜なくてもいい",
+"m": "don't have to",
+"x": "Drop the い of the nai-form and add くてもいい: there is no need to do it.",
+"e": [
+{
+"f": "明日[あした]は来[こ]なくてもいいです。",
+"en": "You don't have to come tomorrow."
+},
+{
+"f": "急[いそ]がなくてもいいです。",
+"en": "You don't have to hurry."
+},
+{
+"f": "全部[ぜんぶ]食[た]べなくてもいいですよ。",
+"en": "You don't have to eat it all."
+}
+],
+"q": [
+{
+"s": "靴[くつ]を脱[ぬ]が＿＿いいですよ。",
+"a": "なくても",
+"d": [
+"なくては",
+"ないに",
+"ずに"
+],
+"en": "You don't have to take off your shoes."
+},
+{
+"s": "全部[ぜんぶ]食[た]べなくても＿＿。",
+"a": "いいです",
+"d": [
+"いけません",
+"なりません",
+"だめです"
+],
+"en": "You don't have to eat it all."
+}
+],
+"b": [
+{
+"c": [
+"明日[あした]は",
+"会社[かいしゃ]に",
+"行[い]かなくても",
+"いいです。"
+],
+"en": "I don't have to go to the office tomorrow."
+},
+{
+"c": [
+"名前[なまえ]は",
+"書[か]かなくても",
+"いいです。"
+],
+"en": "You don't have to write your name."
+},
+{
+"c": [
+"靴[くつ]を",
+"脱[ぬ]がなくても",
+"いいですよ。"
+],
+"en": "You don't need to take off your shoes."
+}
+]
+},
+{
+"i": "n4-potential",
+"l": 4,
+"p": "Potential form (〜える・〜られる)",
+"m": "can do",
+"x": "う-verbs change the final u to e + る (読む→読める); る-verbs take られる; する→できる; 来る→来られる. The object often takes が.",
+"e": [
+{
+"f": "私[わたし]は漢字[かんじ]が少[すこ]し書[か]けます。",
+"en": "I can write a few kanji."
+},
+{
+"f": "彼[かれ]は英語[えいご]が話[はな]せます。",
+"en": "He can speak English."
+},
+{
+"f": "ここから富士山[ふじさん]が見[み]えます。",
+"en": "You can see Mt. Fuji from here."
+}
+],
+"q": [
+{
+"s": "日本語[にほんご]が話[はな]＿＿ます。",
+"a": "せ",
+"d": [
+"し",
+"さ",
+"す"
+],
+"en": "I can speak Japanese."
+},
+{
+"s": "納豆[なっとう]が食[た]べ＿＿ますか。",
+"a": "られ",
+"d": [
+"させ",
+"せ",
+"られて"
+],
+"en": "Can you eat natto?"
+}
+],
+"b": [
+{
+"c": [
+"私[わたし]は",
+"全然[ぜんぜん]",
+"泳[およ]げません。"
+],
+"en": "I can't swim at all."
+},
+{
+"c": [
+"妹[いもうと]は",
+"ピアノが",
+"弾[ひ]けます。"
+],
+"en": "My younger sister can play the piano."
+},
+{
+"c": [
+"日曜日[にちようび]の",
+"パーティーに",
+"来[こ]られますか。"
+],
+"en": "Can you come to the party on Sunday?"
+}
+]
+},
+{
+"i": "n4-to-omou",
+"l": 4,
+"p": "〜と思う",
+"m": "I think (that) …",
+"x": "Use plain form + と思います for your opinion or guess. After a noun or な-adjective, add だ.",
+"e": [
+{
+"f": "明日[あした]は雨[あめ]が降[ふ]ると思[おも]います。",
+"en": "I think it will rain tomorrow."
+},
+{
+"f": "この映画[えいが]は面白[おもしろ]いと思[おも]います。",
+"en": "I think this film is interesting."
+},
+{
+"f": "彼[かれ]はもう帰[かえ]ったと思[おも]います。",
+"en": "I think he has already gone home."
+}
+],
+"q": [
+{
+"s": "この映画[えいが]は面白[おもしろ]い＿＿思[おも]います。",
+"a": "と",
+"d": [
+"を",
+"に",
+"が"
+],
+"en": "I think this film is interesting."
+},
+{
+"s": "彼[かれ]は学生[がくせい]＿＿と思[おも]います。",
+"a": "だ",
+"d": [
+"です",
+"の",
+"な"
+],
+"en": "I think he's a student."
+}
+],
+"b": [
+{
+"c": [
+"日本語[にほんご]は",
+"難[むずか]しいと",
+"思[おも]います。"
+],
+"en": "I think Japanese is difficult."
+},
+{
+"c": [
+"明日[あした]は",
+"晴[は]れると",
+"思[おも]います。"
+],
+"en": "I think it'll be sunny tomorrow."
+},
+{
+"c": [
+"田中[たなか]さんは",
+"来[こ]ないと",
+"思[おも]います。"
+],
+"en": "I don't think Mr. Tanaka will come."
+}
+]
+},
+{
+"i": "n4-tsumori",
+"l": 4,
+"p": "〜つもり",
+"m": "plan to, intend to",
+"x": "Dictionary form + つもりです says what you intend to do; ない + つもり means you don't intend to.",
+"e": [
+{
+"f": "夏休[なつやす]みに国[くに]へ帰[かえ]るつもりです。",
+"en": "I plan to go back home over the summer holidays."
+},
+{
+"f": "来年[らいねん]、結婚[けっこん]するつもりです。",
+"en": "I intend to get married next year."
+},
+{
+"f": "今日[きょう]は出[で]かけないつもりです。",
+"en": "I don't plan to go out today."
+}
+],
+"q": [
+{
+"s": "来年[らいねん]、日本[にほん]で働[はたら]く＿＿です。",
+"a": "つもり",
+"d": [
+"ため",
+"よう",
+"はず"
+],
+"en": "I plan to work in Japan next year."
+},
+{
+"s": "今日[きょう]は出[で]かけない＿＿です。",
+"a": "つもり",
+"d": [
+"たい",
+"ため",
+"ほう"
+],
+"en": "I don't intend to go out today."
+}
+],
+"b": [
+{
+"c": [
+"大学[だいがく]で",
+"医学[いがく]を",
+"勉強[べんきょう]するつもりです。"
+],
+"en": "I plan to study medicine at university."
+},
+{
+"c": [
+"週末[しゅうまつ]は",
+"家[いえ]で",
+"休[やす]むつもりです。"
+],
+"en": "I plan to rest at home at the weekend."
+},
+{
+"c": [
+"もう",
+"お酒[さけ]は",
+"飲[の]まないつもりです。"
+],
+"en": "I don't intend to drink any more."
+}
+]
+},
+{
+"i": "n4-volitional",
+"l": 4,
+"p": "〜(よ)うと思う",
+"m": "I'm thinking of …",
+"x": "The volitional form (行こう, 食べよう) + と思う says what you're thinking of doing.",
+"e": [
+{
+"f": "週末[しゅうまつ]、京都[きょうと]へ行[い]こうと思[おも]っています。",
+"en": "I'm thinking of going to Kyoto at the weekend."
+},
+{
+"f": "新[あたら]しいパソコンを買[か]おうと思[おも]います。",
+"en": "I'm thinking of buying a new computer."
+},
+{
+"f": "今晩[こんばん]は早[はや]く寝[ね]ようと思[おも]います。",
+"en": "I'm thinking of going to bed early tonight."
+}
+],
+"q": [
+{
+"s": "新[あたら]しいパソコンを買[か]お＿＿と思[おも]います。",
+"a": "う",
+"d": [
+"よう",
+"って",
+"い"
+],
+"en": "I'm thinking of buying a new computer."
+},
+{
+"s": "来年[らいねん]からピアノを習[なら]お＿＿思[おも]っています。",
+"a": "うと",
+"d": [
+"うを",
+"うに",
+"って"
+],
+"en": "I'm thinking of learning the piano from next year."
+}
+],
+"b": [
+{
+"c": [
+"来年[らいねん]",
+"日本[にほん]で",
+"働[はたら]こうと",
+"思[おも]っています。"
+],
+"en": "I'm thinking of working in Japan next year."
+},
+{
+"c": [
+"毎朝[まいあさ]",
+"走[はし]ろうと",
+"思[おも]います。"
+],
+"en": "I'm thinking of running every morning."
+},
+{
+"c": [
+"夏休[なつやす]みに",
+"国[くに]へ",
+"帰[かえ]ろうと",
+"思[おも]っています。"
+],
+"en": "I'm thinking of going back home in the summer holidays."
+}
+]
+},
+{
+"i": "n4-tara",
+"l": 4,
+"p": "〜たら",
+"m": "if / when / after",
+"x": "ta-form + ら gives a condition or a sequence: once A happens, B. It's the most flexible \"if\".",
+"e": [
+{
+"f": "駅[えき]に着[つ]いたら、電話[でんわ]してください。",
+"en": "Call me when you get to the station."
+},
+{
+"f": "雨[あめ]が降[ふ]ったら、行[い]きません。",
+"en": "If it rains, I won't go."
+},
+{
+"f": "お金[かね]があったら、旅行[りょこう]したいです。",
+"en": "If I had money, I'd like to travel."
+}
+],
+"q": [
+{
+"s": "雨[あめ]が降[ふ]っ＿＿、行[い]きません。",
+"a": "たら",
+"d": [
+"ても",
+"ながら",
+"たり"
+],
+"en": "If it rains, I won't go."
+},
+{
+"s": "お金[かね]があっ＿＿、旅行[りょこう]したいです。",
+"a": "たら",
+"d": [
+"ても",
+"たり",
+"ながら"
+],
+"en": "If I had money, I'd like to travel."
+}
+],
+"b": [
+{
+"c": [
+"仕事[しごと]が",
+"終[お]わったら",
+"飲[の]みに",
+"行[い]きましょう。"
+],
+"en": "When work is over, let's go for a drink."
+},
+{
+"c": [
+"分[わ]からなかったら",
+"先生[せんせい]に",
+"聞[き]いてください。"
+],
+"en": "If you don't understand, ask the teacher."
+},
+{
+"c": [
+"家[いえ]に",
+"帰[かえ]ったら",
+"すぐ",
+"寝[ね]ます。"
+],
+"en": "When I get home I'll go straight to bed."
+}
+]
+},
+{
+"i": "n4-ba",
+"l": 4,
+"p": "〜ば",
+"m": "if (conditional)",
+"x": "Change the final u to e + ば (行く→行けば). い-adjectives take ければ. It focuses on the condition itself.",
+"e": [
+{
+"f": "安[やす]ければ買[か]います。",
+"en": "If it's cheap, I'll buy it."
+},
+{
+"f": "時間[じかん]があれば、手伝[てつだ]います。",
+"en": "If I have time, I'll help."
+},
+{
+"f": "この薬[くすり]を飲[の]めば、すぐ治[なお]ります。",
+"en": "If you take this medicine, you'll soon get better."
+}
+],
+"q": [
+{
+"s": "急[いそ]げ＿＿、間[ま]に合[あ]います。",
+"a": "ば",
+"d": [
+"て",
+"に",
+"を"
+],
+"en": "If you hurry, you'll make it."
+},
+{
+"s": "天気[てんき]がよけれ＿＿、散歩[さんぽ]しましょう。",
+"a": "ば",
+"d": [
+"ど",
+"て",
+"も"
+],
+"en": "If the weather is nice, let's go for a walk."
+}
+],
+"b": [
+{
+"c": [
+"天気[てんき]が",
+"よければ",
+"山[やま]に",
+"登[のぼ]ります。"
+],
+"en": "If the weather is good, I'll climb the mountain."
+},
+{
+"c": [
+"今[いま]",
+"急[いそ]げば",
+"電車[でんしゃ]に",
+"間[ま]に合[あ]います。"
+],
+"en": "If you hurry now, you'll make the train."
+},
+{
+"c": [
+"分[わ]からなければ",
+"聞[き]いて",
+"ください。"
+],
+"en": "If you don't understand, please ask."
+}
+]
+},
+{
+"i": "n4-to-cond",
+"l": 4,
+"p": "〜と (whenever)",
+"m": "when / whenever (natural result)",
+"x": "Dictionary form + と: whenever A happens, B follows automatically. It isn't used for requests or wishes.",
+"e": [
+{
+"f": "春[はる]になると、桜[さくら]が咲[さ]きます。",
+"en": "When spring comes, the cherry blossoms bloom."
+},
+{
+"f": "このボタンを押[お]すと、お湯[ゆ]が出[で]ます。",
+"en": "When you press this button, hot water comes out."
+},
+{
+"f": "右[みぎ]に曲[ま]がると、駅[えき]があります。",
+"en": "Turn right and there's the station."
+}
+],
+"q": [
+{
+"s": "このボタンを押[お]す＿＿、ドアが開[あ]きます。",
+"a": "と",
+"d": [
+"て",
+"たり",
+"が"
+],
+"en": "When you press this button, the door opens."
+},
+{
+"s": "右[みぎ]に曲[ま]がる＿＿、駅[えき]があります。",
+"a": "と",
+"d": [
+"て",
+"を",
+"に"
+],
+"en": "Turn right and you'll find the station."
+}
+],
+"b": [
+{
+"c": [
+"冬[ふゆ]に",
+"なると",
+"雪[ゆき]が",
+"降[ふ]ります。"
+],
+"en": "When winter comes, it snows."
+},
+{
+"c": [
+"お酒[さけ]を",
+"飲[の]むと",
+"顔[かお]が",
+"赤[あか]くなります。"
+],
+"en": "When I drink, my face turns red."
+},
+{
+"c": [
+"この道[みち]を",
+"まっすぐ行[い]くと",
+"公園[こうえん]が",
+"あります。"
+],
+"en": "Go straight along this road and there's a park."
+}
+]
+},
+{
+"i": "n4-nagara",
+"l": 4,
+"p": "〜ながら",
+"m": "while doing",
+"x": "masu-stem + ながら: doing two things at once. The main action comes last.",
+"e": [
+{
+"f": "音楽[おんがく]を聞[き]きながら勉強[べんきょう]します。",
+"en": "I study while listening to music."
+},
+{
+"f": "テレビを見[み]ながらご飯[はん]を食[た]べます。",
+"en": "I eat while watching TV."
+},
+{
+"f": "歩[ある]きながら話[はな]しましょう。",
+"en": "Let's talk while we walk."
+}
+],
+"q": [
+{
+"s": "テレビを見[み]＿＿ご飯[はん]を食[た]べます。",
+"a": "ながら",
+"d": [
+"ても",
+"たら",
+"ために"
+],
+"en": "I eat while watching TV."
+},
+{
+"s": "歩[ある]き＿＿電話[でんわ]をしないでください。",
+"a": "ながら",
+"d": [
+"たら",
+"ても",
+"たり"
+],
+"en": "Please don't talk on the phone while walking."
+}
+],
+"b": [
+{
+"c": [
+"コーヒーを",
+"飲[の]みながら",
+"新聞[しんぶん]を",
+"読[よ]みます。"
+],
+"en": "I read the paper while drinking coffee."
+},
+{
+"c": [
+"歌[うた]を",
+"歌[うた]いながら",
+"料理[りょうり]を",
+"します。"
+],
+"en": "I cook while singing."
+},
+{
+"c": [
+"働[はたら]きながら",
+"大学[だいがく]で",
+"勉強[べんきょう]しています。"
+],
+"en": "I study at university while working."
+}
+]
+},
+{
+"i": "n4-sou-look",
+"l": 4,
+"p": "〜そう (looks like)",
+"m": "looks like, seems about to",
+"x": "masu-stem or adjective stem + そう describes how something looks. いい→よさそう, ない→なさそう.",
+"e": [
+{
+"f": "このケーキはおいしそうですね。",
+"en": "This cake looks delicious."
+},
+{
+"f": "雨[あめ]が降[ふ]りそうです。",
+"en": "It looks like it's going to rain."
+},
+{
+"f": "彼[かれ]は元気[げんき]そうですね。",
+"en": "He looks well, doesn't he."
+}
+],
+"q": [
+{
+"s": "雨[あめ]が降[ふ]り＿＿です。",
+"a": "そう",
+"d": [
+"よう",
+"らしい",
+"たい"
+],
+"en": "It looks like it's going to rain."
+},
+{
+"s": "彼[かれ]はとても元気[げんき]＿＿ですね。",
+"a": "そう",
+"d": [
+"な",
+"に",
+"だ"
+],
+"en": "He looks very well."
+}
+],
+"b": [
+{
+"c": [
+"この本[ほん]は",
+"難[むずか]し",
+"そうです。"
+],
+"en": "This book looks difficult."
+},
+{
+"c": [
+"今[いま]にも",
+"泣[な]き",
+"そうな",
+"顔[かお]でした。"
+],
+"en": "She looked about to cry."
+},
+{
+"c": [
+"この料理[りょうり]は",
+"とても",
+"辛[から]そうです。"
+],
+"en": "This food looks very spicy."
+}
+]
+},
+{
+"i": "n4-sou-hear",
+"l": 4,
+"p": "〜そうだ (I hear)",
+"m": "I hear that …",
+"x": "Plain form + そうです reports something you heard or read. Compare 降りそう (looks like) with 降るそう (I hear).",
+"e": [
+{
+"f": "天気予報[てんきよほう]によると、明日[あした]は晴[は]れるそうです。",
+"en": "According to the forecast, it'll be sunny tomorrow."
+},
+{
+"f": "田中[たなか]さんは来月[らいげつ]結婚[けっこん]するそうです。",
+"en": "I hear Mr. Tanaka is getting married next month."
+},
+{
+"f": "あのレストランはおいしいそうです。",
+"en": "I hear that restaurant is good."
+}
+],
+"q": [
+{
+"s": "田中[たなか]さんは来月[らいげつ]結婚[けっこん]する＿＿です。",
+"a": "そう",
+"d": [
+"そうな",
+"そうに",
+"ように"
+],
+"en": "I hear Tanaka is getting married next month."
+},
+{
+"s": "あの店[みせ]はとてもおいしい＿＿です。",
+"a": "そう",
+"d": [
+"そうな",
+"そうに",
+"ように"
+],
+"en": "I hear that restaurant is very good."
+}
+],
+"b": [
+{
+"c": [
+"ニュースによると",
+"電車[でんしゃ]が",
+"止[と]まったそうです。"
+],
+"en": "According to the news, the trains have stopped."
+},
+{
+"c": [
+"山田[やまだ]さんは",
+"病気[びょうき]だ",
+"そうです。"
+],
+"en": "I hear Mr. Yamada is ill."
+},
+{
+"c": [
+"明日[あした]は",
+"とても",
+"寒[さむ]いそうです。"
+],
+"en": "I hear it'll be very cold tomorrow."
+}
+]
+},
+{
+"i": "n4-yasui",
+"l": 4,
+"p": "〜やすい・〜にくい",
+"m": "easy to / hard to",
+"x": "masu-stem + やすい means easy to do; + にくい means hard to do. Both conjugate like い-adjectives.",
+"e": [
+{
+"f": "このペンは書[か]きやすいです。",
+"en": "This pen is easy to write with."
+},
+{
+"f": "この靴[くつ]は歩[ある]きやすいです。",
+"en": "These shoes are easy to walk in."
+},
+{
+"f": "彼[かれ]の字[じ]は読[よ]みにくいです。",
+"en": "His handwriting is hard to read."
+}
+],
+"q": [
+{
+"s": "この漢字[かんじ]は覚[おぼ]え＿＿です。",
+"a": "にくい",
+"d": [
+"やさしい",
+"なさい",
+"たく"
+],
+"en": "This kanji is hard to remember."
+},
+{
+"s": "先生[せんせい]の説明[せつめい]は分[わ]かり＿＿です。",
+"a": "やすい",
+"d": [
+"やさしい",
+"たく",
+"やすく"
+],
+"en": "The teacher's explanations are easy to understand."
+}
+],
+"b": [
+{
+"c": [
+"この辞書[じしょ]は",
+"とても",
+"使[つか]いやすいです。"
+],
+"en": "This dictionary is very easy to use."
+},
+{
+"c": [
+"この薬[くすり]は",
+"苦[にが]くて",
+"飲[の]みにくいです。"
+],
+"en": "This medicine is bitter and hard to take."
+},
+{
+"c": [
+"冬[ふゆ]は",
+"風邪[かぜ]を",
+"ひきやすいです。"
+],
+"en": "It's easy to catch a cold in winter."
+}
+]
+},
+{
+"i": "n4-sugiru",
+"l": 4,
+"p": "〜すぎる",
+"m": "too much",
+"x": "masu-stem or adjective stem + すぎる means doing something too much or being too (adjective).",
+"e": [
+{
+"f": "昨日[きのう]は飲[の]みすぎました。",
+"en": "I drank too much yesterday."
+},
+{
+"f": "このかばんは高[たか]すぎます。",
+"en": "This bag is too expensive."
+},
+{
+"f": "昨日[きのう]は働[はたら]きすぎて疲[つか]れました。",
+"en": "I worked too much yesterday and got tired."
+}
+],
+"q": [
+{
+"s": "このカレーは辛[から]＿＿ます。",
+"a": "すぎ",
+"d": [
+"すぎる",
+"そう",
+"すぎて"
+],
+"en": "This curry is too spicy."
+},
+{
+"s": "食[た]べ＿＿て、お腹[なか]が痛[いた]いです。",
+"a": "すぎ",
+"d": [
+"すぎる",
+"ながら",
+"たり"
+],
+"en": "I ate too much and my stomach hurts."
+}
+],
+"b": [
+{
+"c": [
+"この問題[もんだい]は",
+"難[むずか]し",
+"すぎます。"
+],
+"en": "This question is too hard."
+},
+{
+"c": [
+"ゲームを",
+"しすぎて",
+"目[め]が",
+"痛[いた]いです。"
+],
+"en": "I played games too much and my eyes hurt."
+},
+{
+"c": [
+"この部屋[へや]は",
+"静[しず]か",
+"すぎます。"
+],
+"en": "This room is too quiet."
+}
+]
+},
+{
+"i": "n4-temiru",
+"l": 4,
+"p": "〜てみる",
+"m": "try doing",
+"x": "te-form + みる means doing something to see what it's like.",
+"e": [
+{
+"f": "一度[いちど]、着物[きもの]を着[き]てみたいです。",
+"en": "I'd like to try wearing a kimono once."
+},
+{
+"f": "この服[ふく]を着[き]てみてもいいですか。",
+"en": "May I try this outfit on?"
+},
+{
+"f": "日本[にほん]の料理[りょうり]を作[つく]ってみました。",
+"en": "I tried making Japanese food."
+}
+],
+"q": [
+{
+"s": "この靴[くつ]、履[は]いて＿＿もいいですか。",
+"a": "みて",
+"d": [
+"みる",
+"みた",
+"みに"
+],
+"en": "May I try on these shoes?"
+},
+{
+"s": "分[わ]からなければ、先生[せんせい]に聞[き]い＿＿みてください。",
+"a": "て",
+"d": [
+"た",
+"で",
+"に"
+],
+"en": "If you don't understand, try asking the teacher."
+}
+],
+"b": [
+{
+"c": [
+"新[あたら]しい",
+"店[みせ]に",
+"行[い]って",
+"みましょう。"
+],
+"en": "Let's try going to the new shop."
+},
+{
+"c": [
+"一度[いちど]",
+"納豆[なっとう]を",
+"食[た]べて",
+"みてください。"
+],
+"en": "Try eating natto once."
+},
+{
+"c": [
+"分[わ]からない",
+"言葉[ことば]を",
+"辞書[じしょ]で",
+"調[しら]べて",
+"みます。"
+],
+"en": "I'll try looking up the words I don't know in the dictionary."
+}
+]
+},
+{
+"i": "n4-teshimau",
+"l": 4,
+"p": "〜てしまう",
+"m": "end up doing / do completely",
+"x": "te-form + しまう: the action is finished, often with regret. Casual speech: 〜ちゃう／〜じゃう.",
+"e": [
+{
+"f": "電車[でんしゃ]に傘[かさ]を忘[わす]れてしまいました。",
+"en": "I went and left my umbrella on the train."
+},
+{
+"f": "ケーキを全部[ぜんぶ]食[た]べてしまいました。",
+"en": "I ended up eating the whole cake."
+},
+{
+"f": "宿題[しゅくだい]をもうやってしまいました。",
+"en": "I've already finished my homework."
+}
+],
+"q": [
+{
+"s": "宿題[しゅくだい]を全部[ぜんぶ]やって＿＿ました。",
+"a": "しまい",
+"d": [
+"しまう",
+"しまって",
+"みる"
+],
+"en": "I finished all my homework."
+},
+{
+"s": "大事[だいじ]なカップを割[わ]って＿＿。",
+"a": "しまいました",
+"d": [
+"しまうました",
+"しまって",
+"しまいた"
+],
+"en": "I broke my precious cup."
+}
+],
+"b": [
+{
+"c": [
+"電話[でんわ]番号[ばんごう]を",
+"忘[わす]れて",
+"しまいました。"
+],
+"en": "I've forgotten the phone number."
+},
+{
+"c": [
+"大切[たいせつ]な",
+"お皿[さら]を",
+"割[わ]って",
+"しまいました。"
+],
+"en": "I broke an important plate."
+},
+{
+"c": [
+"電車[でんしゃ]の中[なか]で",
+"寝[ね]て",
+"しまいました。"
+],
+"en": "I fell asleep on the train."
+}
+]
+},
+{
+"i": "n4-give",
+"l": 4,
+"p": "あげる・くれる・もらう",
+"m": "give / receive",
+"x": "あげる: I give to someone. くれる: someone gives to me or my group. もらう: I receive from someone (marked with に or から).",
+"e": [
+{
+"f": "友達[ともだち]が本[ほん]をくれました。",
+"en": "A friend gave me a book."
+},
+{
+"f": "私[わたし]は妹[いもうと]に時計[とけい]をあげました。",
+"en": "I gave my younger sister a watch."
+},
+{
+"f": "誕生日[たんじょうび]に父[ちち]から花[はな]をもらいました。",
+"en": "I got flowers from my father on my birthday."
+}
+],
+"q": [
+{
+"s": "私[わたし]は妹[いもうと]にプレゼントを＿＿。",
+"a": "あげました",
+"d": [
+"くれました",
+"もらいました",
+"さしました"
+],
+"en": "I gave my younger sister a present."
+},
+{
+"s": "先生[せんせい]＿＿辞書[じしょ]をもらいました。",
+"a": "に",
+"d": [
+"を",
+"が",
+"で"
+],
+"en": "I received a dictionary from my teacher."
+}
+],
+"b": [
+{
+"c": [
+"母[はは]が",
+"私[わたし]に",
+"セーターを",
+"くれました。"
+],
+"en": "My mother gave me a sweater."
+},
+{
+"c": [
+"先生[せんせい]に",
+"本[ほん]を",
+"もらいました。"
+],
+"en": "I received a book from the teacher."
+},
+{
+"c": [
+"友達[ともだち]に",
+"お土産[みやげ]を",
+"あげました。"
+],
+"en": "I gave my friend a souvenir."
+}
+]
+},
+{
+"i": "n4-te-morau",
+"l": 4,
+"p": "〜てもらう・〜てくれる",
+"m": "have someone do (a favour)",
+"x": "te-form + くれる: someone kindly does something for me. te-form + もらう: I get someone to do it.",
+"e": [
+{
+"f": "友達[ともだち]に写真[しゃしん]を撮[と]ってもらいました。",
+"en": "I had a friend take my photo."
+},
+{
+"f": "父[ちち]に車[くるま]で送[おく]ってもらいました。",
+"en": "My father drove me there."
+},
+{
+"f": "友達[ともだち]が荷物[にもつ]を持[も]ってくれました。",
+"en": "My friend carried my luggage for me."
+}
+],
+"q": [
+{
+"s": "母[はは]がお弁当[べんとう]を作[つく]って＿＿ました。",
+"a": "くれ",
+"d": [
+"あげ",
+"もらい",
+"やり"
+],
+"en": "My mother made me a packed lunch."
+},
+{
+"s": "先輩[せんぱい]に日本語[にほんご]を教[おし]えて＿＿ました。",
+"a": "もらい",
+"d": [
+"くれ",
+"あげ",
+"さし"
+],
+"en": "A senior colleague taught me Japanese."
+}
+],
+"b": [
+{
+"c": [
+"先生[せんせい]に",
+"作文[さくぶん]を",
+"直[なお]して",
+"もらいました。"
+],
+"en": "I had the teacher correct my essay."
+},
+{
+"c": [
+"姉[あね]が",
+"料理[りょうり]を",
+"作[つく]って",
+"くれました。"
+],
+"en": "My older sister made a meal for me."
+},
+{
+"c": [
+"駅[えき]までの",
+"道[みち]を",
+"教[おし]えて",
+"もらいました。"
+],
+"en": "I had someone show me the way to the station."
+}
+]
+},
+{
+"i": "n4-passive",
+"l": 4,
+"p": "Passive (〜られる)",
+"m": "be done (to)",
+"x": "う-verbs: final u → a + れる (叱る→叱られる). る-verbs: られる. The doer takes に. It's often used when something unpleasant happens to you.",
+"e": [
+{
+"f": "先生[せんせい]に褒[ほ]められました。",
+"en": "I was praised by the teacher."
+},
+{
+"f": "弟[おとうと]にケーキを食[た]べられました。",
+"en": "My cake got eaten by my younger brother."
+},
+{
+"f": "この寺[てら]は八百年[はっぴゃくねん]前[まえ]に建[た]てられました。",
+"en": "This temple was built 800 years ago."
+}
+],
+"q": [
+{
+"s": "母[はは]に叱[しか]＿＿ました。",
+"a": "られ",
+"d": [
+"させ",
+"れ",
+"て"
+],
+"en": "I was scolded by my mother."
+},
+{
+"s": "電車[でんしゃ]で足[あし]を踏[ふ]ま＿＿。",
+"a": "れました",
+"d": [
+"せました",
+"られて",
+"しました"
+],
+"en": "Someone stepped on my foot on the train."
+}
+],
+"b": [
+{
+"c": [
+"電車[でんしゃ]の中[なか]で",
+"足[あし]を",
+"踏[ふ]まれました。"
+],
+"en": "Someone stepped on my foot on the train."
+},
+{
+"c": [
+"雨[あめ]に",
+"降[ふ]られて",
+"困[こま]りました。"
+],
+"en": "I got caught in the rain and was in trouble."
+},
+{
+"c": [
+"この本[ほん]は",
+"世界中[せかいじゅう]で",
+"読[よ]まれています。"
+],
+"en": "This book is read all over the world."
+}
+]
+},
+{
+"i": "n4-causative",
+"l": 4,
+"p": "Causative (〜させる)",
+"m": "make / let someone do",
+"x": "う-verbs: final u → a + せる (行く→行かせる). る-verbs: させる. する→させる. The person made to do it usually takes に.",
+"e": [
+{
+"f": "母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせました。",
+"en": "My mother made my younger brother eat vegetables."
+},
+{
+"f": "先生[せんせい]は学生[がくせい]に本[ほん]を読[よ]ませました。",
+"en": "The teacher had the students read the book."
+},
+{
+"f": "子供[こども]を公園[こうえん]で遊[あそ]ばせます。",
+"en": "I let the children play in the park."
+}
+],
+"q": [
+{
+"s": "父[ちち]は私[わたし]に留学[りゅうがく]＿＿くれました。",
+"a": "させて",
+"d": [
+"されて",
+"して",
+"させる"
+],
+"en": "My father let me study abroad."
+},
+{
+"s": "部長[ぶちょう]は部下[ぶか]に資料[しりょう]を作[つく]ら＿＿。",
+"a": "せました",
+"d": [
+"させました",
+"しました",
+"ました"
+],
+"en": "The manager had his staff prepare the materials."
+}
+],
+"b": [
+{
+"c": [
+"部長[ぶちょう]は",
+"私[わたし]に",
+"残業[ざんぎょう]させました。"
+],
+"en": "The manager made me work overtime."
+},
+{
+"c": [
+"母[はは]を",
+"心配[しんぱい]させて",
+"しまいました。"
+],
+"en": "I ended up making my mother worry."
+},
+{
+"c": [
+"少[すこ]し",
+"考[かんが]えさせて",
+"ください。"
+],
+"en": "Please let me think about it a little."
+}
+]
+},
+{
+"i": "n4-noda",
+"l": 4,
+"p": "〜んです",
+"m": "it's that… (explaining)",
+"x": "Plain form + んです (のです in writing) explains a situation or asks for an explanation. After nouns and な-adjectives, use なんです.",
+"e": [
+{
+"f": "どうしたんですか。",
+"en": "What's the matter?"
+},
+{
+"f": "どうして遅[おく]れたんですか。",
+"en": "Why were you late?"
+},
+{
+"f": "頭[あたま]が痛[いた]いんです。",
+"en": "It's that I have a headache."
+}
+],
+"q": [
+{
+"s": "頭[あたま]が痛[いた]い＿＿です。",
+"a": "ん",
+"d": [
+"な",
+"だ",
+"こと"
+],
+"en": "It's that I have a headache."
+},
+{
+"s": "明日[あした]は休[やす]みな＿＿です。",
+"a": "ん",
+"d": [
+"だ",
+"こと",
+"で"
+],
+"en": "(You see,) tomorrow is a day off."
+}
+],
+"b": [
+{
+"c": [
+"明日[あした]",
+"試験[しけん]が",
+"あるんです。"
+],
+"en": "It's that I have an exam tomorrow."
+},
+{
+"c": [
+"どこへ",
+"行[い]く",
+"んですか。"
+],
+"en": "Where are you going (I'm curious)?"
+},
+{
+"c": [
+"この",
+"ケーキ",
+"私[わたし]が作[つく]ったんです。"
+],
+"en": "This cake, I'm the one who made it."
+}
+]
+},
+{
+"i": "n4-node",
+"l": 4,
+"p": "〜ので",
+"m": "because, since",
+"x": "ので gives a reason in a softer, more polite way than から. After nouns and な-adjectives it becomes なので.",
+"e": [
+{
+"f": "熱[ねつ]があるので、今日[きょう]は休[やす]みます。",
+"en": "I have a fever, so I'll rest today."
+},
+{
+"f": "道[みち]が混[こ]んでいたので、遅[おく]れました。",
+"en": "The roads were busy, so I was late."
+},
+{
+"f": "静[しず]かなので、よく眠[ねむ]れます。",
+"en": "It's quiet, so I sleep well."
+}
+],
+"q": [
+{
+"s": "道[みち]が込[こ]んでいた＿＿、遅[おく]れました。",
+"a": "ので",
+"d": [
+"のに",
+"でも",
+"ても"
+],
+"en": "The roads were busy, so I was late."
+},
+{
+"s": "明日[あした]は日曜日[にちようび]＿＿ので、学校[がっこう]は休[やす]みです。",
+"a": "な",
+"d": [
+"だ",
+"の",
+"で"
+],
+"en": "Tomorrow is Sunday, so there's no school."
+}
+],
+"b": [
+{
+"c": [
+"用事[ようじ]が",
+"あるので",
+"お先[さき]に",
+"失礼[しつれい]します。"
+],
+"en": "I have an errand, so I'll leave first."
+},
+{
+"c": [
+"雨[あめ]なので",
+"試合[しあい]は",
+"中止[ちゅうし]です。"
+],
+"en": "It's raining, so the match is cancelled."
+},
+{
+"c": [
+"疲[つか]れたので",
+"少[すこ]し",
+"休[やす]みます。"
+],
+"en": "I'm tired, so I'll rest a little."
+}
+]
+},
+{
+"i": "n4-noni",
+"l": 4,
+"p": "〜のに",
+"m": "even though",
+"x": "のに joins two facts where the second is surprising or disappointing given the first.",
+"e": [
+{
+"f": "薬[くすり]を飲[の]んだのに、まだ熱[ねつ]があります。",
+"en": "Even though I took medicine, I still have a fever."
+},
+{
+"f": "一生懸命[いっしょうけんめい]勉強[べんきょう]したのに、試験[しけん]に落[お]ちました。",
+"en": "Even though I studied hard, I failed the exam."
+},
+{
+"f": "約束[やくそく]したのに、彼[かれ]は来[き]ませんでした。",
+"en": "Even though he promised, he didn't come."
+}
+],
+"q": [
+{
+"s": "一生懸命[いっしょうけんめい]勉強[べんきょう]した＿＿、試験[しけん]に落[お]ちました。",
+"a": "のに",
+"d": [
+"ので",
+"から",
+"ために"
+],
+"en": "Even though I studied hard, I failed the exam."
+},
+{
+"s": "約束[やくそく]した＿＿、彼[かれ]は来[こ]なかった。",
+"a": "のに",
+"d": [
+"ので",
+"から",
+"と"
+],
+"en": "Even though we'd arranged it, he didn't come."
+}
+],
+"b": [
+{
+"c": [
+"日曜日[にちようび]なのに",
+"会社[かいしゃ]へ",
+"行[い]きました。"
+],
+"en": "Even though it was Sunday, I went to the office."
+},
+{
+"c": [
+"高[たか]いのに",
+"全然[ぜんぜん]",
+"おいしくないです。"
+],
+"en": "It's expensive, yet it isn't tasty at all."
+},
+{
+"c": [
+"何度[なんど]も",
+"言[い]ったのに",
+"まだ",
+"分[わ]かりません。"
+],
+"en": "I've said it many times, yet he still doesn't understand."
+}
+]
+},
+{
+"i": "n4-youni",
+"l": 4,
+"p": "〜ように",
+"m": "so that",
+"x": "Dictionary or nai-form + ように says the purpose or goal, often with verbs of ability or change.",
+"e": [
+{
+"f": "忘[わす]れないように、メモを書[か]きます。",
+"en": "I'll write a note so that I don't forget."
+},
+{
+"f": "風邪[かぜ]をひかないように、コートを着[き]ます。",
+"en": "I wear a coat so that I don't catch a cold."
+},
+{
+"f": "みんなに聞[き]こえるように、大[おお]きい声[こえ]で話[はな]します。",
+"en": "I speak loudly so everyone can hear."
+}
+],
+"q": [
+{
+"s": "よく見[み]える＿＿、前[まえ]に座[すわ]りました。",
+"a": "ように",
+"d": [
+"ために",
+"そうに",
+"ので"
+],
+"en": "I sat at the front so I could see well."
+},
+{
+"s": "風邪[かぜ]をひかない＿＿、気[き]をつけてください。",
+"a": "ように",
+"d": [
+"ために",
+"のに",
+"から"
+],
+"en": "Take care not to catch a cold."
+}
+],
+"b": [
+{
+"c": [
+"遅[おく]れない",
+"ように",
+"早[はや]く",
+"出[で]ます。"
+],
+"en": "I'll leave early so I'm not late."
+},
+{
+"c": [
+"日本語[にほんご]が",
+"話[はな]せるように",
+"毎日[まいにち]",
+"練習[れんしゅう]します。"
+],
+"en": "I practise every day so that I can speak Japanese."
+},
+{
+"c": [
+"忘[わす]れない",
+"ように",
+"カレンダーに",
+"書[か]きます。"
+],
+"en": "I'll write it on the calendar so I don't forget."
+}
+]
+},
+{
+"i": "n4-hazu",
+"l": 4,
+"p": "〜はず",
+"m": "should be, is expected to",
+"x": "Plain form + はずです: you expect it to be true based on what you know. はずがない means \"can't possibly be\".",
+"e": [
+{
+"f": "彼[かれ]はもう家[いえ]に着[つ]いたはずです。",
+"en": "He should have arrived home by now."
+},
+{
+"f": "会議[かいぎ]は三時[さんじ]に始[はじ]まるはずです。",
+"en": "The meeting should start at three."
+},
+{
+"f": "彼[かれ]は来[こ]ないはずです。",
+"en": "He's not expected to come."
+}
+],
+"q": [
+{
+"s": "会議[かいぎ]は三時[さんじ]に終[お]わる＿＿です。",
+"a": "はず",
+"d": [
+"ため",
+"つもり",
+"ところ"
+],
+"en": "The meeting should finish at three."
+},
+{
+"s": "鍵[かぎ]はかばんの中[なか]にある＿＿です。",
+"a": "はず",
+"d": [
+"ばかり",
+"つもり",
+"ように"
+],
+"en": "The key should be in the bag."
+}
+],
+"b": [
+{
+"c": [
+"荷物[にもつ]は",
+"明日[あした]",
+"届[とど]く",
+"はずです。"
+],
+"en": "The parcel should arrive tomorrow."
+},
+{
+"c": [
+"田中[たなか]さんは",
+"今日[きょう]",
+"休[やす]みの",
+"はずです。"
+],
+"en": "Mr. Tanaka should be off today."
+},
+{
+"c": [
+"この店[みせ]は",
+"もう",
+"開[あ]いている",
+"はずです。"
+],
+"en": "This shop should be open by now."
+}
+]
+},
+{
+"i": "n4-kamo",
+"l": 4,
+"p": "〜かもしれない",
+"m": "might, maybe",
+"x": "Plain form + かもしれません: something is possible but uncertain. Nouns and な-adjectives attach directly.",
+"e": [
+{
+"f": "明日[あした]は雪[ゆき]が降[ふ]るかもしれません。",
+"en": "It might snow tomorrow."
+},
+{
+"f": "彼[かれ]は病気[びょうき]かもしれません。",
+"en": "He might be ill."
+},
+{
+"f": "その話[はなし]は本当[ほんとう]かもしれません。",
+"en": "That story might be true."
+}
+],
+"q": [
+{
+"s": "彼[かれ]は来[こ]ない＿＿しれません。",
+"a": "かも",
+"d": [
+"ので",
+"から",
+"でも"
+],
+"en": "He might not come."
+},
+{
+"s": "あの人[ひと]は先生[せんせい]＿＿しれません。",
+"a": "かも",
+"d": [
+"だかも",
+"のかも",
+"ですかも"
+],
+"en": "That person might be a teacher."
+}
+],
+"b": [
+{
+"c": [
+"今日[きょう]は",
+"遅[おそ]く",
+"なる",
+"かもしれません。"
+],
+"en": "I might be late today."
+},
+{
+"c": [
+"この答[こた]えは",
+"間違[まちが]っている",
+"かもしれません。"
+],
+"en": "This answer might be wrong."
+},
+{
+"c": [
+"明日[あした]は",
+"忙[いそが]しい",
+"かもしれません。"
+],
+"en": "I might be busy tomorrow."
+}
+]
+},
+{
+"i": "n4-yori",
+"l": 4,
+"p": "AよりBのほうが",
+"m": "B is more … than A",
+"x": "より marks what you compare against. Ask \"which one?\" with AとBとどちらが…?",
+"e": [
+{
+"f": "電車[でんしゃ]はバスより速[はや]いです。",
+"en": "The train is faster than the bus."
+},
+{
+"f": "私[わたし]は肉[にく]より魚[さかな]のほうが好[す]きです。",
+"en": "I like fish more than meat."
+},
+{
+"f": "東京[とうきょう]は大阪[おおさか]より大[おお]きいです。",
+"en": "Tokyo is bigger than Osaka."
+}
+],
+"q": [
+{
+"s": "夏[なつ]＿＿冬[ふゆ]のほうが好[す]きです。",
+"a": "より",
+"d": [
+"ほど",
+"まで",
+"から"
+],
+"en": "I like winter more than summer."
+},
+{
+"s": "肉[にく]と魚[さかな]と＿＿が好[す]きですか。",
+"a": "どちら",
+"d": [
+"どれ",
+"どの",
+"なに"
+],
+"en": "Which do you like better, meat or fish?"
+}
+],
+"b": [
+{
+"c": [
+"今日[きょう]は",
+"昨日[きのう]より",
+"暑[あつ]いです。"
+],
+"en": "Today is hotter than yesterday."
+},
+{
+"c": [
+"バスより",
+"電車[でんしゃ]のほうが",
+"便利[べんり]です。"
+],
+"en": "The train is more convenient than the bus."
+},
+{
+"c": [
+"兄[あに]は",
+"私[わたし]より",
+"背[せ]が",
+"高[たか]いです。"
+],
+"en": "My older brother is taller than me."
+}
+]
+},
+{
+"i": "n3-youni-naru",
+"l": 3,
+"p": "〜ようになる・〜ようにする",
+"m": "come to / make an effort to",
+"x": "Dictionary form + ようになる: a change in ability or habit. + ようにする: you make a conscious effort to do it.",
+"e": [
+{
+"f": "日本語[にほんご]の新聞[しんぶん]が読[よ]めるようになりました。",
+"en": "I've become able to read Japanese newspapers."
+},
+{
+"f": "最近[さいきん]、野菜[やさい]が食[た]べられるようになりました。",
+"en": "Recently I've become able to eat vegetables."
+},
+{
+"f": "毎日[まいにち]運動[うんどう]するようにしています。",
+"en": "I make a point of exercising every day."
+}
+],
+"q": [
+{
+"s": "毎日[まいにち]野菜[やさい]を食[た]べる＿＿しています。",
+"a": "ように",
+"d": [
+"ために",
+"ところに",
+"そうに"
+],
+"en": "I make sure to eat vegetables every day."
+},
+{
+"s": "練習[れんしゅう]して、泳[およ]げる＿＿なりました。",
+"a": "ように",
+"d": [
+"ために",
+"ことに",
+"そうに"
+],
+"en": "After practising, I became able to swim."
+}
+],
+"b": [
+{
+"c": [
+"やっと",
+"漢字[かんじ]が",
+"書[か]けるように",
+"なりました。"
+],
+"en": "At last I can write kanji."
+},
+{
+"c": [
+"夜[よる]は",
+"早[はや]く",
+"寝[ね]るように",
+"しています。"
+],
+"en": "I try to go to bed early at night."
+},
+{
+"c": [
+"毎朝[まいあさ]",
+"野菜[やさい]を",
+"食[た]べるように",
+"しています。"
+],
+"en": "I make a point of eating vegetables every morning."
+}
+]
+},
+{
+"i": "n3-tokoro",
+"l": 3,
+"p": "〜ところ",
+"m": "about to / in the middle of / just did",
+"x": "Dictionary form + ところ: about to. ている + ところ: in the middle of it. ta-form + ところ: you have just done it.",
+"e": [
+{
+"f": "今[いま]、家[いえ]を出[で]るところです。",
+"en": "I'm just about to leave home."
+},
+{
+"f": "今[いま]、ご飯[はん]を食[た]べているところです。",
+"en": "I'm in the middle of eating right now."
+},
+{
+"f": "ちょうど駅[えき]に着[つ]いたところです。",
+"en": "I've just arrived at the station."
+}
+],
+"q": [
+{
+"s": "今[いま]、ご飯[はん]を食[た]べている＿＿です。",
+"a": "ところ",
+"d": [
+"ばかり",
+"はず",
+"つもり"
+],
+"en": "I'm in the middle of eating right now."
+},
+{
+"s": "ちょうど駅[えき]に着[つ]いた＿＿です。",
+"a": "ところ",
+"d": [
+"つもり",
+"ため",
+"ように"
+],
+"en": "I've just arrived at the station."
+}
+],
+"b": [
+{
+"c": [
+"今[いま]から",
+"会議[かいぎ]が",
+"始[はじ]まる",
+"ところです。"
+],
+"en": "The meeting is just about to start."
+},
+{
+"c": [
+"今[いま]",
+"レポートを",
+"書[か]いている",
+"ところです。"
+],
+"en": "I'm in the middle of writing the report."
+},
+{
+"c": [
+"ちょうど",
+"電話[でんわ]しようと",
+"思[おも]っていた",
+"ところです。"
+],
+"en": "I was just about to call you."
+}
+]
+},
+{
+"i": "n3-bakari",
+"l": 3,
+"p": "〜たばかり",
+"m": "have just done",
+"x": "ta-form + ばかり: only a short time has passed since it happened, often a little longer ago than 〜たところ.",
+"e": [
+{
+"f": "日本[にほん]に来[き]たばかりです。",
+"en": "I've only just come to Japan."
+},
+{
+"f": "この靴[くつ]は先週[せんしゅう]買[か]ったばかりです。",
+"en": "I only bought these shoes last week."
+},
+{
+"f": "起[お]きたばかりで、まだ眠[ねむ]いです。",
+"en": "I've only just woken up, so I'm still sleepy."
+}
+],
+"q": [
+{
+"s": "この靴[くつ]は先週[せんしゅう]買[か]った＿＿です。",
+"a": "ばかり",
+"d": [
+"はず",
+"ように",
+"ばかりに"
+],
+"en": "I only bought these shoes last week."
+},
+{
+"s": "起[お]きた＿＿なので、まだ眠[ねむ]いです。",
+"a": "ばかり",
+"d": [
+"ばかりに",
+"ように",
+"ための"
+],
+"en": "I've just woken up, so I'm still sleepy."
+}
+],
+"b": [
+{
+"c": [
+"さっき",
+"昼[ひる]ご飯[はん]を",
+"食[た]べた",
+"ばかりです。"
+],
+"en": "I just ate lunch a moment ago."
+},
+{
+"c": [
+"仕事[しごと]を",
+"始[はじ]めた",
+"ばかりです。"
+],
+"en": "I've only just started the job."
+},
+{
+"c": [
+"日本語[にほんご]の",
+"勉強[べんきょう]を",
+"始[はじ]めた",
+"ばかりです。"
+],
+"en": "I've only just started studying Japanese."
+}
+]
+},
+{
+"i": "n3-ni-yoru",
+"l": 3,
+"p": "〜によると",
+"m": "according to",
+"x": "によると marks the source of information. The sentence usually ends with そうだ or らしい.",
+"e": [
+{
+"f": "ニュースによると、台風[たいふう]が来[く]るそうです。",
+"en": "According to the news, a typhoon is coming."
+},
+{
+"f": "天気予報[てんきよほう]によると、明日[あした]は雨[あめ]だそうです。",
+"en": "According to the forecast, it'll rain tomorrow."
+},
+{
+"f": "彼[かれ]の話[はなし]によると、その店[みせ]は高[たか]いらしいです。",
+"en": "According to him, that shop is expensive."
+}
+],
+"q": [
+{
+"s": "天気予報[てんきよほう]に＿＿、明日[あした]は雨[あめ]だそうです。",
+"a": "よると",
+"d": [
+"よって",
+"ついて",
+"とって"
+],
+"en": "According to the weather forecast, it'll rain tomorrow."
+},
+{
+"s": "友達[ともだち]の話[はなし]＿＿よると、あの店[みせ]は閉[し]まったそうです。",
+"a": "に",
+"d": [
+"を",
+"で",
+"が"
+],
+"en": "According to my friend, that shop has closed."
+}
+],
+"b": [
+{
+"c": [
+"新聞[しんぶん]によると",
+"事故[じこ]が",
+"あったそうです。"
+],
+"en": "According to the paper, there was an accident."
+},
+{
+"c": [
+"先生[せんせい]の",
+"話[はなし]によると",
+"試験[しけん]は",
+"簡単[かんたん]だそうです。"
+],
+"en": "According to the teacher, the exam is easy."
+},
+{
+"c": [
+"調査[ちょうさ]によると",
+"若者[わかもの]の",
+"読書[どくしょ]が",
+"減[へ]っているそうです。"
+],
+"en": "According to a survey, young people are reading less."
+}
+]
+},
+{
+"i": "n3-wake",
+"l": 3,
+"p": "〜わけだ・〜わけではない",
+"m": "no wonder / it's not that…",
+"x": "わけだ draws a natural conclusion (\"so that's why\"). わけではない softens a denial (\"it's not that…\").",
+"e": [
+{
+"f": "嫌[きら]いなわけではありませんが、あまり食[た]べません。",
+"en": "It's not that I dislike it, but I don't eat it much."
+},
+{
+"f": "一年[いちねん]日本[にほん]に住[す]んでいたから、日本語[にほんご]が上手[じょうず]なわけです。",
+"en": "He lived in Japan for a year, so no wonder his Japanese is good."
+},
+{
+"f": "お金[かね]があるわけではありません。",
+"en": "It's not that I have money."
+}
+],
+"q": [
+{
+"s": "十年[じゅうねん]も住[す]んでいたのか。日本語[にほんご]が上手[じょうず]な＿＿だ。",
+"a": "わけ",
+"d": [
+"ため",
+"ところ",
+"ばかり"
+],
+"en": "Ten years! No wonder your Japanese is so good."
+},
+{
+"s": "毎日[まいにち]料理[りょうり]をする＿＿ではありません。",
+"a": "わけ",
+"d": [
+"はず",
+"ところ",
+"つもり"
+],
+"en": "It's not that I cook every day."
+}
+],
+"b": [
+{
+"c": [
+"毎日[まいにち]",
+"練習[れんしゅう]して",
+"いるから",
+"上手[じょうず]な",
+"わけです。"
+],
+"en": "She practises every day, so no wonder she's good."
+},
+{
+"c": [
+"全部[ぜんぶ]",
+"分[わ]かる",
+"わけでは",
+"ありません。"
+],
+"en": "It's not that I understand everything."
+},
+{
+"c": [
+"肉[にく]が",
+"嫌[きら]いな",
+"わけでは",
+"ありません。"
+],
+"en": "It's not that I dislike meat."
+}
+]
+},
+{
+"i": "n3-kawari",
+"l": 3,
+"p": "〜代わりに",
+"m": "instead of / in exchange for",
+"x": "Noun + の代わりに or verb + 代わりに: one thing replaces another, or is given in return.",
+"e": [
+{
+"f": "父[ちち]の代[か]わりに私[わたし]が行[い]きます。",
+"en": "I'll go instead of my father."
+},
+{
+"f": "ご飯[はん]の代[か]わりにパンを食[た]べました。",
+"en": "I ate bread instead of rice."
+},
+{
+"f": "英語[えいご]を教[おし]える代[か]わりに、日本語[にほんご]を教[おし]えてもらいます。",
+"en": "In exchange for teaching English, I get taught Japanese."
+}
+],
+"q": [
+{
+"s": "肉[にく]の＿＿魚[さかな]を食[た]べます。",
+"a": "代[か]わりに",
+"d": [
+"ために",
+"かわりで",
+"ほどに"
+],
+"en": "I'll eat fish instead of meat."
+},
+{
+"s": "英語[えいご]を教[おし]える代[か]わり＿＿、日本語[にほんご]を教[おし]えてもらいます。",
+"a": "に",
+"d": [
+"で",
+"を",
+"が"
+],
+"en": "In exchange for teaching English, I get taught Japanese."
+}
+],
+"b": [
+{
+"c": [
+"砂糖[さとう]の",
+"代[か]わりに",
+"はちみつを",
+"使[つか]います。"
+],
+"en": "I use honey instead of sugar."
+},
+{
+"c": [
+"先生[せんせい]の",
+"代[か]わりに",
+"私[わたし]が",
+"説明[せつめい]します。"
+],
+"en": "I'll explain in place of the teacher."
+},
+{
+"c": [
+"料理[りょうり]を",
+"作[つく]る",
+"代[か]わりに",
+"皿[さら]を",
+"洗[あら]ってください。"
+],
+"en": "In exchange for me cooking, please wash the dishes."
+}
+]
+},
+{
+"i": "n3-tame",
+"l": 3,
+"p": "〜ために",
+"m": "in order to / for / because of",
+"x": "Dictionary form or noun + の + ために gives a purpose. With past or state verbs it gives a cause.",
+"e": [
+{
+"f": "医者[いしゃ]になるために、毎日[まいにち]勉強[べんきょう]しています。",
+"en": "I study every day to become a doctor."
+},
+{
+"f": "健康[けんこう]のために、毎朝[まいあさ]歩[ある]いています。",
+"en": "I walk every morning for my health."
+},
+{
+"f": "雪[ゆき]のために、電車[でんしゃ]が止[と]まりました。",
+"en": "The trains stopped because of the snow."
+}
+],
+"q": [
+{
+"s": "家[いえ]を買[か]う＿＿、お金[かね]を貯[た]めています。",
+"a": "ために",
+"d": [
+"ように",
+"ばかりに",
+"ので"
+],
+"en": "I'm saving money to buy a house."
+},
+{
+"s": "健康[けんこう]の＿＿、毎朝[まいあさ]走[はし]ります。",
+"a": "ために",
+"d": [
+"ように",
+"せいで",
+"おかげ"
+],
+"en": "I run every morning for my health."
+}
+],
+"b": [
+{
+"c": [
+"家[いえ]を",
+"買[か]うために",
+"お金[かね]を",
+"貯[た]めています。"
+],
+"en": "I'm saving money in order to buy a house."
+},
+{
+"c": [
+"家族[かぞく]の",
+"ために",
+"一生懸命[いっしょうけんめい]",
+"働[はたら]きます。"
+],
+"en": "I work hard for my family."
+},
+{
+"c": [
+"事故[じこ]の",
+"ために",
+"道[みち]が",
+"混[こ]んでいます。"
+],
+"en": "The road is busy because of an accident."
+}
+]
+},
+{
+"i": "n3-zuni",
+"l": 3,
+"p": "〜ずに",
+"m": "without doing",
+"x": "nai-form minus ない + ずに means \"without doing\". する becomes せずに. It's a little more formal than 〜ないで.",
+"e": [
+{
+"f": "朝[あさ]ご飯[はん]を食[た]べずに家[いえ]を出[で]ました。",
+"en": "I left home without eating breakfast."
+},
+{
+"f": "辞書[じしょ]を使[つか]わずに新聞[しんぶん]を読[よ]みました。",
+"en": "I read the newspaper without using a dictionary."
+},
+{
+"f": "何[なに]も言[い]わずに帰[かえ]ってしまいました。",
+"en": "He went home without saying anything."
+}
+],
+"q": [
+{
+"s": "辞書[じしょ]を使[つか]わ＿＿読[よ]めますか。",
+"a": "ずに",
+"d": [
+"ないに",
+"ずで",
+"なくて"
+],
+"en": "Can you read it without using a dictionary?"
+},
+{
+"s": "何[なに]も言[い]わ＿＿帰[かえ]りました。",
+"a": "ずに",
+"d": [
+"ないに",
+"ないて",
+"ずで"
+],
+"en": "He went home without saying anything."
+}
+],
+"b": [
+{
+"c": [
+"傘[かさ]を",
+"持[も]たずに",
+"出[で]かけました。"
+],
+"en": "I went out without taking an umbrella."
+},
+{
+"c": [
+"宿題[しゅくだい]を",
+"せずに",
+"寝[ね]て",
+"しまいました。"
+],
+"en": "I fell asleep without doing my homework."
+},
+{
+"c": [
+"誰[だれ]にも",
+"相談[そうだん]せずに",
+"決[き]めました。"
+],
+"en": "I decided without consulting anyone."
+}
+]
+},
+{
+"i": "n3-ba-hodo",
+"l": 3,
+"p": "〜ば〜ほど",
+"m": "the more … the more",
+"x": "Say the verb or adjective in the ば-form and then again before ほど: the more A, the more B.",
+"e": [
+{
+"f": "練習[れんしゅう]すればするほど上手[じょうず]になります。",
+"en": "The more you practise, the better you get."
+},
+{
+"f": "日本語[にほんご]は勉強[べんきょう]すればするほど面白[おもしろ]くなります。",
+"en": "The more you study Japanese, the more interesting it gets."
+},
+{
+"f": "魚[さかな]は新[あたら]しければ新[あたら]しいほどおいしいです。",
+"en": "The fresher the fish, the tastier."
+}
+],
+"q": [
+{
+"s": "この本[ほん]は読[よ]めば読[よ]む＿＿面白[おもしろ]いです。",
+"a": "ほど",
+"d": [
+"まで",
+"から",
+"ばかり"
+],
+"en": "The more you read this book, the more interesting it gets."
+},
+{
+"s": "安[やす]ければ安[やす]い＿＿いいです。",
+"a": "ほど",
+"d": [
+"まで",
+"から",
+"より"
+],
+"en": "The cheaper, the better."
+}
+],
+"b": [
+{
+"c": [
+"考[かんが]えれば",
+"考[かんが]える",
+"ほど",
+"分[わ]からなく",
+"なります。"
+],
+"en": "The more I think about it, the less I understand."
+},
+{
+"c": [
+"部屋[へや]は",
+"広[ひろ]ければ",
+"広[ひろ]い",
+"ほど",
+"いいです。"
+],
+"en": "The bigger the room, the better."
+},
+{
+"c": [
+"話[はな]せば",
+"話[はな]す",
+"ほど",
+"上手[じょうず]に",
+"なります。"
+],
+"en": "The more you speak, the better you get."
+}
+]
+},
+{
+"i": "n3-you-da",
+"l": 3,
+"p": "〜ようだ・〜みたい",
+"m": "seems, looks like",
+"x": "ようだ (written) and みたい (spoken) give a guess based on what you see or sense. Before a noun: ような／みたいな.",
+"e": [
+{
+"f": "誰[だれ]もいないようです。",
+"en": "It seems nobody is here."
+},
+{
+"f": "彼[かれ]は疲[つか]れているようです。",
+"en": "He seems to be tired."
+},
+{
+"f": "外[そと]は雨[あめ]みたいですね。",
+"en": "It looks like rain outside."
+}
+],
+"q": [
+{
+"s": "彼[かれ]は疲[つか]れている＿＿です。",
+"a": "よう",
+"d": [
+"そうな",
+"らしく",
+"みたいな"
+],
+"en": "He seems to be tired."
+},
+{
+"s": "外[そと]は雨[あめ]が降[ふ]っている＿＿だね。",
+"a": "みたい",
+"d": [
+"ような",
+"ように",
+"みたいに"
+],
+"en": "It looks like it's raining outside."
+}
+],
+"b": [
+{
+"c": [
+"隣[となり]の",
+"部屋[へや]に",
+"誰[だれ]か",
+"いるようです。"
+],
+"en": "There seems to be someone in the next room."
+},
+{
+"c": [
+"この店[みせ]は",
+"今日[きょう]",
+"休[やす]み",
+"みたいです。"
+],
+"en": "This shop seems to be closed today."
+},
+{
+"c": [
+"彼女[かのじょ]は",
+"その話[はなし]を",
+"知[し]らないようです。"
+],
+"en": "She doesn't seem to know about that."
+}
+]
+},
+{
+"i": "n3-rashii",
+"l": 3,
+"p": "〜らしい",
+"m": "apparently / typical of",
+"x": "Plain form + らしい: a conclusion from what you heard. Noun + らしい also means \"typical of\" (男らしい).",
+"e": [
+{
+"f": "あの店[みせ]は来月[らいげつ]閉[し]まるらしいです。",
+"en": "Apparently that shop is closing next month."
+},
+{
+"f": "田中[たなか]さんは会社[かいしゃ]を辞[や]めるらしいです。",
+"en": "Apparently Mr. Tanaka is quitting the company."
+},
+{
+"f": "今日[きょう]は本当[ほんとう]に春[はる]らしい天気[てんき]ですね。",
+"en": "Today is real spring-like weather, isn't it."
+}
+],
+"q": [
+{
+"s": "田中[たなか]さんは病気[びょうき]＿＿です。",
+"a": "らしい",
+"d": [
+"そう",
+"みたいな",
+"ような"
+],
+"en": "Apparently Tanaka is ill."
+},
+{
+"s": "今日[きょう]は春[はる]＿＿暖[あたた]かい日[ひ]ですね。",
+"a": "らしい",
+"d": [
+"そうな",
+"ように",
+"ために"
+],
+"en": "It's a nice, spring-like warm day today."
+}
+],
+"b": [
+{
+"c": [
+"あの",
+"二人[ふたり]は",
+"結婚[けっこん]する",
+"らしいです。"
+],
+"en": "Apparently those two are getting married."
+},
+{
+"c": [
+"来週[らいしゅう]",
+"テストが",
+"ある",
+"らしいです。"
+],
+"en": "Apparently there's a test next week."
+},
+{
+"c": [
+"彼[かれ]は",
+"とても",
+"男[おとこ]らしい",
+"人[ひと]です。"
+],
+"en": "He is a very manly person."
+}
+]
+},
+{
+"i": "n3-totan",
+"l": 3,
+"p": "〜たとたん(に)",
+"m": "the moment … / as soon as",
+"x": "ta-form + とたん(に): right after A, B happened, often unexpectedly.",
+"e": [
+{
+"f": "家[いえ]を出[で]たとたん、雨[あめ]が降[ふ]り出[だ]しました。",
+"en": "The moment I left home, it started to rain."
+},
+{
+"f": "ベッドに入[はい]ったとたんに寝[ね]てしまいました。",
+"en": "The moment I got into bed I fell asleep."
+},
+{
+"f": "窓[まど]を開[あ]けたとたん、虫[むし]が入[はい]ってきました。",
+"en": "The moment I opened the window, a bug flew in."
+}
+],
+"q": [
+{
+"s": "立[た]ち上[あ]がった＿＿、めまいがしました。",
+"a": "とたん",
+"d": [
+"ばかり",
+"あいだ",
+"とたんで"
+],
+"en": "The moment I stood up, I felt dizzy."
+},
+{
+"s": "ベッドに入[はい]った＿＿に、寝[ね]てしまった。",
+"a": "とたん",
+"d": [
+"あいだ",
+"ながら",
+"うち"
+],
+"en": "The moment I got into bed, I fell asleep."
+}
+],
+"b": [
+{
+"c": [
+"立[た]ち上[あ]がった",
+"とたん",
+"頭[あたま]が",
+"痛[いた]くなりました。"
+],
+"en": "The moment I stood up, I got a headache."
+},
+{
+"c": [
+"電車[でんしゃ]を",
+"降[お]りた",
+"とたん",
+"ドアが",
+"閉[し]まりました。"
+],
+"en": "The moment I got off the train, the doors closed."
+},
+{
+"c": [
+"お金[かね]を",
+"もらった",
+"とたん",
+"全部[ぜんぶ]",
+"使[つか]って",
+"しまいました。"
+],
+"en": "The moment he got the money he spent it all."
+}
+]
+},
+{
+"i": "n3-okage",
+"l": 3,
+"p": "〜おかげで・〜せいで",
+"m": "thanks to / because of (blame)",
+"x": "おかげで credits a good result; せいで blames something for a bad result.",
+"e": [
+{
+"f": "先生[せんせい]のおかげで、試験[しけん]に合格[ごうかく]しました。",
+"en": "Thanks to my teacher, I passed the exam."
+},
+{
+"f": "友達[ともだち]のおかげで、楽[たの]しい旅行[りょこう]になりました。",
+"en": "Thanks to my friends, it was a fun trip."
+},
+{
+"f": "雨[あめ]のせいで、試合[しあい]が中止[ちゅうし]になりました。",
+"en": "Because of the rain, the match was cancelled."
+}
+],
+"q": [
+{
+"s": "雨[あめ]の＿＿、試合[しあい]が中止[ちゅうし]になった。",
+"a": "せいで",
+"d": [
+"おかげで",
+"ように",
+"のに"
+],
+"en": "The match was cancelled because of the rain."
+},
+{
+"s": "薬[くすり]を飲[の]んだ＿＿、よくなりました。",
+"a": "おかげで",
+"d": [
+"せいで",
+"ように",
+"のに"
+],
+"en": "Thanks to the medicine, I got better."
+}
+],
+"b": [
+{
+"c": [
+"薬[くすり]の",
+"おかげで",
+"熱[ねつ]が",
+"下[さ]がりました。"
+],
+"en": "Thanks to the medicine, my fever went down."
+},
+{
+"c": [
+"寝坊[ねぼう]した",
+"せいで",
+"遅刻[ちこく]しました。"
+],
+"en": "I was late because I overslept."
+},
+{
+"c": [
+"皆[みな]さんの",
+"おかげで",
+"仕事[しごと]が",
+"早[はや]く",
+"終[お]わりました。"
+],
+"en": "Thanks to everyone, the work finished early."
+}
+]
+},
+{
+"i": "n3-koto-ni",
+"l": 3,
+"p": "〜ことにする・〜ことになる",
+"m": "decide to / it's been decided",
+"x": "ことにする is your own decision. ことになる means it was decided for you or by circumstances.",
+"e": [
+{
+"f": "来月[らいげつ]から毎朝[まいあさ]走[はし]ることにしました。",
+"en": "I've decided to go running every morning from next month."
+},
+{
+"f": "今年[ことし]はたばこをやめることにしました。",
+"en": "I've decided to quit smoking this year."
+},
+{
+"f": "来月[らいげつ]、大阪[おおさか]に転勤[てんきん]することになりました。",
+"en": "It's been decided that I'll transfer to Osaka next month."
+}
+],
+"q": [
+{
+"s": "会社[かいしゃ]の命令[めいれい]で、大阪[おおさか]に転勤[てんきん]する＿＿になりました。",
+"a": "こと",
+"d": [
+"よう",
+"ため",
+"もの"
+],
+"en": "On orders from the company, I'm being transferred to Osaka."
+},
+{
+"s": "たばこをやめる＿＿にしました。",
+"a": "こと",
+"d": [
+"ところ",
+"もの",
+"ため"
+],
+"en": "I've decided to quit smoking."
+}
+],
+"b": [
+{
+"c": [
+"毎日[まいにち]",
+"日記[にっき]を",
+"書[か]く",
+"ことに",
+"しました。"
+],
+"en": "I've decided to write a diary every day."
+},
+{
+"c": [
+"会議[かいぎ]は",
+"金曜日[きんようび]に",
+"する",
+"ことに",
+"なりました。"
+],
+"en": "It's been decided the meeting will be on Friday."
+},
+{
+"c": [
+"夏休[なつやす]みは",
+"家[いえ]で",
+"勉強[べんきょう]する",
+"ことに",
+"しました。"
+],
+"en": "I've decided to study at home over the summer holidays."
+}
+]
+},
+{
+"i": "n3-saserareru",
+"l": 3,
+"p": "Causative-passive (〜させられる)",
+"m": "be made to do",
+"x": "Combines causative and passive: you were made to do something you didn't want to. う-verbs often shorten to 〜される (待たされる).",
+"e": [
+{
+"f": "子供[こども]の時[とき]、毎日[まいにち]ピアノを練習[れんしゅう]させられました。",
+"en": "As a child I was made to practise the piano every day."
+},
+{
+"f": "会社[かいしゃ]で毎日[まいにち]残業[ざんぎょう]させられます。",
+"en": "I'm made to work overtime every day at the company."
+},
+{
+"f": "先輩[せんぱい]にお酒[さけ]を飲[の]まされました。",
+"en": "I was made to drink by a senior colleague."
+}
+],
+"q": [
+{
+"s": "駅[えき]で一時間[いちじかん]も待[ま]た＿＿。",
+"a": "されました",
+"d": [
+"させました",
+"られました",
+"すました"
+],
+"en": "I was kept waiting at the station for a whole hour."
+},
+{
+"s": "嫌[きら]いな野菜[やさい]を食[た]べ＿＿。",
+"a": "させられました",
+"d": [
+"られました",
+"させました",
+"させて"
+],
+"en": "I was made to eat vegetables I don't like."
+}
+],
+"b": [
+{
+"c": [
+"母[はは]に",
+"嫌[きら]いな",
+"野菜[やさい]を",
+"食[た]べさせられました。"
+],
+"en": "I was made to eat vegetables I hate by my mother."
+},
+{
+"c": [
+"子供[こども]の時[とき]",
+"毎日[まいにち]",
+"本[ほん]を",
+"読[よ]まされました。"
+],
+"en": "As a child I was made to read every day."
+},
+{
+"c": [
+"雨[あめ]の中[なか]で",
+"一時間[いちじかん]も",
+"待[ま]たされました。"
+],
+"en": "I was made to wait in the rain for a whole hour."
+}
+]
+},
+{
+"i": "n3-kadouka",
+"l": 3,
+"p": "〜かどうか",
+"m": "whether or not",
+"x": "Plain form + かどうか embeds a yes/no question inside a sentence.",
+"e": [
+{
+"f": "明日[あした]行[い]けるかどうか分[わ]かりません。",
+"en": "I don't know whether I can go tomorrow."
+},
+{
+"f": "その話[はなし]が本当[ほんとう]かどうか分[わ]かりません。",
+"en": "I don't know whether that story is true."
+},
+{
+"f": "おいしいかどうか食[た]べてみてください。",
+"en": "Try it and see whether it's tasty."
+}
+],
+"q": [
+{
+"s": "その話[はなし]が本当[ほんとう]か＿＿、確[たし]かめてください。",
+"a": "どうか",
+"d": [
+"なにか",
+"だれか",
+"どこか"
+],
+"en": "Please check whether that story is true."
+},
+{
+"s": "彼[かれ]が来[く]る＿＿どうか、聞[き]いてみます。",
+"a": "か",
+"d": [
+"が",
+"と",
+"を"
+],
+"en": "I'll ask whether he's coming."
+}
+],
+"b": [
+{
+"c": [
+"このサイズが",
+"合[あ]う",
+"かどうか",
+"着[き]て",
+"みます。"
+],
+"en": "I'll try it on to see whether this size fits."
+},
+{
+"c": [
+"彼[かれ]が",
+"来[く]る",
+"かどうか",
+"聞[き]いて",
+"ください。"
+],
+"en": "Please ask whether he's coming."
+},
+{
+"c": [
+"試験[しけん]に",
+"合格[ごうかく]した",
+"かどうか",
+"まだ",
+"分[わ]かりません。"
+],
+"en": "I don't know yet whether I passed the exam."
+}
+]
+},
+{
+"i": "n3-temo",
+"l": 3,
+"p": "〜ても",
+"m": "even if",
+"x": "te-form + も: even if A happens, B doesn't change. With question words: どんなに〜ても, 何度〜ても.",
+"e": [
+{
+"f": "雨[あめ]が降[ふ]っても、試合[しあい]はあります。",
+"en": "Even if it rains, the match is on."
+},
+{
+"f": "高[たか]くても買[か]います。",
+"en": "I'll buy it even if it's expensive."
+},
+{
+"f": "いくら呼[よ]んでも、返事[へんじ]がありません。",
+"en": "However much I call, there's no answer."
+}
+],
+"q": [
+{
+"s": "何度[なんど]読[よ]ん＿＿、分[わ]かりません。",
+"a": "でも",
+"d": [
+"だら",
+"でから",
+"だり"
+],
+"en": "However many times I read it, I don't understand."
+},
+{
+"s": "高[たか]く＿＿、買[か]いたいです。",
+"a": "ても",
+"d": [
+"たら",
+"ては",
+"なら"
+],
+"en": "Even if it's expensive, I want to buy it."
+}
+],
+"b": [
+{
+"c": [
+"疲[つか]れて",
+"いても",
+"毎日[まいにち]",
+"走[はし]ります。"
+],
+"en": "Even when I'm tired I run every day."
+},
+{
+"c": [
+"薬[くすり]を",
+"飲[の]んでも",
+"治[なお]りません。"
+],
+"en": "Even if I take medicine, it doesn't get better."
+},
+{
+"c": [
+"雨[あめ]が",
+"降[ふ]っても",
+"出[で]かけます。"
+],
+"en": "I'll go out even if it rains."
+}
+]
+},
+{
+"i": "n3-hou-ga-ii",
+"l": 3,
+"p": "〜たほうがいい",
+"m": "had better, should",
+"x": "ta-form + ほうがいい gives advice; nai-form + ほうがいい advises against something.",
+"e": [
+{
+"f": "早[はや]く寝[ね]たほうがいいですよ。",
+"en": "You'd better go to bed early."
+},
+{
+"f": "熱[ねつ]があるなら、病院[びょういん]に行[い]ったほうがいいです。",
+"en": "If you have a fever, you'd better go to the hospital."
+},
+{
+"f": "夜遅[よるおそ]くまでゲームをしないほうがいいですよ。",
+"en": "You'd better not play games until late at night."
+}
+],
+"q": [
+{
+"s": "熱[ねつ]があるなら、病院[びょういん]へ行[い]った＿＿いいです。",
+"a": "ほうが",
+"d": [
+"ことが",
+"ためが",
+"のが"
+],
+"en": "If you have a fever, you'd better go to the hospital."
+},
+{
+"s": "あまり無理[むり]をしない＿＿がいいですよ。",
+"a": "ほう",
+"d": [
+"こと",
+"ため",
+"もの"
+],
+"en": "You'd better not push yourself too hard."
+}
+],
+"b": [
+{
+"c": [
+"少[すこ]し",
+"休[やす]んだ",
+"ほうが",
+"いいですよ。"
+],
+"en": "You'd better rest a little."
+},
+{
+"c": [
+"お酒[さけ]は",
+"あまり",
+"飲[の]まない",
+"ほうが",
+"いいです。"
+],
+"en": "It's better not to drink much alcohol."
+},
+{
+"c": [
+"先生[せんせい]に",
+"相談[そうだん]した",
+"ほうが",
+"いいと",
+"思[おも]います。"
+],
+"en": "I think you'd better talk to the teacher."
+}
+]
+}
 ]
