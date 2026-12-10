@@ -96,7 +96,7 @@ body[data-pub="1"] .tabbar a{font-size:11px}
 .kres{text-align:center;margin-top:10px}
 .kanacard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border-left:4px solid var(--blue)}
 .htype{display:flex;gap:8px;max-width:420px;margin:14px auto 4px;width:100%;box-sizing:border-box}.htype input{flex:1;min-width:0;font-size:22px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-family:var(--jpf)}
-.hprev{text-align:center;min-height:1.2em}.hslots{display:flex;gap:6px;justify-content:center;margin:6px 0 0}.hslots i{width:22px;height:3px;border-radius:2px;background:var(--line)}.qword.hq{font-size:28px}
+.hprev{text-align:center;min-height:1.2em}.hslots{display:flex;gap:6px;justify-content:center;margin:6px 0 0}.hslots i{width:26px;height:30px;border-radius:7px;border:1.5px dashed var(--mute);opacity:.7}.qword.hq{font-size:28px}
 .ckok{color:var(--ok);text-align:center;font-size:18px}.ckbad{color:var(--red);text-align:center;font-size:18px}
 </style>
 </head>
@@ -1061,7 +1061,7 @@ function hardQs(key,isNew){const w=D.W[key.slice(key.indexOf(':')+1)];if(!w||!D.
 function renderTyped(el,top,C,q,n,lv){const w=q.w,done=q.ans!=null,rev=C.review;
  const intro=rev?`Review · JLPT N${lv} · type it from memory. Quick and right means it waits much longer.`:`New word · JLPT N${lv} · prove you know it${n>1?` (${C.i+1} of ${n})`:''}. Right and quick and it skips the learning steps.`;
  const prompt=q.how==='type'?`<p class="kind">Type the reading</p><p class="qword jp">${esc(w.w)}</p>`
-  :`<p class="kind">Type the Japanese word</p><p class="qword hq">${esc(short(w.m,2))}</p><p class="hslots" aria-label="${[...readOf(w.f)].length} kana">${[...readOf(w.f)].map(()=>'<i></i>').join('')}</p><p class="small muted" style="text-align:center">${esc([`${[...readOf(w.f)].length} kana`,`N${w.l}`,w.u?'usually written in kana':''].filter(Boolean).join(' · '))}</p>`;
+  :`<p class="kind">Type the Japanese word</p><p class="qword hq">${esc(short(w.m,2))}</p><p class="hslots" aria-label="${[...readOf(w.f)].length} kana">${[...readOf(w.f)].map(()=>'<i></i>').join('')}</p><p class="small muted" style="text-align:center">${esc([`${[...readOf(w.f)].length} kana, one box each`,`N${w.l}`,w.u?'usually written in kana':''].filter(Boolean).join(' · '))}</p>`;
  el.innerHTML=top+`<div class="lessonwrap ckwrap"><p class="ckintro">${intro}</p>${prompt}
   <div class="htype"><input id="htyped" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="かな or romaji" ${done?'disabled':''} value="${esc(q.ans||'')}"><button class="btn pri" data-act="hcheck" data-main ${done?'disabled':''}>Check</button></div>
   <p class="small muted hprev" id="hprev"></p>
@@ -1069,7 +1069,7 @@ function renderTyped(el,top,C,q,n,lv){const w=q.w,done=q.ans!=null,rev=C.review;
  const inp=$('#htyped');if(inp&&!done){inp.focus();inp.oninput=()=>{const v=inp.value;$('#hprev').textContent=/[a-z]/i.test(v)?normAns(v):''};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT.hcheck()}}}
 }
 ACT.hcheck=()=>{const C=Q&&Q.chk;if(!C||C.res)return;const q=C.qs[C.i];if(!q||q.ans!=null)return;const v=($('#htyped')||{}).value||'';if(!v.trim())return;
- q.ans=v;q.ok=readingsOf(q.w).includes(normAns(v));C.times.push(Date.now()-C.t);buzz(q.ok?'success':'error');say(readOf(q.w.f));Q.force=true;rerender();
+ q.ans=v;q.ok=readingsOf(q.w).includes(normAns(v))||(q.how==='produce'&&v.trim()===q.w.w);C.times.push(Date.now()-C.t);buzz(q.ok?'success':'error');say(readOf(q.w.f));Q.force=true;rerender();
  setTimeout(()=>{if(!Q||Q.chk!==C)return;if(!q.ok)return ckFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)ckFinish(C.review?'known':C.times.reduce((a,b)=>a+b,0)>30000?'slow':'known');else{Q.force=true;rerender()}},q.ok?700:1600)};
 function renderCheck(el,top){
  const C=Q.chk,q=C.qs[C.i],w=q.w,n=C.qs.length,isR=Q.cur[0]==='r',lv=isR?D.K[Q.cur.slice(2)].l:w.l;
