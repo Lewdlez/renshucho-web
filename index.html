@@ -95,6 +95,9 @@ body[data-pub="1"] .tabbar a{font-size:11px}
 .kpad{max-width:360px;margin:0 auto}
 .kres{text-align:center;margin-top:10px}
 .kanacard{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:inherit;border-left:4px solid var(--blue)}
+.htype{display:flex;gap:8px;max-width:420px;margin:14px auto 4px;width:100%;box-sizing:border-box}.htype input{flex:1;min-width:0;font-size:22px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:inherit;font-family:var(--jpf)}
+.hprev{text-align:center;min-height:1.2em}.hslots{display:flex;gap:6px;justify-content:center;margin:6px 0 0}.hslots i{width:22px;height:3px;border-radius:2px;background:var(--line)}.qword.hq{font-size:28px}
+.ckok{color:var(--ok);text-align:center;font-size:18px}.ckbad{color:var(--red);text-align:center;font-size:18px}
 </style>
 </head>
 <body>
@@ -522,7 +525,7 @@ const dayKey=n=>{const d=new Date(n*DAY);return d.getUTCFullYear()+'-'+String(d.
 // ================= data & state =================
 const D={ready:false,kanji:[],K:{},strokes:null,words:null,W:{},byK:{},sentences:[],dialogues:[],grammar:[],G:{},anki:{},loadMsg:''};
 const PUBLIC=true; // the public GitHub Pages copy sets this to true: no Claude account, own level, own sync
-const DEF={levels:[5,4,3,2,1],extra:{5:true,4:true,3:false,2:false},pick:{},newR:10,newW:10,newV:15,writeAfter:true,check:'stroke',lenient:'normal',wordsMine:true,furi:true,voice:'auto',rate:1,listen:true,speak:true,lessonLv:5,qlv:[5],qsrc:'mine',qdir:'wm',qn:10,qfuri:true,autoplay:false,plan:'standard',strict:true,mig1:0,mig2:0,remindAt:'19:00',checkAt:'21:58',apiKey:'',smart:true,font:'def',wsent:true,wwrite:true};
+const DEF={levels:[5,4,3,2,1],extra:{5:true,4:true,3:false,2:false},pick:{},newR:10,newW:10,newV:15,writeAfter:true,check:'stroke',lenient:'normal',wordsMine:true,furi:true,voice:'auto',rate:1,listen:true,speak:true,lessonLv:5,qlv:[5],qsrc:'mine',qdir:'wm',qn:10,qfuri:true,autoplay:false,plan:'standard',strict:true,mig1:0,mig2:0,remindAt:'19:00',checkAt:'21:58',apiKey:'',smart:true,font:'def',wsent:true,wwrite:true,maxRev:30,wprac:false};
 if(PUBLIC)document.body.dataset.pub='1';
 if(PUBLIC)Object.assign(DEF,{extra:{5:true,4:true,3:true,2:true,1:true},mig1:1,mig2:1,setup:0});
 let S={settings:{...DEF},cards:{},log:{},gen:[],gconv:[],sent:{},conv:{},gram:{},wstat:{},exs:{},gx:{},imported:0};
@@ -570,7 +573,7 @@ function schedule(c,g,now){
   else{
    if(g===2){ivl=Math.max(ivl+1,Math.round(ivl*1.2));ease=Math.max(1300,ease-150)}
    else if(g===3)ivl=Math.max(ivl+1,Math.round((ivl+late/2)*ease/1000));
-   else{ivl=Math.max(ivl+2,Math.round((ivl+late)*ease/1000*1.3));ease+=150}
+   else{ivl=Math.max(ivl+2,Math.round((ivl+late)*ease/1000*(lapses===0?1.8:1.3)));ease+=150}
    ivl=Math.min(36500,fuzz(ivl));due=dayStart(td+ivl)
   }
  }else{
@@ -593,12 +596,16 @@ const PLANS={light:{label:'Light · about 30–40 min',newV:10,newR:5,gram:1,les
 const plan=()=>PLANS[S.settings.plan]||PLANS.standard;
 function newAvail(key){if(key[0]==='w'&&S.settings.writeAfter){const r=S.cards['r:'+key.slice(2)];if(!r&&Array.isArray(S.settings.wlevels)){const K=D.K[key.slice(2)];if(K&&!S.settings.levels.includes(K.l))return true}return !!r&&r[5]===2}return true}
 const logToday=()=>{const k=dayKey(today());return S.log[k]||(S.log[k]={r:0,ok:0,n:{r:0,w:0,v:0},l:0,c:0,g:0,wl:0})};
+const revLeft=deck=>{const lg=logToday();return Math.max(0,(+S.settings.maxRev||9999)-((lg.rv&&lg.rv[deck])||0))};
+// weakest and most overdue first, so stopping early leaves only the safe ones
+const revPri=key=>{const c=S.cards[key];return (today()-dayNum(c[0])+1)/Math.max(1,c[1])+c[4]*.6+(c[2]<2300?.5:0)};
 function counts(deck){
  const td=today();let l=0,d=0,nw=0,lock=0;
  if(deck==='v'&&!D.words)return null;
  for(const key of DECKS[deck].items()){const c=S.cards[key];if(!c||c[5]===0){if(newAvail(key))nw++;else lock++}else if(c[5]===1||c[5]===3){if(dayNum(c[0])<=td)l++}else if(dayNum(c[0])<=td)d++}
  const left=Math.max(0,DECKS[deck].limit()-(logToday().n[deck]||0));
- return {n:Math.min(left,nw),l,d,lock,pool:nw};
+ const dAll=d;d=Math.min(d,revLeft(deck));
+ return {n:Math.min(left,nw),l,d,lock,pool:nw,later:dAll-d};
 }
 
 // ================= sync (db per person, localStorage as cache) =================
@@ -896,6 +903,13 @@ function renderSweep(el){
   el.innerHTML=top+`<div class="lessonwrap ckwrap swres"><p class="ckintro">${isR?'Kanji':'Word'} ${SW.n} of ${SW.max}</p>${ans}
    <div class="lfoot ${ok?'ok':'bad'}"><div class="fb">${ok?'<span class="stamp">もう<br>知ってる</span>':''}<div><h3>${ok?'Known':C.res==='slow'?'Right, but slow':'New to you'}</h3><p>${ok?'Marked as known. It skips the learning steps.':'It stays in your daily plan, so you\'ll learn it properly.'}</p></div></div><button class="btn pri" data-act="swNext" data-main>${ok?'Next':'Got it, next'}</button></div></div>`;
   return}
+ if(q.how==='type'){const done=q.ans!=null;
+  el.innerHTML=top+`<div class="lessonwrap ckwrap"><div class="prog swprog" aria-hidden="true"><i style="width:${(SW.n-1)/SW.max*100}%"></i></div><p class="ckintro">Word ${SW.n} of ${SW.max} · question ${C.i+1} of ${C.qs.length}</p>
+  <p class="kind">Type the reading</p><p class="qword jp">${esc(w.w)}</p>
+  <div class="htype"><input id="htyped" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="かな or romaji" ${done?'disabled':''} value="${esc(q.ans||'')}"><button class="btn pri" data-act="swcheck" ${done?'disabled':''}>Check</button></div><p class="small muted hprev" id="hprev"></p>
+  ${done?`<p class="${q.ok?'ckok':'ckbad'}">${q.ok?'Right: ':'It\'s '}<span class="jp">${furi(w.f)}</span></p>`:`<button class="btn ghost ckskip" data-act="swskip">I don't know it</button>`}</div>`;
+  const inp=$('#htyped');if(inp&&!done){inp.focus();inp.oninput=()=>{const v=inp.value;$('#hprev').textContent=/[a-z]/i.test(v)?normAns(v):''};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT.swcheck()}}}
+  return}
  const shown=q.how==='meaning'?esc(w.u?w.r:w.w):furi(w.f,false,'',q.hl||'');
  const ask=q.how==='meaning'?'What does it mean?':isR?'How is this word read?':'How is it read?';
  const opt=(o,i)=>`<button class="choice ${q.pick>=0?(qOK(q,i)?'good':i===q.pick?'bad':''):''}" data-act="swpick" data-i="${i}" ${q.pick>=0?'disabled':''}><span class="kbd muted small">${i+1}</span>${q.how==='meaning'?esc(short(o.m)):`<span class="jp">${esc(o)}</span>`}</button>`;
@@ -906,6 +920,9 @@ function renderSweep(el){
 ACT.swpick=b=>{const C=SW&&SW.cur;if(!C||C.res)return;const q=C.qs[C.i];if(q.pick>=0)return;q.pick=+b.dataset.i;const ok=qOK(q,q.pick);buzz(ok?'success':'error');C.times.push(Date.now()-C.t);rerender();
  setTimeout(()=>{if(!SW||SW.cur!==C)return;if(!ok)return swFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)swFinish(C.times.some(x=>x>20000)?'slow':'known');else rerender()},ok?450:900)};
 ACT.swskip=()=>{if(SW&&SW.cur&&!SW.cur.res)swFinish('miss')};
+ACT.swcheck=()=>{const C=SW&&SW.cur;if(!C||C.res)return;const q=C.qs[C.i];if(!q||q.ans!=null)return;const v=($('#htyped')||{}).value||'';if(!v.trim())return;
+ q.ans=v;q.ok=readingsOf(q.w).includes(normAns(v));C.times.push(Date.now()-C.t);buzz(q.ok?'success':'error');say(readOf(q.w.f));rerender();
+ setTimeout(()=>{if(!SW||SW.cur!==C)return;if(!q.ok)return swFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)swFinish('known');else rerender()},q.ok?600:1500)};
 function swFinish(res){
  const C=SW.cur;C.res=res;
  if(res==='known'){const lg=logToday();S.cards[C.key]=knownCard(C.key,Date.now());lg.k=lg.k||{};lg.k[SW.deck]=(lg.k[SW.deck]||0)+1;persistCard(C.key);persistLog();SW.known++;checkPlan();
@@ -1002,12 +1019,13 @@ ACT.lvl=b=>{const l=+b.dataset.l,s=new Set(S.settings.levels);s.has(l)?s.delete(
 // writing is graded from how the strokes went. Nothing is repeated just to fill a bar.
 const smartOn=()=>S.settings.smart!==false;
 const isNewKey=k=>{const c=S.cards[k];return !c||c[5]===0};
-function knownIvl(key){const t=key[0];if(t==='w'){const K=D.K[key.slice(2)];return Math.min(10,4+Math.ceil(((K&&K.s)||6)/3))}if(t==='r')return 5;const w=D.W[key.slice(key.indexOf(':')+1)];return w&&w.u?3:5}
+function knownIvl(key){const t=key[0];if(t==='w'){const K=D.K[key.slice(2)];return Math.min(10,4+Math.ceil(((K&&K.s)||6)/3))}if(t==='r')return 5;const w=D.W[key.slice(key.indexOf(':')+1)];return w&&w.u?4:7}
 function knownCard(key,now){const ivl=Math.max(2,knownIvl(key)+Math.round(Math.random()*2-1));return [dayStart(dayNum(now)+ivl),ivl,2650,1,0,2,0,now]}
 // a card judged as already known doesn't use up today's new-card budget, so pull in the next one
 function topUp(q){if(!q||q.deck==='all')return;const left=DECKS[q.deck].limit()-(logToday().n[q.deck]||0);const queued=q.main.filter(isNewKey).length;if(queued>=left)return;
  const have=new Set([...q.main,...q.learn,q.cur]);for(const k of DECKS[q.deck].items())if(!have.has(k)&&isNewKey(k)&&newAvail(k)){q.main.push(k);return}}
 function chkFor(key){
+ if(key[0]==='v'&&D.words){const h=hardQs(key,true);if(h)return h}
  if(key[0]==='v'){const w=D.W[key.slice(key.indexOf(':')+1)];if(!w)return null;const pool=D.words.filter(x=>x.l===w.l&&!x.u&&!x.o);if(pool.length<6)return null;
   const qs=[{...mkQ(w,pool,'wm'),how:'meaning'}];if(!w.u&&readOf(w.f)!==w.w)qs.push({...mkQ(w,pool,'wr'),how:'reading'});return qs}
  if(key[0]==='r'){const k=key.slice(2),{groups}=readingGroups(k);const on=groups.filter(g=>g.t==='on').flatMap(g=>g.w),kun=groups.filter(g=>g.t==='kun').flatMap(g=>g.w);
@@ -1015,8 +1033,47 @@ function chkFor(key){
   if(picked.length<2)return null;return picked.map(w=>({...mkQ(w,D.words.filter(x=>x.l===w.l&&!x.u),'wr'),how:'reading',hl:k}))}
  return null;
 }
+// ---------- hard word checks: type the reading, pick the meaning from look-alikes ----------
+const RK={a:'あ',i:'い',u:'う',e:'え',o:'お',ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',sa:'さ',si:'し',shi:'し',su:'す',se:'せ',so:'そ',ta:'た',ti:'ち',chi:'ち',tu:'つ',tsu:'つ',te:'て',to:'と',na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',hu:'ふ',fu:'ふ',he:'へ',ho:'ほ',ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',nn:'ん',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',za:'ざ',zi:'じ',ji:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
+ kya:'きゃ',kyu:'きゅ',kyo:'きょ',sha:'しゃ',shu:'しゅ',sho:'しょ',sya:'しゃ',syu:'しゅ',syo:'しょ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',tya:'ちゃ',tyu:'ちゅ',tyo:'ちょ',nya:'にゃ',nyu:'にゅ',nyo:'にょ',hya:'ひゃ',hyu:'ひゅ',hyo:'ひょ',mya:'みゃ',myu:'みゅ',myo:'みょ',rya:'りゃ',ryu:'りゅ',ryo:'りょ',gya:'ぎゃ',gyu:'ぎゅ',gyo:'ぎょ',ja:'じゃ',ju:'じゅ',jo:'じょ',jya:'じゃ',jyu:'じゅ',jyo:'じょ',bya:'びゃ',byu:'びゅ',byo:'びょ',pya:'ぴゃ',pyu:'ぴゅ',pyo:'ぴょ',
+ fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ',je:'じぇ',che:'ちぇ',she:'しぇ',ti_:'てぃ',xtu:'っ',ltu:'っ','-':'ー'};
+function romaKana(src){let s=String(src).toLowerCase(),out='';
+ while(s){if(/^[a-z-]/.test(s)===false){out+=s[0];s=s.slice(1);continue}
+  if(s.length>1&&s[0]===s[1]&&/[bcdfghjkmpqrstvwxyz]/.test(s[0])){out+='っ';s=s.slice(1);continue}
+  if(s[0]==='n'&&(s.length===1||!/[aiueoyn]/.test(s[1]))){out+='ん';s=s.slice(1);continue}
+  let hit=0;for(let L=3;L>0;L--){const k=s.slice(0,L);if(RK[k]){out+=RK[k];s=s.slice(L);hit=1;break}}
+  if(!hit){out+=s[0];s=s.slice(1)}}
+ return out}
+const toHira=t=>String(t).replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const normAns=t=>toHira(romaKana(String(t).trim().replace(/[\s　・。、.,]/g,''))).replace(/ー/g,'ー');
+function readingsOf(w){return [readOf(w.f),...(w.ra||[])].map(toHira)}
+// meaning choices from words that look or sound alike: same kanji, same reading, then same kind of word
+function lookAlikes(w,n){const ks=[...w.w].filter(c=>KR.test(c)),r=toHira(readOf(w.f)),pos=w.p||'';const seen=new Set([short(w.m,1)]),out=[];
+ const add=x=>{const m=short(x.m,1);if(x.i===w.i||seen.has(m))return;seen.add(m);out.push(x)};
+ for(const x of D.words)if(out.length<n&&x.i!==w.i&&ks.some(c=>x.w.includes(c)))add(x);
+ for(const x of shuffle(D.words.filter(x=>x.l===w.l&&(x.p||'')===pos)))if(out.length<n)add(x);else break;
+ return shuffle(out).slice(0,n)}
+function hardQs(key,isNew){const w=D.W[key.slice(key.indexOf(':')+1)];if(!w||!D.words)return null;
+ const hasK=!w.u&&readOf(w.f)!==w.w,qs=[];
+ if(isNew){if(hasK)qs.push({how:'type',w});const opts=shuffle([w,...lookAlikes(w,4)]);qs.push({how:'meaning',w,opts,dir:'wm'});return qs}
+ const c=S.cards[key]||[];const flip=((c[3]||0)+w.i.length)%2===1;
+ return [{how:hasK&&!flip?'type':'produce',w}]}
+function renderTyped(el,top,C,q,n,lv){const w=q.w,done=q.ans!=null,rev=C.review;
+ const intro=rev?`Review · JLPT N${lv} · type it from memory. Quick and right means it waits much longer.`:`New word · JLPT N${lv} · prove you know it${n>1?` (${C.i+1} of ${n})`:''}. Right and quick and it skips the learning steps.`;
+ const prompt=q.how==='type'?`<p class="kind">Type the reading</p><p class="qword jp">${esc(w.w)}</p>`
+  :`<p class="kind">Type the Japanese word</p><p class="qword hq">${esc(short(w.m,2))}</p><p class="hslots" aria-label="${[...readOf(w.f)].length} kana">${[...readOf(w.f)].map(()=>'<i></i>').join('')}</p><p class="small muted" style="text-align:center">${esc([`${[...readOf(w.f)].length} kana`,`N${w.l}`,w.u?'usually written in kana':''].filter(Boolean).join(' · '))}</p>`;
+ el.innerHTML=top+`<div class="lessonwrap ckwrap"><p class="ckintro">${intro}</p>${prompt}
+  <div class="htype"><input id="htyped" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="かな or romaji" ${done?'disabled':''} value="${esc(q.ans||'')}"><button class="btn pri" data-act="hcheck" data-main ${done?'disabled':''}>Check</button></div>
+  <p class="small muted hprev" id="hprev"></p>
+  ${done?`<p class="${q.ok?'ckok':'ckbad'}">${q.ok?'Right: ':'It\'s '}<span class="jp">${furi(w.f)}</span> · ${esc(short(w.m,2))}</p>`:`<button class="btn ghost ckskip" data-act="ckskip">I don't know it</button>`}</div>`;
+ const inp=$('#htyped');if(inp&&!done){inp.focus();inp.oninput=()=>{const v=inp.value;$('#hprev').textContent=/[a-z]/i.test(v)?normAns(v):''};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT.hcheck()}}}
+}
+ACT.hcheck=()=>{const C=Q&&Q.chk;if(!C||C.res)return;const q=C.qs[C.i];if(!q||q.ans!=null)return;const v=($('#htyped')||{}).value||'';if(!v.trim())return;
+ q.ans=v;q.ok=readingsOf(q.w).includes(normAns(v));C.times.push(Date.now()-C.t);buzz(q.ok?'success':'error');say(readOf(q.w.f));Q.force=true;rerender();
+ setTimeout(()=>{if(!Q||Q.chk!==C)return;if(!q.ok)return ckFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)ckFinish(C.review?'known':C.times.reduce((a,b)=>a+b,0)>30000?'slow':'known');else{Q.force=true;rerender()}},q.ok?700:1600)};
 function renderCheck(el,top){
  const C=Q.chk,q=C.qs[C.i],w=q.w,n=C.qs.length,isR=Q.cur[0]==='r',lv=isR?D.K[Q.cur.slice(2)].l:w.l;
+ if(q.how==='type'||q.how==='produce')return renderTyped(el,top,C,q,n,lv);
  const shown=q.how==='meaning'?esc(w.u?w.r:w.w):furi(w.f,false,'',q.hl||'');
  const ask=q.how==='meaning'?'What does it mean?':isR?'How is this word read?':'How is it read?';
  const opt=(o,i)=>`<button class="choice ${q.pick>=0?(qOK(q,i)?'good':i===q.pick?'bad':''):''}" data-act="ckpick" data-i="${i}" ${q.pick>=0?'disabled':''}><span class="kbd muted small">${i+1}</span>${q.how==='meaning'?esc(short(o.m)):`<span class="jp">${esc(o)}</span>`}</button>`;
@@ -1024,12 +1081,15 @@ function renderCheck(el,top){
  <p class="kind">${ask}</p><p class="qword jp">${shown}</p><div class="qopts">${(q.how==='meaning'?q.opts:q.ropts).map(opt).join('')}</div>
  <button class="btn ghost ckskip" data-act="ckskip" ${q.pick>=0?'disabled':''}>I don't know it</button></div>`;
 }
-ACT.ckpick=b=>{const C=Q&&Q.chk;if(!C||C.res)return;const q=C.qs[C.i];if(q.pick>=0)return;q.pick=+b.dataset.i;const ok=qOK(q,q.pick);buzz(ok?'success':'error');C.times.push(Date.now()-C.t);
+ACT.ckpick=b=>{if(Q&&Q.chk&&Q.chk.res)return;const C=Q&&Q.chk;if(!C||C.res)return;const q=C.qs[C.i];if(q.pick>=0)return;q.pick=+b.dataset.i;const ok=qOK(q,q.pick);buzz(ok?'success':'error');C.times.push(Date.now()-C.t);
  if(Q.cur[0]==='r')say(readOf(q.w.f));Q.force=true;rerender();
- setTimeout(()=>{if(!Q||Q.chk!==C)return;if(!ok)return ckFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)ckFinish(C.times.some(x=>x>20000)?'slow':'known');else{Q.force=true;rerender()}},ok?550:1000)};
-ACT.ckskip=()=>{if(Q&&Q.chk&&!Q.chk.res)ckFinish('miss')};
+ setTimeout(()=>{if(!Q||Q.chk!==C)return;if(!ok)return ckFinish('miss');C.i++;C.t=Date.now();if(C.i>=C.qs.length)ckFinish(C.times.some(x=>x>20000)||(C.qs.some(x=>x.how==='type')&&C.times.reduce((a,b)=>a+b,0)>30000)?'slow':'known');else{Q.force=true;rerender()}},ok?550:1000)};
+ACT.ckskip=()=>{if(Q&&Q.chk&&!Q.chk.res){const q=Q.chk.qs[Q.chk.i];if(q&&(q.how==='type'||q.how==='produce')&&q.ans==null){q.ans='';q.ok=false}ckFinish('miss')}};
 function ckFinish(res){
  const C=Q.chk,t=Q.cur[0];C.res=res;Q.shown=true;
+ if(C.review){const sec=C.times.reduce((a,b)=>a+b,0)/1000,g=res==='miss'?1:sec<9?4:3;
+  Q.judge={key:Q.cur,known:false,g,title:g===1?'Not quite':g===4?'Right, and quick':'Right',msg:g===1?'Have a good look. It comes back later today.':g===4?'Graded Easy, so it waits much longer now.':'Graded Good.'};Q.force=true;rerender();window.scrollTo(0,0);
+  const w=D.W[Q.cur.slice(Q.cur.indexOf(':')+1)];if(w)say(readOf(w.f));return}
  const J={key:Q.cur,known:res==='known',g:res==='known'?4:res==='slow'?3:1};
  const T=t==='v'?{known:['You already know this word','So it skips the learning steps.'],slow:['Right, but it took a while','It goes into learning so it comes quicker next time.'],miss:['New to you','Have a good look. It comes back in a minute.']}
   :{known:['You already know these readings','So this kanji skips the learning steps.'],slow:['Right, but it took a while','It goes into learning so it comes quicker next time.'],miss:['Readings to learn','Read through them. It comes back in a minute.']};
@@ -1144,7 +1204,7 @@ function buildSession(deck){
  const td=today(),rev=[],lrn=[],nw=[];const decks=deck==='all'?['r','w','v']:[deck];
  for(const d of decks)for(const key of DECKS[d].items()){const c=S.cards[key];if(!c||c[5]===0){if(newAvail(key))nw.push(key)}else if(c[5]===1||c[5]===3){if(dayNum(c[0])<=td)lrn.push(key)}else if(dayNum(c[0])<=td)rev.push(key)}
  const lockNew=deck==='all'||planLocked();
- const left=lockNew?0:Math.max(0,DECKS[deck].limit()-(logToday().n[deck]||0));const nws=nw.slice(0,left),r=shuffle(rev),main=[];let i=0,j=0;
+ const left=lockNew?0:Math.max(0,DECKS[deck].limit()-(logToday().n[deck]||0));const nws=nw.slice(0,left),main=[];let r=rev;if(deck!=='all'){r=shuffle(rev).sort((a,b)=>revPri(b)-revPri(a)).slice(0,revLeft(deck));r=shuffle(r)}else{const per={};r=shuffle(rev).sort((a,b)=>revPri(b)-revPri(a)).filter(k=>{const d=k[0];per[d]=(per[d]||0)+1;return per[d]<=revLeft(d)});r=shuffle(r)}let i=0,j=0;
  while(i<r.length||j<nws.length){for(let t=0;t<3&&i<r.length;t++)main.push(r[i++]);if(j<nws.length)main.push(nws[j++])}
  const q={deck,main,learn:lrn,cur:null,shown:false,hist:[],done:0,pad:null,res:null,locked:!lockNew?false:deck!=='all'&&nw.length>0};q.cur=nextKey(q);return q;
 }
@@ -1166,6 +1226,10 @@ function renderStudy(){
  if(Q.prac&&Q.prac.key===key)return renderPrac(el,top);
  if(smartOn()&&t!=='w'&&!Q.shown&&isNewKey(key)){
   if(!Q.chk||Q.chk.key!==key)Q.chk={key,qs:chkFor(key),i:0,t:Date.now(),times:[],res:null};
+  if(Q.chk.qs&&!Q.chk.res)return renderCheck(el,top);
+ }
+ if(smartOn()&&t==='v'&&!Q.shown&&!isNewKey(key)){
+  if(!Q.chk||Q.chk.key!==key)Q.chk={key,qs:hardQs(key,false),i:0,t:Date.now(),times:[],res:null,review:true};
   if(Q.chk.qs&&!Q.chk.res)return renderCheck(el,top);
  }
  if(t==='r')renderR(el,top,key.slice(2));else if(t==='w')renderW(el,top,key.slice(2));else renderV(el,top,key);
@@ -1221,11 +1285,11 @@ ACT.show=()=>{if(!Q||!Q.cur)return;Q.shown=true;rerender()};
 ACT.grade=b=>{
  buzz('light');
  if(!Q||!Q.cur)return;
- if(Q.cur[0]==='v'&&Q.pracDone!==Q.cur&&isNewKey(Q.cur)){const g=+b.dataset.g,kn=b.dataset.known==='1',J=Q.judge&&Q.judge.key===Q.cur?Q.judge:null;
+ if(Q.cur[0]==='v'&&S.settings.wprac&&Q.pracDone!==Q.cur&&isNewKey(Q.cur)){const g=+b.dataset.g,kn=b.dataset.known==='1',J=Q.judge&&Q.judge.key===Q.cur?Q.judge:null;
   const mode=kn||g>=4?'':J?(J.known||J.g===1?'full':'light'):(g===3?'light':'full');
   const steps=mode?pracSteps(Q.cur,mode):[];if(steps.length){Q.prac={key:Q.cur,g,known:kn,steps,i:0};Q.force=true;rerender();window.scrollTo(0,0);return}}const g=+b.dataset.g,key=Q.cur,old=S.cards[key]?S.cards[key].slice():null,wasNew=!old||old[5]===0,now=Date.now();
  const known=b.dataset.known==='1'&&wasNew,dk=key[0];
- const nc=known?knownCard(key,now):schedule(old,g,now);const lg=logToday();lg.r++;if(g>1||known)lg.ok++;
+ const nc=known?knownCard(key,now):schedule(old,g,now);const lg=logToday();lg.r++;if(g>1||known)lg.ok++;if(old&&old[5]===2){lg.rv=lg.rv||{};lg.rv[dk]=(lg.rv[dk]||0)+1}
  if(wasNew){if(known){lg.k=lg.k||{};lg.k[dk]=(lg.k[dk]||0)+1}else lg.n[dk]=(lg.n[dk]||0)+1}
  // a third miss in one sitting moves the card to tomorrow instead of looping on it
  Q.fails=Q.fails||{};let parked=false,gentle=false;
@@ -2204,6 +2268,8 @@ function renderOptions(){
   ${chk('writeAfter','Unlock writing after recognition','A kanji\'s writing card starts once its meaning card has graduated.')}
   ${chk('wsent','New words: build a sentence','Only for words you didn\'t already know: put the word into a sentence with tiles or the keyboard.')}
   ${chk('wwrite','New words: write its kanji','For words you didn\'t know, write the kanji in it that you can\'t write well yet (at most two). Ones you\'ve never written are shown for tracing.')}
+  ${num('maxRev','Most reviews per deck a day','The weakest and most overdue come first. The rest wait for tomorrow.')}
+  ${chk('wprac','Extra practice for new words','After a new word you missed: build a sentence with it and write its kanji. Off keeps new words quick.')}
   ${chk('smart','Smart judging','New words and kanji get a quick check first, and anything you already know skips the learning steps without using up the day\'s new cards. Writing is graded from how your strokes went.')}</div>
  <div class="card"><h2>Writing</h2>${sel('check','How strokes are checked','',[['stroke','Each stroke as I draw (teaches stroke order)'],['free','When I finish (like writing on paper)']])}
   ${sel('lenient','Strictness','How closely each stroke must match',[['strict','Strict'],['normal','Normal'],['relaxed','Relaxed']])}</div>
